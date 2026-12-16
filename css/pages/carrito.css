@@ -78,6 +78,7 @@
 .cr-depto__chev { position: absolute; right: 10px; pointer-events: none; }
 .cr-gratis { margin-top: 20px; padding: 14px 14px 12px; background: var(--verde-50); border-radius: var(--radio-md); }
 .cr-gratis__titulo { font-size: 12px; font-weight: 500; }
+.cr-gratis__titulo .ico { display: inline-block; vertical-align: -3px; margin-right: 2px; color: var(--exito); }
 .cr-gratis__barra { height: 4px; margin-top: 10px; background: var(--suave); border-radius: 2px; overflow: hidden; }
 .cr-gratis__barra span { display: block; height: 100%; background: var(--azul); border-radius: 2px; transition: width 500ms var(--ease); }
 .cr-gratis__nota { margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--secundario); }
