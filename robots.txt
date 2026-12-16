@@ -5,4 +5,4 @@ Disallow: /pago
 Disallow: /confirmacion
 Disallow: /cuenta
 
-Sitemap: https://artefacto-bo.vercel.app/sitemap.xml
+Sitemap: https://artefacto-delta.vercel.app/sitemap.xml
