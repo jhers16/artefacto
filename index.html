@@ -10,7 +10,7 @@
   <meta property="og:image" content="/img/amb/sala-luz-calida.jpg">
   <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap">
   <link rel="preload" as="image" href="/img/amb/sala-luz-calida.jpg" imagesrcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida.jpg 1440w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/pages/inicio.css">
@@ -33,9 +33,9 @@
       <div class="contenedor hero__contenido">
         <p class="eyebrow hero__eyebrow">Nueva colección · Seis talleres</p>
         <h1 class="hero__titulo">Diseño hecho a mano <em class="titulo-serif">en Bolivia.</em></h1>
-        <p class="hero__bajada">Muebles, luz y textiles de autor, hechos por seis talleres de la tierra baja al altiplano.</p>
+        <p class="hero__bajada">Muebles, luz y textiles de autor, de Santa Cruz al lago Titicaca.</p>
         <div class="hero__acciones">
-          <a class="btn btn--claro" href="/catalogo">Comprar ahora</a>
+          <a class="btn btn--verde hero__comprar" href="/catalogo">Comprar ahora</a>
           <a class="btn btn--contorno-claro" href="/talleres">Conoce los talleres</a>
         </div>
       </div>
@@ -103,7 +103,7 @@
           <p class="eyebrow">Compra el ambiente</p>
           <div class="ini-chips ini-chips--amb" id="amb-tabs" role="tablist" aria-label="Ambientes"></div>
           <h2 class="titulo-serif ini-ambiente__titulo" id="t-ambiente">Un comedor para quedarse en la sobremesa</h2>
-          <p class="ini-ambiente__bajada"><span class="solo-escritorio">Tres piezas pensadas para usarse juntas. Toca un punto de la foto para ver cada una.</span><span class="solo-movil">Toca un punto de la foto para ver cada pieza.</span></p>
+          <p class="ini-ambiente__bajada"><span class="solo-escritorio">Mesa y sillas de madera maciza, con una lámpara de totora encima. Toca un punto de la foto para ver cada pieza.</span><span class="solo-movil">Toca un punto de la foto para ver cada pieza.</span></p>
           <ol class="amb-lista" id="amb-lista"></ol>
           <div class="amb-total">
             <span>Total del ambiente</span>
@@ -122,10 +122,10 @@
         <h2 class="titulo-serif ini-origen__titulo" id="t-origen">Seis talleres, de la tierra baja al altiplano</h2>
         <div class="ini-origen__pie">
           <p class="ini-origen__bajada"><span class="solo-escritorio">Cada pieza lleva el nombre de su taller y la altura a la que se hizo: de 416 a 3.841 metros.</span><span class="solo-movil">De 416 a 3.841 metros: cada pieza lleva el nombre de su taller.</span></p>
-          <a class="enlace solo-escritorio" href="/talleres">Conoce los talleres</a>
+          <a class="enlace solo-escritorio" href="/talleres">Recorre los talleres</a>
         </div>
         <div class="perfil" id="perfil"></div>
-        <a class="enlace solo-movil perfil__mas" href="/talleres">Conoce los talleres</a>
+        <a class="enlace solo-movil perfil__mas" href="/talleres">Recorre los talleres</a>
       </div>
     </section>
 
@@ -133,7 +133,7 @@
     <section class="ini-seccion ini-historia" aria-labelledby="t-historia">
       <div class="contenedor ini-historia__grid">
         <figure class="ini-historia__foto">
-          <img id="historia-img" src="/img/taller/ceramica-manos.jpg" alt="Manos de ceramista modelando un jarrón en el torno de Casa Barro" loading="lazy" decoding="async" width="1240" height="1200">
+          <img id="historia-img" src="/img/taller/ceramica-manos.jpg" alt="Manos de ceramista alisando un jarrón en el torno" loading="lazy" decoding="async" width="1240" height="1200">
           <span class="etiqueta-pieza">Pieza N.º 024</span>
           <a class="ini-historia__sello" id="historia-sello" href="/talleres" aria-label="Hecho a mano en Bolivia: conoce los talleres"></a>
         </figure>
@@ -145,12 +145,12 @@
           </p>
           <blockquote class="ini-historia__cita">
             <p>«La tierra roja de Tiquipaya ya trae su color. Nosotras solo le damos forma.»</p>
-            <footer>— Ceramista de Casa Barro</footer>
+            <footer>— Elena Rocha, ceramista</footer>
           </blockquote>
-          <p class="ini-historia__desc"><span class="solo-escritorio">En Casa Barro cada</span><span class="solo-movil">Cada</span> jarrón se modela a mano y se quema en horno de leña. Ninguno sale igual al anterior.</p>
+          <p class="ini-historia__desc"><span class="solo-escritorio">Aquí cada</span><span class="solo-movil">Cada</span> jarrón se levanta en el torno y se cuece en horno de leña. Ninguno sale igual al anterior.</p>
           <div class="ini-historia__enlaces">
             <a class="enlace" href="/taller?id=casa-barro">Lee la historia</a>
-            <a class="enlace enlace--sin-flecha enlace--sec solo-escritorio" href="/catalogo?taller=casa-barro">Piezas de Casa Barro</a>
+            <a class="enlace enlace--sin-flecha enlace--sec solo-escritorio" href="/catalogo?taller=casa-barro">Ver sus piezas</a>
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@
           <span><strong>Paga con QR</strong><small>QR Simple, tarjeta o transferencia</small></span></a></li>
         <li><a href="/talleres">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V20h16V9.5M3 9.5l1.6-5h14.8L21 9.5zM9.5 20v-5.5h5V20M3 9.5c0 1.4 1.1 2.5 2.5 2.5S8 10.9 8 9.5c0 1.4 1.1 2.5 2.5 2.5h3c1.4 0 2.5-1.1 2.5-2.5 0 1.4 1.1 2.5 2.5 2.5S21 10.9 21 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <span><strong>Hecho a mano</strong><small>Seis talleres bolivianos</small></span></a></li>
+          <span><strong>Directo del taller</strong><small>Sin fábricas ni intermediarios</small></span></a></li>
         <li><a href="/ayuda#devoluciones">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span><strong>Devolución en 14 días</strong><small>Sin costo en piezas de stock</small></span></a></li>
