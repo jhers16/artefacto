@@ -1,5 +1,7 @@
 // artefacto · talleres (Agente 2)
 // Los seis talleres del Figma, ordenados de menor a mayor altitud (D11.1).
+// Talleres, personas, años, citas y cifras son ficticios (prototipo académico).
+// Las fotos son de Unsplash (ver /img/CREDITOS.md); los textos describen lo que se ve en cada una.
 
 export const TALLERES = [
   {
@@ -17,16 +19,17 @@ export const TALLERES = [
     img: '/img/taller/madera-cepillando.jpg',
     imgSm: '/img/taller/madera-cepillando-sm.jpg',
     retrato: '/img/taller/carpintero-retrato.jpg',
-    retratoPie: 'Mateo Suárez, en el banco de trabajo del taller.',
+    retratoAlt: 'Carpintero con delantal de cuero cepillando una tabla',
+    retratoPie: 'Mateo Suárez cepilla una tabla en el banco de trabajo.',
     imgs: ['/img/taller/madera-cepillando.jpg', '/img/taller/carpintero-retrato.jpg', '/img/taller/madera-formon.jpg', '/img/tex/madera-veta-clara.jpg'],
-    intro: 'Maderas nativas del oriente, cepilladas y ensambladas a mano en Santa Cruz de la Sierra.',
-    tituloHistoria: 'Madera del oriente, trabajada a mano desde 2009',
+    intro: 'Tajibo, morado y roble criollo, cepillados y ensamblados en Santa Cruz de la Sierra.',
+    tituloHistoria: 'Del mueble antiguo al diseño propio, desde 2009',
     historia: [
-      'Ana y Mateo Suárez abrieron el taller en un galpón del barrio Piraí, a orillas del río. Empezaron reparando muebles antiguos de la Chiquitanía y hoy son siete personas entre carpinteros, lustradores y aprendices.',
-      'Trabajan solo con madera de manejo forestal certificado y la dejan secar al aire por lo menos un año antes de cortarla. Cada pieza se ensambla sin clavos y se termina con aceites naturales.'
+      'Ana y Mateo Suárez abrieron el taller en un galpón junto al río Piraí. Empezaron reparando muebles antiguos de la Chiquitanía y hoy son siete personas entre carpinteros, lustradores y aprendices.',
+      'Usan solo madera de manejo forestal certificado y la dejan secar al aire por lo menos un año antes de cortarla. Esa espera evita que el mueble se tuerza cuando llega a tu casa.'
     ],
-    cita: 'Cada veta decide la forma de la pieza. Nosotros solo aprendemos a escucharla.',
-    autor: 'Ana y Mateo Suárez',
+    cita: 'Cada veta decide la forma del mueble; nuestro trabajo es leerla a tiempo.',
+    autor: 'Ana y Mateo Suárez, fundadores',
     citaCatalogo: 'La madera nos dice qué quiere ser; nosotros solo escuchamos.',
     autorCatalogo: 'Maestro carpintero · Estudio Piraí',
     fundado: 2009,
@@ -34,12 +37,12 @@ export const TALLERES = [
     equipo: '7 personas',
     plazo: '4 a 6 semanas',
     procesos: [
-      { titulo: 'Madera nativa', texto: 'Tajibo, morado y roble criollo de manejo forestal.' },
-      { titulo: 'Ensambles a mano', texto: 'Cola de milano y caja y espiga, sin clavos ni tornillos.' },
-      { titulo: 'Acabado natural', texto: 'Aceites y ceras vegetales, sin barnices plásticos.' }
+      { titulo: 'Madera nativa', texto: 'De manejo forestal, secada al aire un año entero.' },
+      { titulo: 'Ensambles sin metal', texto: 'Cola de milano y caja y espiga, sin clavos ni tornillos.' },
+      { titulo: 'Acabado natural', texto: 'Aceites vegetales y cera de abeja, sin barnices plásticos.' }
     ],
-    direccion: 'Barrio Piraí · Santa Cruz',
-    visita: 'Abrimos el taller con cita, de martes a sábado. Ves las maderas, los procesos y las piezas en curso.'
+    direccion: 'Río Piraí · Santa Cruz',
+    visita: 'Abrimos con cita, de martes a sábado. Ves las maderas, los procesos y los muebles en curso.'
   },
   {
     slug: 'luz-de-valle',
@@ -55,26 +58,27 @@ export const TALLERES = [
     materiales: ['Vidrio reciclado', 'Vidrio ámbar', 'Latón', 'Madera de nogal'],
     img: '/img/taller/vidrio-soplado.jpg',
     imgSm: '/img/taller/vidrio-soplado-sm.jpg',
-    retrato: '/img/taller/vidrio-soplado.jpg',
-    retratoPie: 'La caña y el horno, a primera hora de la mañana.',
+    retrato: '/img/p/vaso-soplado-tarija-1.jpg',
+    retratoAlt: 'Vasos y copas de vidrio verde a contraluz',
+    retratoPie: 'Vidrio verde de botella, recién salido del recocido.',
     imgs: ['/img/taller/vidrio-soplado.jpg', '/img/p/colgante-luz-de-valle-1.jpg', '/img/p/vaso-soplado-tarija-1.jpg', '/img/p/florero-luz-de-valle-1.jpg'],
     intro: 'Vidrio soplado con caña y fuego en el valle central de Tarija, entre viñedos y quebradas.',
-    tituloHistoria: 'Un horno encendido en el valle desde 2014',
+    tituloHistoria: 'Un horno encendido en San Lorenzo desde 2014',
     historia: [
-      'Rosario Ávila aprendió a soplar vidrio en una fábrica de botellas de Tarija y en 2014 armó su propio horno en San Lorenzo, a quince minutos de la ciudad. Hoy trabajan cuatro sopladores y dos aprendices.',
-      'Funden vidrio reciclado de botellas de vino de la región y le dan color con óxidos minerales. Cada lámpara, vaso o florero se sopla de una sola vez: por eso no hay dos con la misma burbuja ni el mismo espesor.'
+      'Rodolfo Ávila aprendió a soplar vidrio en talleres del norte argentino. De vuelta en Tarija, en 2014 armó su propio horno en una casa de adobe, a quince minutos de la ciudad. Hoy son seis: él, tres sopladores y dos aprendices.',
+      'El vidrio sale de botellas de vino de las bodegas de la zona; el color, de óxidos minerales. Por eso no hay dos lámparas con la misma burbuja ni el mismo espesor.'
     ],
     cita: 'El vidrio se sopla en un solo aliento: cada lámpara guarda el suyo.',
-    autor: 'Rosario Ávila, maestra vidriera',
+    autor: 'Rodolfo Ávila, maestro vidriero',
     citaCatalogo: 'El vidrio se sopla en un solo aliento: cada lámpara guarda el suyo.',
-    autorCatalogo: 'Maestra vidriera · Luz de Valle',
+    autorCatalogo: 'Maestro vidriero · Luz de Valle',
     fundado: 2014,
     artesanos: 6,
     equipo: '6 personas',
     plazo: '2 a 4 semanas',
     procesos: [
       { titulo: 'Vidrio recuperado', texto: 'Botellas de los viñedos del valle, fundidas a 1.200 °C.' },
-      { titulo: 'Soplado con caña', texto: 'Cada pieza toma forma en un solo aliento, sin moldes industriales.' },
+      { titulo: 'Soplado con caña', texto: 'La forma sale de la caña y las tenazas, sin moldes industriales.' },
       { titulo: 'Recocido lento', texto: 'Un día entero de enfriado para que el vidrio no se tense.' }
     ],
     direccion: 'San Lorenzo · Tarija',
@@ -95,29 +99,30 @@ export const TALLERES = [
     img: '/img/taller/ceramica-torno.jpg',
     imgSm: '/img/taller/ceramica-torno-sm.jpg',
     retrato: '/img/taller/ceramica-ceramista.jpg',
-    retratoPie: 'Una de las ceramistas de Casa Barro, en el torno.',
+    retratoAlt: 'Ceramista levantando un cuenco con rollos de arcilla',
+    retratoPie: 'Elena Rocha levanta un cuenco con rollos de arcilla.',
     imgs: ['/img/taller/ceramica-torno.jpg', '/img/taller/ceramica-ceramista.jpg', '/img/taller/ceramica-manos.jpg', '/img/p/juego-casa-barro-3-1.jpg'],
-    intro: 'Cerámica de tierra roja modelada en torno y cocida en horno de leña, en el valle de Tiquipaya.',
-    tituloHistoria: 'Tierra roja del valle, en manos de nueve ceramistas',
+    intro: 'Cerámica de tierra roja, modelada en torno y cocida con leña en el valle de Cochabamba.',
+    tituloHistoria: 'Un taller de mujeres en Tiquipaya',
     historia: [
-      'Casa Barro nació en 2011 como un taller de mujeres en Tiquipaya, al pie del Tunari. Comenzaron haciendo ollas y cántaros para las ferias del valle; hoy son nueve ceramistas que firman cada pieza.',
-      'La arcilla se recoge a pocos kilómetros del taller, se amasa a mano y se modela en torno. Después de un secado lento, cada pieza se cuece en horno de leña: el fuego decide el tono final, y ninguna sale igual a la anterior.'
+      'Empezó en 2011, cuando un grupo de vecinas hacía ollas y cántaros para las ferias del valle. Hoy son nueve ceramistas y cada una firma lo que hace.',
+      'La arcilla se recoge a pocos kilómetros, en las quebradas que bajan del Tunari, y reposa una semana antes de trabajarse. Después de un secado lento entra al horno, y ningún jarrón sale igual al anterior.'
     ],
     cita: 'La tierra roja de Tiquipaya ya trae su color. Nosotras solo le damos forma.',
-    autor: 'Ceramista de Casa Barro',
-    citaCatalogo: 'La tierra roja del valle ya trae el color; nosotros solo le damos forma.',
+    autor: 'Elena Rocha, ceramista',
+    citaCatalogo: 'La tierra roja del valle ya trae el color; nosotras solo le damos forma.',
     autorCatalogo: 'Ceramista · Casa Barro',
     fundado: 2011,
     artesanos: 9,
     equipo: '9 ceramistas',
     plazo: '1 a 3 semanas',
     procesos: [
-      { titulo: 'Arcilla del valle', texto: 'Tierra roja de Tiquipaya, amasada a mano.' },
-      { titulo: 'Torno y engobe', texto: 'Modelado en torno y engobe mate aplicado con pincel.' },
-      { titulo: 'Horno de leña', texto: 'Cocción a 1.000 °C; el fuego decide el tono final.' }
+      { titulo: 'Arcilla del valle', texto: 'Tierra roja de Tiquipaya, amasada y puesta a reposar.' },
+      { titulo: 'Torno y engobe', texto: 'Modelado en torno o con rollos; engobe mate aplicado con pincel.' },
+      { titulo: 'Horno de leña', texto: 'Cocción a unos 1.000 °C; el fuego decide el tono final.' }
     ],
     direccion: 'Tiquipaya · Cochabamba',
-    visita: 'Abrimos el taller los viernes y sábados. Puedes ver el torno, el horno y llevarte piezas de segunda selección.'
+    visita: 'Abrimos los viernes y sábados. Puedes ver el torno, el horno y llevarte piezas de segunda selección.'
   },
   {
     slug: 'oficio-sur',
@@ -134,16 +139,17 @@ export const TALLERES = [
     img: '/img/taller/madera-marcando.jpg',
     imgSm: '/img/taller/madera-marcando-sm.jpg',
     retrato: '/img/taller/madera-herramientas.jpg',
-    retratoPie: 'Herramientas del taller, en la casona del barrio San Roque.',
+    retratoAlt: 'Gubias de mango de madera sobre un tablero trazado',
+    retratoPie: 'Gubias sobre el banco de trabajo, en San Roque.',
     imgs: ['/img/taller/madera-marcando.jpg', '/img/taller/madera-herramientas.jpg', '/img/p/silla-charcas-1.jpg', '/img/tex/lino.jpg'],
-    intro: 'Madera, cuero y ratán trabajados a mano en una casona colonial del centro de Sucre.',
+    intro: 'Nogal, cuero y ratán tejido en una casona colonial de Sucre.',
     tituloHistoria: 'Tres oficios bajo un mismo techo desde 2006',
     historia: [
-      'Oficio Sur reúne a carpinteros, talabarteros y tejedoras en una casona del barrio San Roque. Lo fundó en 2006 Gonzalo Arce, ebanista formado en la escuela de artes de Sucre, junto a dos tejedoras de Tarabuco.',
-      'Combinan estructuras de nogal con asientos de ratán tejido, cuero curtido con taninos vegetales y textiles de lana y lino. Las sillas Charcas y los bancos Lomerío nacen de esa mezcla de oficios.'
+      'Carpinteros, talabarteros y tejedoras comparten una casa del barrio San Roque. La abrió en 2006 Gonzalo Arce, ebanista formado en Sucre, junto a dos tejedoras de Tarabuco.',
+      'De esa mezcla nacen las sillas Charcas y los bancos Lomerío: la carpintería arma la estructura, la talabartería pone el cuero y las tejedoras cierran el asiento.'
     ],
     cita: 'Una silla buena se reconoce por la espalda: ahí se ve si alguien la tejió con paciencia.',
-    autor: 'Gonzalo Arce, Oficio Sur',
+    autor: 'Gonzalo Arce, ebanista',
     citaCatalogo: 'Una silla buena se reconoce por la espalda: ahí se ve si alguien la tejió con paciencia.',
     autorCatalogo: 'Ebanista · Oficio Sur',
     fundado: 2006,
@@ -151,12 +157,12 @@ export const TALLERES = [
     equipo: '11 personas',
     plazo: '3 a 5 semanas',
     procesos: [
-      { titulo: 'Nogal y madera dura', texto: 'Estructuras ensambladas a mano y pulidas con cera.' },
+      { titulo: 'Nogal y madera dura', texto: 'Estructuras ensambladas y pulidas con cera.' },
       { titulo: 'Ratán y cuero', texto: 'Asientos tejidos uno a uno y cuero curtido con taninos vegetales.' },
       { titulo: 'Textiles del sur', texto: 'Lino y lana tejidos en telar por tejedoras de Tarabuco.' }
     ],
     direccion: 'Barrio San Roque · Sucre',
-    visita: 'Visitas de lunes a viernes por la tarde, con cita. La casona también abre en la Noche de Museos de Sucre.'
+    visita: 'Visitas de lunes a viernes por la tarde, con cita. Recorres los tres talleres y ves cómo se teje un asiento.'
   },
   {
     slug: 'taller-andesita',
@@ -170,19 +176,20 @@ export const TALLERES = [
     oficioCorto: 'Piedra',
     verbo: 'Labrado',
     materiales: ['Andesita de Comanche', 'Latón', 'Hierro forjado', 'Vidrio'],
-    img: '/img/p/lampara-sajama-2.jpg',
-    imgSm: '/img/p/lampara-sajama-2.jpg',
+    img: '/img/p/lampara-sajama-1.jpg',
+    imgSm: '/img/p/lampara-sajama-1.jpg',
     retrato: '/img/tex/piedra.jpg',
-    retratoPie: 'Andesita de Comanche, la piedra que da nombre al taller.',
-    imgs: ['/img/p/lampara-sajama-1.jpg', '/img/tex/piedra.jpg', '/img/p/lampara-illimani-1.jpg', '/img/p/aplique-andesita-1.jpg'],
-    intro: 'Piedra andesita y latón labrados y forjados a mano en la ladera de Achocalla, frente al Illimani.',
+    retratoAlt: 'Superficie de piedra sin labrar',
+    retratoPie: 'La piedra en bruto, antes del cincel.',
+    imgs: ['/img/p/lampara-sajama-1.jpg', '/img/tex/piedra.jpg', '/img/p/lampara-illimani-1.jpg', '/img/p/aplique-andesita-1.jpg', '/img/p/lampara-sajama-2.jpg'],
+    intro: 'Andesita labrada y latón forjado en un taller de Sopocachi, con el Illimani enfrente.',
     tituloHistoria: 'Piedra del altiplano y metal forjado desde 2015',
     historia: [
-      'Taller Andesita lo fundaron en 2015 los hermanos Fernando y Wilma Choque, hijos de canteros de Comanche. Trajeron la piedra a la ciudad y la combinaron con el latón que trabajaba su tío, orfebre en la calle Sagárnaga.',
-      'Labran la andesita con cincel y la pulen a mano; el latón se corta, se forja y se patina en el mismo taller. El resultado son lámparas, mesas y objetos pesados, hechos para durar varias generaciones.'
+      'Lo fundaron en 2015 los hermanos Fernando y Wilma Choque, hijos de canteros de Comanche. Trajeron la piedra a la ciudad y la combinaron con el latón que trabajaba su tío, orfebre en la calle Sagárnaga.',
+      'Cada bloque llega en camión desde la cantera y se corta en el patio. De ahí salen lámparas, mesas y objetos pesados, pensados para durar varias generaciones.'
     ],
     cita: 'La piedra no se apura. Se labra golpe a golpe, como se sube a la ciudad.',
-    autor: 'Fernando Choque, Taller Andesita',
+    autor: 'Fernando Choque, cantero',
     citaCatalogo: 'La piedra no se apura. Se labra golpe a golpe, como se sube a la ciudad.',
     autorCatalogo: 'Cantero · Taller Andesita',
     fundado: 2015,
@@ -192,10 +199,10 @@ export const TALLERES = [
     procesos: [
       { titulo: 'Andesita de Comanche', texto: 'Piedra volcánica del altiplano, cortada en bloque.' },
       { titulo: 'Labrado a cincel', texto: 'Cada superficie se trabaja y se pule a mano.' },
-      { titulo: 'Latón forjado', texto: 'Brazos y bases cortados, forjados y patinados en el taller.' }
+      { titulo: 'Latón forjado', texto: 'Brazos y bases cortados, forjados y patinados en casa.' }
     ],
-    direccion: 'Achocalla · La Paz',
-    visita: 'Recibimos visitas con cita los jueves y sábados. Desde el taller se ve el Illimani en los días despejados.'
+    direccion: 'Sopocachi · La Paz',
+    visita: 'Recibimos visitas con cita los jueves y sábados. En los días despejados, el Illimani se ve desde el patio.'
   },
   {
     slug: 'colectivo-totora',
@@ -212,16 +219,17 @@ export const TALLERES = [
     img: '/img/taller/tejido-totora.jpg',
     imgSm: '/img/taller/tejido-totora-sm.jpg',
     retrato: '/img/taller/tejido-manos.jpg',
-    retratoPie: 'Trenza de cinco hebras, hecha en Copacabana.',
+    retratoAlt: 'Manos de una tejedora cerrando el borde de un cesto',
+    retratoPie: 'Una tejedora cierra el borde de un cesto.',
     imgs: ['/img/taller/tejido-totora.jpg', '/img/taller/tejido-manos.jpg', '/img/lugar/titicaca-balsa-de-totora.jpg', '/img/taller/tejido-cesta.jpg', '/img/lugar/lago-totorales.jpg'],
-    intro: 'Doce tejedoras a orillas del Titicaca. Totora del lago y lana de llama del altiplano.',
+    intro: 'Totora del lago y lana de llama, tejidas a orillas del Titicaca.',
     tituloHistoria: 'Del lago al telar, desde 2013',
     historia: [
-      'El Colectivo Totora reúne a doce tejedoras aimaras de Copacabana y de las comunidades de la orilla norte del lago. Se organizaron en 2013 para vender juntas lo que antes tejían para las balsas y las ferias.',
-      'Cortan la totora a mano entre mayo y agosto y la secan al sol durante tres semanas. En invierno, cuando el lago está quieto, hilan y tiñen la lana de llama con plantas que crecen junto a la orilla: q’olle, nogal y cochinilla.'
+      'Reúne a doce tejedoras aimaras de Copacabana y de las comunidades de la orilla norte. Se organizaron en 2013 para vender juntas lo que antes tejían para las balsas y las ferias.',
+      'Cortan la totora entre octubre y diciembre, cuando el lago baja, y la secan al sol durante tres semanas. En invierno, de junio a agosto, hilan la lana de llama y la tiñen con q’olle, chilca y cochinilla.'
     ],
     cita: 'La totora nos enseñó a esperar. Si la apuras, se quiebra; si la escuchas, dura toda una vida.',
-    autor: 'Doña Basilia Quispe, Colectivo Totora',
+    autor: 'Basilia Quispe, tejedora',
     citaCatalogo: 'Cada manta lleva una semana de telar y toda una vida de oficio.',
     autorCatalogo: 'Tejedora · Colectivo Totora',
     fundado: 2013,
@@ -229,12 +237,12 @@ export const TALLERES = [
     equipo: '12 tejedoras',
     plazo: '2 a 3 semanas',
     procesos: [
-      { titulo: 'Totora del lago', texto: 'Cortada a mano y secada al sol durante tres semanas.' },
+      { titulo: 'Totora del lago', texto: 'Tallos maduros, elegidos uno por uno en la orilla.' },
       { titulo: 'Trenza y telar', texto: 'Trenzas de tres o cinco hebras y telar de pedal para la lana.' },
-      { titulo: 'Tintes vegetales', texto: 'Q’olle, nogal y cochinilla, hervidos en la orilla.' }
+      { titulo: 'Tintes naturales', texto: 'Hierbas del altiplano y cochinilla, hervidas en ollas de barro.' }
     ],
     direccion: 'Copacabana · Lago Titicaca',
-    visita: 'Las tejedoras reciben visitas en Copacabana los domingos, después de la feria. Coordinamos el viaje contigo.'
+    visita: 'Las tejedoras reciben visitas los domingos, después de la feria. Coordinamos el viaje contigo.'
   }
 ];
 

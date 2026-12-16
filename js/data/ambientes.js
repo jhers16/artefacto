@@ -5,8 +5,8 @@ export const AMBIENTES = [
   {
     slug: 'sala',
     nombre: 'Sala',
-    titulo: 'Una sala con luz de tarde',
-    texto: 'Madera aceitada, lana de llama y una luz baja que invita a quedarse. Toca un punto de la foto para ver cada pieza.',
+    titulo: 'Una sala para las tardes largas',
+    texto: 'Madera aceitada, lana de llama y una lámpara de totora que baja la luz.',
     img: '/img/amb/sala-luz-calida.jpg',
     imgSm: '/img/amb/sala-luz-calida-sm.jpg',
     puntos: [
@@ -19,7 +19,7 @@ export const AMBIENTES = [
     slug: 'comedor',
     nombre: 'Comedor',
     titulo: 'Un comedor para quedarse en la sobremesa',
-    texto: 'Tres piezas pensadas para usarse juntas. Toca un punto de la foto para ver cada una.',
+    texto: 'Mesa y sillas de madera maciza, con una lámpara de totora encima.',
     img: '/img/amb/comedor-madera.jpg',
     imgSm: '/img/amb/comedor-madera-sm.jpg',
     puntos: [
@@ -31,8 +31,8 @@ export const AMBIENTES = [
   {
     slug: 'dormitorio',
     nombre: 'Dormitorio',
-    titulo: 'Un dormitorio en tonos de lana y barro',
-    texto: 'Textiles del altiplano, cerámica del valle y una lámpara de noche de piedra torneada.',
+    titulo: 'Un dormitorio en tonos de lana y lino',
+    texto: 'Una manta del altiplano, un cojín de lino y una lámpara de noche con base de piedra.',
     img: '/img/amb/sala-suave.jpg',
     imgSm: '/img/amb/sala-suave-sm.jpg',
     puntos: [
@@ -58,7 +58,7 @@ export const AMBIENTES = [
     slug: 'entrada',
     nombre: 'Recibidor',
     titulo: 'Una entrada que recibe con calma',
-    texto: 'Un banco para sentarse, una cesta para las llaves y un jarrón que saluda al llegar.',
+    texto: 'Un banco para sentarse, dos cestas para zapatos y bolsas, y un jarrón de tierra roja junto a la puerta.',
     img: '/img/amb/banco-junto-a-ventana.jpg',
     imgSm: '/img/amb/banco-junto-a-ventana-sm.jpg',
     puntos: [
