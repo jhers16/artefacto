@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo · artefacto</title>
+  <meta name="description" content="Mobiliario, iluminación, decoración y textiles hechos a mano por seis talleres de Bolivia. Filtra por material, taller, precio y disponibilidad.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/catalogo.css">
+</head>
+<body data-page="catalogo" data-nav="">
+  <script>(function(){var p=new URLSearchParams(location.search);var c=p.get('cat');document.body.dataset.nav=['mobiliario','iluminacion','decoracion','textiles'].indexOf(c)>-1?c:(p.get('novedades')?'novedades':'');})();</script>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="contenedor catalogo"><p class="cat-cargando" role="status">Cargando piezas…</p></div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/catalogo.js"></script>
+</body>
+</html>

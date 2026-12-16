@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Página no encontrada · artefacto</title>
+  <meta name="description" content="La página que buscas no existe o cambió de lugar.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/info.css">
+</head>
+<body data-page="error404" data-nav="">
+  <div id="site-header"></div>
+  <main id="main" class="e404">
+    <section class="contenedor e404__cuerpo">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="titulo-serif e404__titulo">Esta página se perdió en el camino</h1>
+      <p class="info-lead">Puede que el enlace esté incompleto o que la pieza ya no esté en el catálogo. Busca lo que necesitas o sigue por alguno de estos caminos.</p>
+      <form class="e404__buscar" action="/buscar" method="get" role="search">
+        <label class="sr-only" for="e404-q">Buscar en artefacto</label>
+        <input class="input" id="e404-q" name="q" type="search" placeholder="Busca sillas, lámparas, talleres…" required>
+        <button class="btn btn--primario" type="submit">Buscar</button>
+      </form>
+      <ul class="e404__enlaces">
+        <li><a class="chip" href="/catalogo?cat=mobiliario">Mobiliario</a></li>
+        <li><a class="chip" href="/catalogo?cat=iluminacion">Iluminación</a></li>
+        <li><a class="chip" href="/catalogo?cat=decoracion">Decoración</a></li>
+        <li><a class="chip" href="/catalogo?cat=textiles">Textiles</a></li>
+        <li><a class="chip" href="/catalogo?novedades=1">Novedades</a></li>
+      </ul>
+      <div class="e404__acciones">
+        <a class="btn btn--contorno" href="/">Volver al inicio</a>
+        <a class="enlace" href="/talleres">Conoce los talleres</a>
+        <a class="enlace" href="/diario">Lee el diario</a>
+        <a class="enlace" href="/ayuda">Ayuda</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/error404.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Asesoría de diseño gratis · artefacto</title>
+  <meta name="description" content="Te ayudamos a elegir piezas hechas a mano para tu casa. Cuéntanos tu ambiente, medidas y presupuesto y te respondemos por WhatsApp.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/info.css">
+</head>
+<body data-page="asesoria" data-nav="">
+  <div id="site-header"></div>
+  <main id="main" class="as">
+    <div class="contenedor" id="as-migas"></div>
+    <section class="contenedor as-intro">
+      <p class="eyebrow">Asesoría de diseño gratis</p>
+      <h1 class="titulo-serif info-h1">Armemos juntos tu ambiente</h1>
+      <p class="info-lead">Una diseñadora de artefacto revisa tu espacio, te propone piezas de los talleres y, si hace falta, coordina un pedido a medida. Es gratis y sin compromiso de compra.</p>
+    </section>
+
+    <section class="contenedor seccion--sm as-pasos" aria-labelledby="as-pasos-titulo">
+      <h2 class="sr-only" id="as-pasos-titulo">Cómo funciona</h2>
+      <ol class="as-pasos__lista">
+        <li class="as-paso reveal">
+          <span class="as-paso__num titulo-serif">01</span>
+          <h3 class="as-paso__titulo">Nos cuentas tu espacio</h3>
+          <p>Completa el formulario con el ambiente, las medidas aproximadas y tu presupuesto. Si tienes fotos o un plano, las envías por WhatsApp.</p>
+        </li>
+        <li class="as-paso reveal">
+          <span class="as-paso__num titulo-serif">02</span>
+          <h3 class="as-paso__titulo">Te proponemos piezas</h3>
+          <p>En 48 horas hábiles recibes una selección de piezas, combinaciones de materiales y, si lo necesitas, un boceto de distribución.</p>
+        </li>
+        <li class="as-paso reveal">
+          <span class="as-paso__num titulo-serif">03</span>
+          <h3 class="as-paso__titulo">Ajustamos con el taller</h3>
+          <p>Si algo debe ir a medida, coordinamos con el taller medidas, maderas y acabados, y te pasamos plazo y precio cerrado.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="banda" aria-labelledby="as-form-titulo">
+      <div class="contenedor seccion as-form-grid">
+        <div class="as-form-grid__texto">
+          <h2 class="titulo-serif info-h2" id="as-form-titulo">Cuéntanos tu proyecto</h2>
+          <p class="info-sub">Al enviar se abre WhatsApp con tu mensaje armado: lo revisas y lo mandas tú. No guardamos ni enviamos tus datos a ningún servidor.</p>
+          <ul class="as-incluye">
+            <li>Propuesta de piezas y materiales</li>
+            <li>Boceto de distribución si lo necesitas</li>
+            <li>Coordinación de pedidos a medida</li>
+            <li>Visita al <a class="enlace" href="/showroom">showroom de Equipetrol</a> con cita</li>
+          </ul>
+        </div>
+        <form class="as-form" id="as-form" novalidate>
+          <div class="as-form__fila">
+            <div class="campo">
+              <label for="as-nombre">Nombre</label>
+              <input id="as-nombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="as-ambiente">Ambiente</label>
+              <select id="as-ambiente" name="ambiente" required></select>
+            </div>
+          </div>
+          <div class="as-form__fila">
+            <div class="campo">
+              <label for="as-medidas">Medidas aproximadas</label>
+              <input id="as-medidas" name="medidas" type="text" placeholder="Ej.: 4 × 3,5 m, techo de 2,6 m">
+            </div>
+            <div class="campo">
+              <label for="as-presupuesto">Presupuesto</label>
+              <select id="as-presupuesto" name="presupuesto">
+                <option value="Hasta Bs 3.000">Hasta Bs 3.000</option>
+                <option value="Bs 3.000 a Bs 8.000" selected>Bs 3.000 a Bs 8.000</option>
+                <option value="Bs 8.000 a Bs 20.000">Bs 8.000 a Bs 20.000</option>
+                <option value="Más de Bs 20.000">Más de Bs 20.000</option>
+                <option value="Aún no lo sé">Aún no lo sé</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="as-mensaje">Mensaje</label>
+            <textarea id="as-mensaje" name="mensaje" rows="5" placeholder="¿Qué te gustaría lograr? Estilo, piezas que ya tienes, colores, plazos…" required></textarea>
+          </div>
+          <p class="as-form__error" id="as-error" role="alert"></p>
+          <button class="btn btn--primario btn--bloque" type="submit">Enviar por WhatsApp</button>
+          <p class="as-form__nota">También puedes escribirnos directo al <a class="enlace" id="as-wa" href="https://wa.me/51949172612" target="_blank" rel="noopener">+51 949 172 612</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/asesoria.js"></script>
+</body>
+</html>

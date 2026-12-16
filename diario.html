@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diario · artefacto</title>
+  <meta name="description" content="Historias de taller, materiales y casas bolivianas: el diario de artefacto.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/editorial.css">
+</head>
+<body data-page="diario" data-nav="diario">
+  <div id="site-header"></div>
+  <main id="main" class="dr">
+    <section class="contenedor dr-cab">
+      <div>
+        <h1 class="dr-h1">Diario</h1>
+        <p class="titulo-serif dr-bajada">Historias de taller, materiales y casas bolivianas</p>
+      </div>
+      <p class="dr-cuenta" id="dr-cuenta"></p>
+    </section>
+    <div class="contenedor">
+      <div class="dr-filtros" role="toolbar" aria-label="Filtrar artículos por categoría" id="dr-filtros"></div>
+    </div>
+
+    <section class="contenedor dr-destacado" id="dr-destacado" aria-label="Artículo destacado"></section>
+
+    <section class="contenedor seccion dr-recientes" aria-labelledby="dr-rec-titulo">
+      <h2 class="dr-h2" id="dr-rec-titulo">Lo más reciente</h2>
+      <div class="dr-grid" id="dr-grid" aria-live="polite"></div>
+      <div class="dr-mas"><button type="button" class="btn btn--contorno" id="dr-mas">Cargar más artículos</button></div>
+    </section>
+
+    <section class="dr-suscripcion" aria-labelledby="dr-sus-titulo">
+      <div class="contenedor dr-suscripcion__grid">
+        <div>
+          <h2 class="titulo-serif dr-suscripcion__titulo" id="dr-sus-titulo">Piezas nuevas y visitas de taller, una vez al mes.</h2>
+          <p class="dr-suscripcion__nota">Sin spam. Te puedes dar de baja cuando quieras.</p>
+        </div>
+        <form class="dr-suscripcion__form" id="dr-form" novalidate>
+          <label class="sr-only" for="dr-email">Correo electrónico</label>
+          <input class="dr-suscripcion__input" id="dr-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="dr-email-error">
+          <button class="btn btn--primario dr-suscripcion__btn" type="submit">Suscribirme</button>
+          <p class="dr-suscripcion__error" id="dr-email-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/diario.js"></script>
+</body>
+</html>

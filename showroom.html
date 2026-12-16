@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Showroom en Santa Cruz · artefacto</title>
+  <meta name="description" content="Visita el showroom de artefacto en Equipetrol, Santa Cruz: piezas de los seis talleres, horarios y cómo agendar tu visita.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/info.css">
+</head>
+<body data-page="showroom" data-nav="">
+  <div id="site-header"></div>
+  <main id="main" class="sh">
+    <div class="contenedor" id="sh-migas"></div>
+    <section class="contenedor sh-intro">
+      <div class="sh-intro__texto">
+        <p class="eyebrow">Showroom · Santa Cruz</p>
+        <h1 class="titulo-serif info-h1">Ven a ver, tocar y sentarte en las piezas</h1>
+        <p class="info-lead">En Equipetrol reunimos piezas de los seis talleres: sillas para probar, lámparas encendidas, telas para tocar y muestras de madera, vidrio y totora. Te atendemos sin apuro y, si quieres, armamos contigo el ambiente completo.</p>
+        <div class="sh-intro__acciones">
+          <a class="btn btn--primario" href="#agendar">Agendar una visita</a>
+          <a class="enlace" id="sh-wa-directo" href="https://wa.me/51949172612" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <figure class="sh-intro__foto" id="sh-foto-principal"></figure>
+    </section>
+
+    <section class="contenedor seccion sh-datos" aria-labelledby="sh-datos-titulo">
+      <h2 class="sr-only" id="sh-datos-titulo">Dirección y horarios</h2>
+      <div class="sh-datos__col">
+        <article class="sh-dato">
+          <p class="eyebrow">Dirección</p>
+          <address class="sh-dato__texto">
+            <strong>Av. San Martín 1250, Equipetrol</strong><br>
+            Entre 3.ª y 4.ª calle Oeste<br>
+            Santa Cruz de la Sierra, Bolivia
+          </address>
+          <p class="sh-dato__nota">Estacionamiento para clientes en la puerta. A dos cuadras del Cristo Redentor.</p>
+          <a class="enlace" href="https://www.openstreetmap.org/?mlat=-17.7665&amp;mlon=-63.1975#map=17/-17.7665/-63.1975" target="_blank" rel="noopener">Abrir en el mapa</a>
+        </article>
+        <article class="sh-dato">
+          <p class="eyebrow">Horarios</p>
+          <table class="sh-horario">
+            <caption class="sr-only">Horario de atención del showroom</caption>
+            <tbody>
+              <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>10:00 – 19:30</td></tr>
+              <tr data-dias="6"><th scope="row">Sábado</th><td>10:00 – 14:00</td></tr>
+              <tr data-dias="0"><th scope="row">Domingo y feriados</th><td>Solo con cita</td></tr>
+            </tbody>
+          </table>
+          <p class="sh-dato__estado" id="sh-estado" aria-live="polite"></p>
+        </article>
+        <article class="sh-dato">
+          <p class="eyebrow">Qué vas a encontrar</p>
+          <ul class="sh-lista">
+            <li>Más de 60 piezas en exhibición, de los seis talleres.</li>
+            <li>Muestrario de maderas, telas, vidrios y acabados.</li>
+            <li>Asesoría de diseño gratis para tu ambiente.</li>
+            <li>Pago con QR Simple, tarjeta o transferencia.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="sh-mapa">
+        <iframe title="Mapa del showroom de artefacto en Equipetrol, Santa Cruz" src="https://www.openstreetmap.org/export/embed.html?bbox=-63.2045%2C-17.7712%2C-63.1905%2C-17.7618&amp;layer=mapnik&amp;marker=-17.7665%2C-63.1975" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <p class="sh-mapa__credito">Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Dirección ficticia, proyecto académico.</p>
+      </div>
+    </section>
+
+    <section class="banda" aria-labelledby="sh-amb-titulo">
+      <div class="contenedor seccion">
+        <div class="info-cab">
+          <div>
+            <h2 class="titulo-serif info-h2" id="sh-amb-titulo">Ambientes armados en el showroom</h2>
+            <p class="info-sub">Cada temporada armamos ambientes completos con piezas de los talleres.</p>
+          </div>
+          <a class="enlace" href="/catalogo">Ver toda la tienda</a>
+        </div>
+        <div class="sh-ambientes" id="sh-ambientes"></div>
+      </div>
+    </section>
+
+    <section class="contenedor seccion sh-agendar" id="agendar" aria-labelledby="sh-ag-titulo">
+      <div class="sh-agendar__texto">
+        <p class="eyebrow">Agendar visita</p>
+        <h2 class="titulo-serif info-h2" id="sh-ag-titulo">Reserva un momento para ti</h2>
+        <p class="info-sub">Elige día y horario y te confirmamos por WhatsApp. Si nos cuentas qué buscas, preparamos las piezas y muestras antes de que llegues.</p>
+        <p class="info-aviso">Al enviar se abre WhatsApp con tu mensaje listo; no guardamos ni enviamos tus datos a ningún servidor.</p>
+      </div>
+      <form class="sh-form" id="sh-form" novalidate>
+        <div class="campo">
+          <label for="sh-nombre">Tu nombre</label>
+          <input id="sh-nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="sh-form__fila">
+          <div class="campo">
+            <label for="sh-fecha">Día</label>
+            <input id="sh-fecha" name="fecha" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="sh-hora">Horario</label>
+            <select id="sh-hora" name="hora" required>
+              <option value="Mañana (10:00 – 13:00)">Mañana (10:00 – 13:00)</option>
+              <option value="Tarde (15:00 – 19:30)">Tarde (15:00 – 19:30)</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="sh-interes">¿Qué te gustaría ver? <span class="campo__opcional">(opcional)</span></label>
+          <input id="sh-interes" name="interes" type="text" placeholder="Ej.: sillas de comedor, lámparas de totora…">
+        </div>
+        <p class="sh-form__error" id="sh-error" role="alert"></p>
+        <button class="btn btn--primario btn--bloque" type="submit">Agendar por WhatsApp</button>
+      </form>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/showroom.js"></script>
+</body>
+</html>

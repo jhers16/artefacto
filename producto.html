@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pieza · artefacto</title>
+  <meta name="description" content="Pieza de diseño hecha a mano en Bolivia: detalles, medidas, cuidados, el taller que la hace y reseñas.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/catalogo.css">
+  <link rel="stylesheet" href="/css/pages/producto.css">
+</head>
+<body data-page="producto" data-nav="">
+  <script type="module">
+    import { porId } from '/js/data/productos.js';
+    const p = porId(new URLSearchParams(location.search).get('id'));
+    if (p) document.body.dataset.nav = p.cat;
+  </script>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="contenedor ficha"><p class="cat-cargando" role="status">Cargando la pieza…</p></div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/producto.js"></script>
+</body>
+</html>

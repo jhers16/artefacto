@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /pago
+Disallow: /confirmacion
+Disallow: /cuenta
+
+Sitemap: https://artefacto-bo.vercel.app/sitemap.xml

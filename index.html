@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>artefacto · Diseño hecho a mano en Bolivia</title>
+  <meta name="description" content="Muebles, luz y textiles de autor, hechos por seis talleres bolivianos de la tierra baja al altiplano. Envío gratis en Santa Cruz desde Bs 1.000 · Paga con QR.">
+  <meta property="og:title" content="artefacto · Diseño hecho a mano en Bolivia">
+  <meta property="og:description" content="Muebles, luz y textiles de autor, hechos por seis talleres de la tierra baja al altiplano.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/img/amb/sala-luz-calida.jpg">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="preload" as="image" href="/img/amb/sala-luz-calida.jpg" imagesrcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida.jpg 1440w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/inicio.css">
+</head>
+<body data-page="inicio" data-nav="">
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <!-- ============ HERO · video en bucle (capas de imagen) ============ -->
+    <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Video de portada: seis ambientes con piezas de artefacto">
+      <div class="hero__escenas" id="hero-escenas">
+        <figure class="hero__escena is-activa">
+          <img src="/img/amb/sala-luz-calida.jpg" srcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida.jpg 1440w" sizes="100vw" alt="Sala con sillones tapizados y luz cálida de tarde" fetchpriority="high" decoding="async" width="1440" height="1920">
+        </figure>
+        <!-- las otras 5 escenas se agregan desde /js/pages/inicio.js y cargan después -->
+      </div>
+      <div class="hero__velo" aria-hidden="true"></div>
+
+      <div class="contenedor hero__contenido">
+        <p class="eyebrow hero__eyebrow">Nueva colección · Seis talleres</p>
+        <h1 class="hero__titulo">Diseño hecho a mano <em class="titulo-serif">en Bolivia.</em></h1>
+        <p class="hero__bajada">Muebles, luz y textiles de autor, hechos por seis talleres de la tierra baja al altiplano.</p>
+        <div class="hero__acciones">
+          <a class="btn btn--claro" href="/catalogo">Comprar ahora</a>
+          <a class="btn btn--contorno-claro" href="/talleres">Conoce los talleres</a>
+        </div>
+      </div>
+
+      <div class="hero__controles">
+        <p class="hero__contador" id="hero-contador" aria-live="polite"><span class="hero__num">01 / 06</span><span class="hero__sep" aria-hidden="true">·</span><span class="hero__leyenda">Sala con luz de tarde</span></p>
+        <button type="button" class="hero__pausa" id="hero-pausa" aria-pressed="false">
+          <svg class="hero__icono hero__icono--pausa" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/></svg>
+          <svg class="hero__icono hero__icono--play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>
+          <span class="hero__pausa-pre">Video en bucle · sin sonido · </span><span class="hero__pausa-txt">Pausar</span>
+        </button>
+        <div class="hero__progreso" id="hero-progreso" role="group" aria-label="Escenas del video"></div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORÍAS ============ -->
+    <section class="ini-seccion ini-categorias" aria-labelledby="t-categorias">
+      <div class="contenedor">
+        <div class="ini-cabeza">
+          <h2 class="ini-h2" id="t-categorias">Compra por categoría</h2>
+          <a class="enlace ini-cabeza__enlace" href="/catalogo">Ver todas</a>
+        </div>
+        <div class="ini-categorias__fila" id="categorias"></div>
+      </div>
+    </section>
+
+    <!-- ============ MÁS VENDIDOS ============ -->
+    <section class="ini-seccion ini-vendidos" aria-labelledby="t-vendidos">
+      <div class="contenedor">
+        <p class="eyebrow">Más vendidos</p>
+        <div class="ini-cabeza ini-cabeza--ajustada">
+          <h2 class="ini-h2" id="t-vendidos">Las piezas más queridas</h2>
+          <div class="ini-cabeza__der">
+            <div class="ini-flechas" aria-label="Desplazar piezas">
+              <button type="button" class="ini-flecha" id="vend-prev" aria-label="Piezas anteriores" aria-controls="vendidos-pista">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="ini-flecha" id="vend-next" aria-label="Piezas siguientes" aria-controls="vendidos-pista">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <a class="enlace ini-cabeza__enlace" id="vendidos-ver" href="/catalogo?orden=relevancia">Ver todo</a>
+          </div>
+        </div>
+        <div class="ini-chips" role="tablist" aria-label="Filtrar piezas">
+          <button type="button" class="chip is-activo" role="tab" aria-selected="true" aria-controls="vendidos-pista" data-filtro="vendidos">Más vendidos</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="vendidos-pista" data-filtro="novedades">Novedades</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="vendidos-pista" data-filtro="pedido">Bajo pedido</button>
+        </div>
+      </div>
+      <div class="contenedor ini-carrusel">
+        <div class="ini-pista" id="vendidos-pista" role="tabpanel" aria-live="polite" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMPRA EL AMBIENTE ============ -->
+    <section class="ini-seccion ini-ambiente" id="ambiente" aria-labelledby="t-ambiente">
+      <div class="contenedor ini-ambiente__grid">
+        <div class="ini-ambiente__foto" id="amb-foto">
+          <img id="amb-img" src="" alt="" loading="lazy" decoding="async" width="1560" height="1120">
+          <div class="ini-ambiente__puntos" id="amb-puntos"></div>
+          <div class="amb-pop" id="amb-pop" hidden></div>
+        </div>
+        <div class="ini-ambiente__info">
+          <p class="eyebrow">Compra el ambiente</p>
+          <div class="ini-chips ini-chips--amb" id="amb-tabs" role="tablist" aria-label="Ambientes"></div>
+          <h2 class="titulo-serif ini-ambiente__titulo" id="t-ambiente">Un comedor para quedarse en la sobremesa</h2>
+          <p class="ini-ambiente__bajada"><span class="solo-escritorio">Tres piezas pensadas para usarse juntas. Toca un punto de la foto para ver cada una.</span><span class="solo-movil">Toca un punto de la foto para ver cada pieza.</span></p>
+          <ol class="amb-lista" id="amb-lista"></ol>
+          <div class="amb-total">
+            <span>Total del ambiente</span>
+            <strong id="amb-total">Bs 0</strong>
+          </div>
+          <button type="button" class="btn btn--primario btn--bloque" id="amb-todo"><span>Agregar las 3 piezas<span class="solo-escritorio"> al carrito</span></span></button>
+          <a class="enlace amb-ver" id="amb-ver" href="/catalogo?ambiente=comedor">Ver todo · Comedor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORIGEN · perfil de altitud ============ -->
+    <section class="banda ini-origen" aria-labelledby="t-origen">
+      <div class="contenedor">
+        <p class="eyebrow">Origen</p>
+        <h2 class="titulo-serif ini-origen__titulo" id="t-origen">Seis talleres, de la tierra baja al altiplano</h2>
+        <div class="ini-origen__pie">
+          <p class="ini-origen__bajada"><span class="solo-escritorio">Cada pieza lleva el nombre de su taller y la altura a la que se hizo: de 416 a 3.841 metros.</span><span class="solo-movil">De 416 a 3.841 metros: cada pieza lleva el nombre de su taller.</span></p>
+          <a class="enlace solo-escritorio" href="/talleres">Conoce los talleres</a>
+        </div>
+        <div class="perfil" id="perfil"></div>
+        <a class="enlace solo-movil perfil__mas" href="/talleres">Conoce los talleres</a>
+      </div>
+    </section>
+
+    <!-- ============ HISTORIA DE TALLER ============ -->
+    <section class="ini-seccion ini-historia" aria-labelledby="t-historia">
+      <div class="contenedor ini-historia__grid">
+        <figure class="ini-historia__foto">
+          <img id="historia-img" src="/img/taller/ceramica-manos.jpg" alt="Manos de ceramista modelando un jarrón en el torno de Casa Barro" loading="lazy" decoding="async" width="1240" height="1200">
+          <span class="etiqueta-pieza">Pieza N.º 024</span>
+          <a class="ini-historia__sello" id="historia-sello" href="/talleres" aria-label="Hecho a mano en Bolivia: conoce los talleres"></a>
+        </figure>
+        <div class="ini-historia__texto">
+          <p class="eyebrow" id="t-historia">Historia de taller</p>
+          <p class="ini-historia__lugar">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            Casa Barro · Cochabamba · 2.558 m
+          </p>
+          <blockquote class="ini-historia__cita">
+            <p>«La tierra roja de Tiquipaya ya trae su color. Nosotras solo le damos forma.»</p>
+            <footer>— Ceramista de Casa Barro</footer>
+          </blockquote>
+          <p class="ini-historia__desc"><span class="solo-escritorio">En Casa Barro cada</span><span class="solo-movil">Cada</span> jarrón se modela a mano y se quema en horno de leña. Ninguno sale igual al anterior.</p>
+          <div class="ini-historia__enlaces">
+            <a class="enlace" href="/taller?id=casa-barro">Lee la historia</a>
+            <a class="enlace enlace--sin-flecha enlace--sec solo-escritorio" href="/catalogo?taller=casa-barro">Piezas de Casa Barro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASESORÍA ============ -->
+    <section class="ini-asesoria-sec" aria-labelledby="t-asesoria">
+      <div class="contenedor">
+        <div class="ini-asesoria">
+          <div class="ini-asesoria__foto">
+            <img src="/img/amb/sala-suave.jpg" srcset="/img/amb/sala-suave-sm.jpg 506w, /img/amb/sala-suave.jpg 1280w" sizes="(max-width: 1024px) 340px, 460px" alt="Rincón de sala con sillones claros, madera y una planta" loading="lazy" decoding="async" width="1280" height="1920">
+          </div>
+          <div class="ini-asesoria__texto">
+            <svg class="ini-asesoria__icono" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.6 7.6 0 1 1 8.6 18.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <h2 class="ini-asesoria__titulo" id="t-asesoria">Asesoría de diseño gratis</h2>
+            <p class="ini-asesoria__desc">Te ayudamos a elegir medidas, acabados y combinaciones<span class="solo-escritorio"> para tu espacio</span>. Por videollamada, WhatsApp o en el showroom de Equipetrol.</p>
+            <div class="ini-asesoria__acciones">
+              <a class="btn btn--primario" href="/asesoria">Agenda una asesoría</a>
+              <a class="btn btn--contorno" id="asesoria-wa" href="https://wa.me/51949172612" target="_blank" rel="noopener">Escríbenos por WhatsApp
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.6 7.6 0 1 1 8.6 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="ini-asesoria__nota">Respuesta en menos de 24 h · lunes a sábado</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS ============ -->
+    <section class="banda ini-beneficios" aria-label="Beneficios de comprar en artefacto">
+      <div class="contenedor"><ul class="ini-beneficios__lista">
+        <li><a href="/ayuda#envios">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="1.7" fill="#fff" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="1.7" fill="#fff" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span><strong>Envío a todo Bolivia</strong><small>Gratis en Santa Cruz desde Bs 1.000</small></span></a></li>
+        <li><a href="/ayuda#pagos">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM13.5 13.5h3v3h-3zM17.5 17.5h3v3h-3zM17.5 13.5h3v2h-3zM13.5 18h2.5v2.5h-2.5z" fill="currentColor"/></svg>
+          <span><strong>Paga con QR</strong><small>QR Simple, tarjeta o transferencia</small></span></a></li>
+        <li><a href="/talleres">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V20h16V9.5M3 9.5l1.6-5h14.8L21 9.5zM9.5 20v-5.5h5V20M3 9.5c0 1.4 1.1 2.5 2.5 2.5S8 10.9 8 9.5c0 1.4 1.1 2.5 2.5 2.5h3c1.4 0 2.5-1.1 2.5-2.5 0 1.4 1.1 2.5 2.5 2.5S21 10.9 21 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><strong>Hecho a mano</strong><small>Seis talleres bolivianos</small></span></a></li>
+        <li><a href="/ayuda#devoluciones">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>Devolución en 14 días</strong><small>Sin costo en piezas de stock</small></span></a></li>
+      </ul></div>
+    </section>
+
+    <!-- ============ DIARIO ============ -->
+    <section class="ini-seccion ini-diario" aria-labelledby="t-diario">
+      <div class="contenedor">
+        <div class="ini-cabeza">
+          <h2 class="titulo-serif ini-diario__titulo" id="t-diario">Del diario</h2>
+          <a class="enlace ini-cabeza__enlace" href="/diario"><span class="solo-escritorio">Ver el diario</span><span class="solo-movil">Ver todo</span></a>
+        </div>
+      </div>
+      <div class="contenedor ini-diario__wrap">
+        <div class="ini-diario__lista" id="diario"></div>
+      </div>
+    </section>
+
+    <!-- ============ SUSCRIPCIÓN ============ -->
+    <section class="ini-suscripcion" aria-labelledby="t-suscripcion">
+      <div class="contenedor ini-suscripcion__grid">
+        <div>
+          <h2 class="titulo-serif ini-suscripcion__titulo" id="t-suscripcion">Piezas nuevas y visitas de taller, una vez al mes.</h2>
+          <p class="ini-suscripcion__nota">Sin spam. Te puedes dar de baja cuando quieras.</p>
+        </div>
+        <form class="ini-suscripcion__form" id="form-suscripcion" novalidate>
+          <div class="ini-suscripcion__fila">
+            <label class="sr-only" for="sus-correo">Tu correo electrónico</label>
+            <input id="sus-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="sus-msg">
+            <button type="submit" class="btn btn--oscuro ini-suscripcion__btn">Suscribirme</button>
+          </div>
+          <p class="ini-suscripcion__msg" id="sus-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/inicio.js"></script>
+</body>
+</html>

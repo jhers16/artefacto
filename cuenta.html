@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi cuenta · artefacto</title>
+  <meta name="description" content="Tus pedidos, favoritos y ayuda en artefacto.">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages/info.css">
+</head>
+<body data-page="cuenta" data-nav="">
+  <div id="site-header"></div>
+  <main id="main" class="cu">
+    <div class="contenedor" id="cu-migas"></div>
+    <section class="contenedor cu-cab">
+      <div>
+        <p class="eyebrow">Mi cuenta</p>
+        <h1 class="titulo-serif info-h1" id="cu-saludo">Hola</h1>
+        <p class="info-lead">Aquí ves los pedidos hechos desde este navegador, tus favoritos y cómo contactarnos. No necesitas contraseña: los datos se guardan solo en tu dispositivo.</p>
+      </div>
+    </section>
+
+    <div class="contenedor cu-layout">
+      <section class="cu-pedidos" aria-labelledby="cu-ped-titulo">
+        <div class="info-cab">
+          <h2 class="info-h2-sans" id="cu-ped-titulo">Mis pedidos</h2>
+          <span class="cu-cuenta" id="cu-cuenta"></span>
+        </div>
+        <div id="cu-lista"></div>
+      </section>
+
+      <aside class="cu-accesos" aria-label="Accesos rápidos">
+        <a class="cu-acceso" href="/favoritos">
+          <span class="cu-acceso__ico" data-ico="corazon"></span>
+          <span><strong>Favoritos</strong><small id="cu-favs">Las piezas que guardaste</small></span>
+        </a>
+        <a class="cu-acceso" href="/carrito">
+          <span class="cu-acceso__ico" data-ico="bolsa"></span>
+          <span><strong>Carrito</strong><small id="cu-carrito">Revisa lo que vas a llevar</small></span>
+        </a>
+        <a class="cu-acceso" href="/ayuda">
+          <span class="cu-acceso__ico" data-ico="ayuda"></span>
+          <span><strong>Ayuda</strong><small>Envíos, devoluciones, cuidados y pagos</small></span>
+        </a>
+        <a class="cu-acceso" id="cu-wa" href="https://wa.me/51949172612" target="_blank" rel="noopener">
+          <span class="cu-acceso__ico" data-ico="whatsapp"></span>
+          <span><strong>WhatsApp</strong><small>+51 949 172 612 · respondemos en horario de tienda</small></span>
+        </a>
+        <a class="cu-acceso" href="/showroom">
+          <span class="cu-acceso__ico" data-ico="tienda"></span>
+          <span><strong>Showroom</strong><small>Av. San Martín, Equipetrol · Santa Cruz</small></span>
+        </a>
+        <p class="info-aviso">Sitio académico de demostración: no hay registro ni contraseñas y no se realizan cobros.</p>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/cuenta.js"></script>
+</body>
+</html>
