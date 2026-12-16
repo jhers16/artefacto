@@ -113,7 +113,7 @@ function pintar(t) {
         ${t.cita ? `<blockquote class="tt-cita"><p class="titulo-serif">«${esc(String(t.cita).replace(/^[«"]|[»"]$/g, ''))}»</p>${t.autor ? `<footer>— ${esc(t.autor)}</footer>` : ''}</blockquote>` : ''}
       </div>
       <figure class="tt-sobre__foto reveal">
-        <img src="${esc(retrato)}" alt="${esc(t.autor ? `${t.autor} en ${t.nombre}` : `Interior del taller ${t.nombre}`)}" width="596" height="760" loading="lazy" decoding="async">
+        <img src="${esc(retrato)}" alt="${esc(t.retratoAlt || (t.autor ? `${t.autor} en ${t.nombre}` : `Interior del taller ${t.nombre}`))}" width="596" height="760" loading="lazy" decoding="async">
         <figcaption>${esc(t.retratoPie || t.pie || (t.autor ? `${t.autor}, en el taller ${t.nombre}.` : `El taller ${t.nombre}, en ${t.ciudad}.`))}</figcaption>
       </figure>
     </section>
@@ -135,8 +135,8 @@ function pintar(t) {
     <section class="contenedor seccion tt-piezas" aria-labelledby="tt-piezas-titulo">
       <div class="tt-cab">
         <div>
-          <h2 class="tt-h2 tt-h2--sec" id="tt-piezas-titulo">Piezas de ${esc(t.nombre)}</h2>
-          <p class="tt-sub">Todas hechas en el taller, en ${esc(t.ciudad)}.</p>
+          <h2 class="tt-h2 tt-h2--sec" id="tt-piezas-titulo">Sus piezas</h2>
+          <p class="tt-sub">En la tienda, con envío a todo Bolivia.</p>
         </div>
         <a class="enlace" href="${urlCat}">Ver las ${piezas.length} piezas</a>
       </div>
@@ -148,18 +148,18 @@ function pintar(t) {
     <section class="contenedor tt-contacto">
       <article class="tt-caja reveal">
         <p class="eyebrow">Visita el taller</p>
-        <h2 class="titulo-serif tt-caja__titulo">Conoce el taller en ${esc(t.ciudad)}</h2>
+        <h2 class="titulo-serif tt-caja__titulo">De visita en ${esc(t.ciudad)}</h2>
         <p>${esc(t.visita || 'Abrimos el taller con cita, de martes a sábado. Ves los materiales, los procesos y las piezas en curso.')}</p>
         <div class="tt-caja__acciones">
           <a class="btn btn--contorno" href="${waLink(msgVisita)}" target="_blank" rel="noopener">Agendar una visita ${ICO.reloj}</a>
           <span class="tt-caja__lugar">${ICO.pin}${esc(t.direccion || t.barrio || t.ciudad)}</span>
         </div>
-        <p class="tt-caja__nota">¿Estás en Santa Cruz? Mira piezas de los seis talleres en el <a class="enlace" href="/showroom">showroom de Equipetrol</a>.</p>
+        <p class="tt-caja__nota">¿Estás en Santa Cruz? Mira y toca muestras de los seis talleres en el <a class="enlace" href="/showroom">showroom de Equipetrol</a>.</p>
       </article>
       <article class="tt-caja reveal">
         <p class="eyebrow">Pedidos a medida</p>
         <h2 class="titulo-serif tt-caja__titulo">Una pieza hecha para tu espacio</h2>
-        <p>Cuéntanos medidas, material y acabado. El taller te responde con un boceto y un presupuesto en 5 días hábiles.</p>
+        <p>Cuéntanos medidas, material y acabado. En 5 días hábiles recibes un boceto y un presupuesto.</p>
         <div class="tt-caja__acciones">
           <a class="btn btn--primario" href="/asesoria?taller=${encodeURIComponent(t.slug)}">Solicitar pedido a medida ${ICO.flecha}</a>
           <a class="enlace" href="${waLink(msgPedido)}" target="_blank" rel="noopener">Escribir por WhatsApp</a>

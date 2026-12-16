@@ -48,8 +48,8 @@ export function lectura(l) {
 export const COORDS = {
   'santa cruz': '17°47′ S · 63°11′ O',
   'tarija': '21°32′ S · 64°44′ O',
-  'cochabamba': '17°23′ S · 66°10′ O',
-  'sucre': '19°02′ S · 65°15′ O',
+  'cochabamba': '17°23′ S · 66°09′ O',
+  'sucre': '19°03′ S · 65°16′ O',
   'la paz': '16°30′ S · 68°09′ O',
   'copacabana': '16°10′ S · 69°05′ O'
 };

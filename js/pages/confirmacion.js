@@ -1,5 +1,5 @@
 // /confirmacion — D10 (escritorio) y M10 (móvil). Lee el último pedido guardado.
-import { orders, formatBs, esc, waLink, toast, sello } from '/js/app.js';
+import { orders, perfil, formatBs, esc, waLink, toast, sello } from '/js/app.js';
 import { tallerPorSlug } from '/js/data/talleres.js';
 import { porId } from '/js/data/productos.js';
 import { ico, usd } from '/js/pages/checkout.js';
@@ -40,10 +40,10 @@ function pintar(p) {
   const exterior = ent.metodo === 'exterior', showroom = ent.metodo === 'showroom';
 
   const etapas = [
-    { t: 'Pedido recibido', d: `${mismoDia(fecha, hoy) ? 'Hoy, ' : ''}${fmtCorto(fecha)} · ${fmtHora(fecha)}`, s: 'hecho', extra: pagado ? `Pagado con ${p.pago?.etiqueta || ''}` : 'Pago por verificar (hasta 24 h hábiles)' },
+    { t: pagado ? 'Confirmado' : 'Reservado', d: `${mismoDia(fecha, hoy) ? 'Hoy, ' : ''}${fmtCorto(fecha)} · ${fmtHora(fecha)}`, s: 'hecho', extra: pagado ? `Pagado con ${p.pago?.etiqueta || ''}` : 'Pago por verificar (hasta 24 h hábiles)' },
     { t: 'En el taller', d: fab ? `Desde el ${fmtCorto(masDias(fecha, 1))}` : 'Embalaje a mano', s: 'actual' },
-    { t: showroom ? 'Lista para retirar' : 'En camino', d: exterior ? 'Según la cotización' : `Aprox. ${fmtCorto(salida)}`, s: '' },
-    { t: showroom ? 'Retirada' : 'Entregado', d: exterior ? 'Te confirmamos la fecha' : rangoCorto(llegaA, llegaB), s: '' }
+    { t: showroom ? 'Listo para retirar' : 'En camino', d: exterior ? 'Según la cotización' : `Aprox. ${fmtCorto(salida)}`, s: '' },
+    { t: showroom ? 'Retirado' : 'Entregado', d: exterior ? 'Te confirmamos la fecha' : rangoCorto(llegaA, llegaB), s: '' }
   ];
 
   const enStock = lineas.filter(l => l.estado !== 'bajo-pedido');
@@ -90,7 +90,7 @@ function pintar(p) {
     <div class="cf-estado" id="estado">
       <div class="cf-estado__cab">
         <h2 class="cf-h2" id="estado-t">Estado de tu pedido</h2>
-        <p class="cf-estado__fecha">${exterior ? 'Entrega: según la cotización del flete' : `${showroom ? 'Lista para retirar' : 'Entrega estimada'}: ${esc(rangoFechas(llegaA, llegaB))}`}</p>
+        <p class="cf-estado__fecha">${exterior ? 'Entrega: según la cotización del flete' : `${showroom ? 'Listo para retirar' : 'Entrega estimada'}: ${esc(rangoFechas(llegaA, llegaB))}`}</p>
       </div>
       <ol class="cf-etapas">
         ${etapas.map((e, i) => `<li class="cf-etapa ${e.s ? 'is-' + e.s : ''}" ${e.s === 'actual' ? 'aria-current="step"' : ''}>
@@ -128,7 +128,7 @@ function pintar(p) {
         <div><dt>${showroom ? 'Retira' : 'Entrega en'}</dt><dd>${esc(entregaTxt)}</dd></div>
         <div><dt>Envío</dt><dd>${esc(envioTxt)}</dd></div>
         <div><dt>Pago</dt><dd>${esc(pagoTxt)}</dd></div>
-        <div><dt>Comprobante</dt><dd>Factura a NIT/CI ${esc(p.factura?.nit || '')} · se envía a tu correo</dd></div>
+        <div><dt>Comprobante</dt><dd>${p.factura?.nit ? `Factura a NIT/CI ${esc(p.factura.nit)}` : 'Factura a consumidor final (sin NIT)'} · se envía a tu correo</dd></div>
         ${p.regalo ? `<div><dt>Regalo</dt><dd>Sin precios en el paquete${p.regalo.nota ? ` · «${esc(p.regalo.nota)}»` : ''}</dd></div>` : ''}
       </dl>
       <dl class="cf-totales">
@@ -147,16 +147,16 @@ function pintar(p) {
       <span class="cf-ayuda__ico">${ico('chat', 22)}</span>
       <div>
         <h2 class="cf-h3">¿Dudas con tu pedido?</h2>
-        <p>Escríbenos por WhatsApp y cita tu número ${esc(p.numero)}. Respondemos de lunes a sábado, de 9 a 19 h. También puedes revisar <a class="enlace-sub" href="/ayuda#envios">envíos y plazos</a>.</p>
+        <p>Escríbenos por WhatsApp y cita tu número <span class="cf-nowrap">${esc(p.numero)}</span>. Respondemos de lunes a sábado, de 9 a 19 h. También puedes revisar <a class="enlace-sub" href="/ayuda#envios">envíos y plazos</a>.</p>
         <a class="btn btn--contorno btn--sm" href="${waLink(waTexto)}" target="_blank" rel="noopener">Escribir por WhatsApp ${ico('chat', 16)}</a>
       </div>
     </div>
     <div class="cf-ayuda__card">
       <span class="cf-ayuda__ico">${ico('user', 22)}</span>
       <div>
-        <h2 class="cf-h3">Crea tu cuenta con 1 clic</h2>
-        <p>Usamos el correo de este pedido. Sigue tus pedidos, guarda favoritos y compra más rápido la próxima vez.</p>
-        <a class="btn btn--contorno btn--sm" href="/cuenta">Crear mi cuenta</a>
+        <h2 class="cf-h3">Tu pedido queda en Mi cuenta</h2>
+        <p>${perfil.get() ? 'Lo guardamos junto a tus datos, en este dispositivo. Desde ahí ves en qué etapa está.' : 'Compraste sin registrarte: el pedido queda guardado en este dispositivo y puedes seguirlo con su número.'}</p>
+        <a class="btn btn--contorno btn--sm" href="/cuenta">Ver mis pedidos</a>
       </div>
     </div>
   </section>`;

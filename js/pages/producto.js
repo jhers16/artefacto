@@ -28,7 +28,6 @@ const ico = {
 };
 
 /* ---------- textos por categoría (del Figma) ---------- */
-const VERBO = { 'estudio-pirai': 'Tallad', 'oficio-sur': 'Hech', 'casa-barro': 'Modelad', 'colectivo-totora': 'Tejid', 'luz-de-valle': 'Soplad', 'taller-andesita': 'Forjad' };
 const COORDS = {
   'Santa Cruz': ['SANTA CRUZ DE LA SIERRA', '17°47′ S · 63°11′ O'],
   Copacabana: ['COPACABANA', '16°10′ S · 69°05′ O'],
@@ -38,35 +37,56 @@ const COORDS = {
   'La Paz': ['LA PAZ', '16°30′ S · 68°09′ O'],
 };
 const ETQ_VARIANTE = { mobiliario: 'Acabado', iluminacion: 'Tono', decoracion: 'Acabado', textiles: 'Color' };
-const BENEFICIOS = {
-  mobiliario: [[ico.check, 'Madera certificada', 'Maderas de bosques manejados del oriente boliviano'], [ico.tienda, 'Uniones sin tornillos', 'Espiga y cola tradicional, más firme con los años'], [ico.info, '2 años de garantía', 'Cubre estructura y uniones; el tapizado, 1 año']],
-  iluminacion: [[ico.check, 'Hecha a mano', 'Tejida, soplada o forjada pieza por pieza en el taller'], [ico.tienda, 'Luz cálida y tamizada', 'Incluye foco LED cálido de 2.700 K y kit de montaje'], [ico.info, '2 años de garantía', 'Cubre la pantalla, el cableado y el florón']],
-  decoracion: [[ico.check, 'Pieza única', 'La cocción o el tejido a mano hacen que ninguna sea igual'], [ico.tienda, 'Materiales del lugar', 'Arcilla, vidrio y totora de cada región del taller'], [ico.info, 'Embalaje antigolpes', 'Si llega dañada, la reponemos sin costo']],
-  textiles: [[ico.check, 'Fibras naturales', 'Lana de llama, alpaca, lino y totora hiladas a mano'], [ico.tienda, 'Tintes vegetales', 'Colores de plantas del altiplano, sin químicos agresivos'], [ico.info, '1 año de garantía', 'Cubre costuras, flecos y tejido']],
+/* Cada texto depende del oficio real de la pieza (p.oficio: tallado, tejido, soplado, modelado, labrado, forjado, cosido, moldeado). */
+const CAUSA = { tallado: 'la veta de la madera', tejido: 'el tejido a mano', soplado: 'el soplado a boca', modelado: 'la cocción a leña', labrado: 'el labrado a cincel', forjado: 'el forjado a mano', cosido: 'el curtido natural del cuero', moldeado: 'la cera natural' };
+const mayus = (t) => String(t || '').charAt(0).toUpperCase() + String(t || '').slice(1);
+function beneficiosDe(p) {
+  const o = p.oficio;
+  if (p.cat === 'mobiliario') return o === 'labrado'
+    ? [[ico.check, 'Andesita de Comanche', 'Piedra volcánica de una cantera familiar del altiplano'], [ico.tienda, 'Labrada a cincel', 'Cada pieza tiene poros y vetas únicos'], [ico.info, '2 años de garantía', 'Cubre la piedra y la base de latón']]
+    : [[ico.check, 'Madera certificada', 'Maderas de bosques manejados del oriente boliviano'], [ico.tienda, 'Uniones sin tornillos', 'Espiga y cola tradicional, más firme con los años'], [ico.info, '2 años de garantía', 'Cubre estructura y uniones; el tapizado, 1 año']];
+  if (p.cat === 'iluminacion') {
+    const luz = p.sub === 'pantallas' ? [ico.tienda, 'Se adapta a tu lámpara', 'Aro de ajuste para portalámparas E27 estándar']
+      : p.sub === 'faroles' ? [ico.tienda, 'Luz de vela', 'Para vela o luz LED a pilas, dentro o fuera de casa']
+      : [ico.tienda, 'Luz cálida y tamizada', 'Incluye foco LED cálido de 2.700 K'];
+    const gar = p.sub === 'colgantes' ? 'Cubre la pantalla, el cableado y el florón' : ['pantallas', 'faroles'].includes(p.sub) ? 'Cubre la estructura y las terminaciones' : 'Cubre la pieza y el cableado';
+    return [[ico.check, 'Hecha a mano', mayus(`${CAUSA[o] || 'el trabajo a mano'} hace que cada una sea distinta`)], luz, [ico.info, '2 años de garantía', gar]];
+  }
+  if (p.cat === 'decoracion') return [[ico.check, 'Pieza única', mayus(`${CAUSA[o] || 'el trabajo a mano'} hace que ninguna sea igual`)], [ico.tienda, 'Materiales del lugar', 'Arcilla, vidrio, piedra y fibras de la región de cada taller'], [ico.info, 'Embalaje antigolpes', 'Si llega dañada, la reponemos sin costo']];
+  return [[ico.check, 'Fibras naturales', 'Lana de llama, alpaca, lino y totora trabajadas a mano'], [ico.tienda, 'Tintes vegetales', 'Colores de plantas del altiplano, sin químicos agresivos'], [ico.info, '1 año de garantía', 'Cubre costuras, flecos y tejido']];
+}
+const FAB = {
+  tallado: ['Se corta y talla la madera; se tejen los asientos si los lleva.', 'Aceite natural y cera de abeja, a mano.'],
+  tejido: ['Se arma la estructura o se prepara la fibra, y se teje a mano.', 'Remate de bordes y secado al aire.'],
+  labrado: ['Se corta el bloque y se labra la piedra a cincel.', 'Pulido a mano y montaje de las partes de latón.'],
+  forjado: ['Se forja el latón y se labra la piedra de la base.', 'Patinado del latón y montaje.'],
+  soplado: ['Se sopla el vidrio a boca, con caña.', 'Recocido lento para que el vidrio no guarde tensiones.'],
+  modelado: ['Se modela la arcilla en torno.', 'Secado lento, engobe y cocción a leña.'],
+  cosido: ['Se curte el cuero con taninos vegetales y se corta a mano.', 'Costura a mano con hilo encerado.'],
+  moldeado: ['Se funde la cera de abeja y se forman las velas.', 'Curado de la cera y faja de totora tejida.']
 };
-const PASOS = {
-  mobiliario: [['Fabricación', 'Semanas 1 a 3', 'Se corta y talla la madera; se tejen el lino o el cuero.'], ['Acabado', 'Semana 4', 'Aceite natural y cera de abeja, a mano.'], ['Control de calidad', 'Semana 4 a 5', 'Revisamos uniones, nivel y acabado. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje protegido; armada y lista para usar.']],
-  iluminacion: [['Fabricación', 'Semanas 1 a 2', 'Se teje, sopla o forja la pantalla a mano.'], ['Montaje', 'Semana 2', 'Tinte vegetal opcional y montaje del cableado.'], ['Control de calidad', 'Semana 3', 'Probamos la luz y la terminación. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje protegido, con kit de instalación.']],
-  decoracion: [['Fabricación', 'Días 1 a 3', 'Se modela la arcilla, se sopla el vidrio o se teje la fibra.'], ['Acabado', 'Días 4 a 6', 'Secado lento, engobe y cocción a leña.'], ['Control de calidad', 'Día 7', 'Revisamos cada pieza a contraluz. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje antigolpes con papel reciclado.']],
-  textiles: [['Fabricación', 'Días 1 a 2', 'Se hila y se tiñe la lana con plantas del altiplano.'], ['Tejido', 'Días 3 a 7', 'Se teje en telar de pedal y se anudan los flecos.'], ['Control de calidad', 'Día 8', 'Revisamos tejido, medidas y flecos. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Doblada en bolsa de algodón reutilizable.']],
-};
-const FAQ1 = {
-  mobiliario: ['¿Puedo cambiar el acabado después de pedirla?', 'Sí, durante los primeros 3 días, antes de que empiece el tallado. Después el cambio tiene costo.'],
-  iluminacion: ['¿Puedo cambiar el tono después de pedirlo?', 'Sí, durante los primeros 3 días, antes de que empiece el tejido. Después el cambio tiene costo.'],
-  decoracion: ['¿Cada pieza es igual a la de la foto?', 'Cada pieza es única: el tono y la forma varían un poco por la cocción a leña o el soplado a mano.'],
-  textiles: ['¿Puedo pedirla en otra medida?', 'Sí, tejemos a medida desde 100 × 150 cm. El pedido especial tarda unas 3 semanas.'],
-};
+function pasosDe(p) {
+  const [fab, acab] = FAB[p.oficio] || FAB.tallado;
+  if (p.cat === 'mobiliario') return [['Fabricación', 'Semanas 1 a 3', fab], ['Acabado', 'Semana 4', acab], ['Control de calidad', 'Semana 4 a 5', 'Revisamos uniones, nivel y acabado. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje protegido; lista para usar.']];
+  if (p.cat === 'iluminacion') return [['Fabricación', 'Semanas 1 a 2', fab], ['Montaje', 'Semana 2', p.sub === 'faroles' || p.sub === 'pantallas' ? acab : 'Montaje del cableado y del portalámparas.'], ['Control de calidad', 'Semana 3', 'Probamos la luz y la terminación. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje protegido, con lo necesario para instalarla.']];
+  if (p.cat === 'decoracion') return [['Fabricación', 'Días 1 a 3', fab], ['Acabado', 'Días 4 a 6', acab], ['Control de calidad', 'Día 7', 'Revisamos cada pieza una por una. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Embalaje antigolpes con papel reciclado.']];
+  const m = sinT(p.material);
+  const prep = /totora/.test(m) ? 'Se cosecha y se seca la totora del lago.' : /lino/.test(m) ? 'Se prepara el hilo de lino crudo.' : /cuero/.test(m) ? 'Se curte el cuero con taninos vegetales.' : 'Se hila y se tiñe la lana con plantas del altiplano.';
+  const hacer = /cuero/.test(m) ? ['Costura', 'Días 3 a 7', 'Se corta y se cose a mano con hilo encerado.'] : ['Tejido', 'Días 3 a 7', /totora/.test(m) ? 'Se trenza o se teje a mano en el taller.' : 'Se teje en telar y se rematan los bordes.'];
+  return [['Preparación', 'Días 1 a 2', prep], hacer, ['Control de calidad', 'Día 8', 'Revisamos tejido, medidas y terminaciones. Te enviamos fotos.'], ['Entrega', '3 a 5 días hábiles', 'Doblada en bolsa de algodón reutilizable.']];
+}
+function faq1De(p) {
+  if (p.cat === 'mobiliario') return ['¿Puedo cambiar el acabado después de hacer el pedido?', 'Sí, durante los primeros 3 días, antes de que empiece la fabricación. Después el cambio tiene costo.'];
+  if (p.cat === 'iluminacion') return ['¿Puedo cambiar el tono después de hacer el pedido?', 'Sí, durante los primeros 3 días, antes de que empiece la fabricación. Después el cambio tiene costo.'];
+  if (p.cat === 'decoracion') return ['¿Cada pieza es igual a la de la foto?', `Cada pieza es única: el tono y la forma varían un poco por ${CAUSA[p.oficio] || 'el trabajo a mano'}.`];
+  return ['¿Se puede pedir en otra medida?', 'Sí, tejemos a medida. El pedido especial tarda unas 3 semanas.'];
+}
 const CIUDADES = [['Santa Cruz de la Sierra', 2], ['La Paz', 3], ['Cochabamba', 3], ['Sucre', 4], ['Tarija', 4], ['Oruro', 4], ['Potosí', 5], ['Trinidad', 5], ['Cobija', 7]];
 
 /* ---------- helpers ---------- */
-const femenino = (nombre) => /a$|ón de|^(silla|mesa|l[aá]mpara|manta|estanter[ií]a|vasija|cesta|banca|funda|repisa|alfombra)/i.test(nombre.split(' ')[0]) && !/^(jarr[oó]n|cojín|tapiz|banco|colgante|aparador|camino|cesto|florero|vaso|individuales|juego|aplique|farol)/i.test(nombre);
-function origen(p, t) {
-  if (p.origen) return p.origen;
-  const base = VERBO[p.taller] || 'Hech';
-  const plural = /^(individuales|cestas|juego|set)/i.test(p.nombre);
-  const fin = plural ? (/^juego|^set/i.test(p.nombre) ? 'o' : (femenino(p.nombre) ? 'as' : 'os')) : (femenino(p.nombre) ? 'a' : 'o');
-  return `${base}${fin} en ${t?.ciudad || 'Bolivia'}`;
-}
+const ART = { m: 'el', f: 'la', mp: 'los', fp: 'las' };
+const PRON = { m: 'lo', f: 'la', mp: 'los', fp: 'las' };
+const HECHO = { m: 'hecho', f: 'hecha', mp: 'hechos', fp: 'hechas' };
 const pluralize = (n, s, pl) => `${n} ${n === 1 ? s : pl}`;
 function semanas(plazo, estado) {
   const nums = String(plazo || '').match(/\d+/g)?.map(Number) || [];
@@ -93,36 +113,437 @@ function noEncontrado() {
   bindCardEvents(main.querySelector('.ficha-vacia'));
 }
 
-/* ---------- dibujo de medidas ---------- */
-function dibujo(p) {
-  let m = p.medidas || {};
-  const num = (s) => parseFloat(String(s || '').replace(',', '.'));
-  const plano = !m.alto && m.largo; // textiles: ancho × largo
-  const alto = num(plano ? m.largo : m.alto), ancho = num(m.ancho || m.diametro), fondo = num(m.fondo);
-  m = { ...m, alto: plano ? m.largo : m.alto, ancho: m.ancho || m.diametro };
-  if (!alto && !ancho) return '';
-  const W = 520, H = 340;
-  const esc_ = Math.min(220 / (ancho || alto), 230 / (alto || ancho));
-  const w = Math.max(40, (ancho || alto) * esc_), h = Math.max(30, (alto || ancho) * esc_);
-  const x0 = 90, y0 = 40 + (230 - h);
-  const fw = fondo ? Math.max(30, fondo * esc_) : 0;
-  const lado = fondo ? `<g transform="translate(${x0 + w + 70},0)">
-      <text x="${fw / 2}" y="24" class="dib-tit">Lateral</text>
-      <rect x="0" y="${y0}" width="${fw}" height="${h}" class="dib-pieza"/>
-      <line x1="0" x2="${fw}" y1="${y0 + h + 30}" y2="${y0 + h + 30}" class="dib-cota"/><line x1="0" x2="0" y1="${y0 + h + 24}" y2="${y0 + h + 36}" class="dib-cota"/><line x1="${fw}" x2="${fw}" y1="${y0 + h + 24}" y2="${y0 + h + 36}" class="dib-cota"/>
-      <text x="${fw / 2}" y="${y0 + h + 52}" class="dib-txt">${esc(m.fondo)}</text></g>` : '';
-  const total = x0 + w + (fondo ? 70 + fw : 0) + 30;
-  return `<figure class="ficha-dibujo">
-    <svg viewBox="0 0 ${Math.max(W, total)} ${H}" role="img" aria-label="Dibujo de medidas: ${esc([m.ancho && 'ancho ' + m.ancho, m.fondo && 'fondo ' + m.fondo, m.alto && 'alto ' + m.alto].filter(Boolean).join(', '))}">
-      <text x="${x0 + w / 2}" y="24" class="dib-tit">${plano ? 'Vista superior' : 'Frente'}</text>
-      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" class="dib-pieza"/>
-      ${alto ? `<line x1="${x0 - 40}" x2="${x0 - 40}" y1="${y0}" y2="${y0 + h}" class="dib-cota"/><line x1="${x0 - 46}" x2="${x0 - 34}" y1="${y0}" y2="${y0}" class="dib-cota"/><line x1="${x0 - 46}" x2="${x0 - 34}" y1="${y0 + h}" y2="${y0 + h}" class="dib-cota"/>
-      <text x="${x0 - 52}" y="${y0 + h / 2 + 4}" class="dib-txt" text-anchor="end">${esc(m.alto)}</text>` : ''}
-      ${ancho ? `<line x1="${x0}" x2="${x0 + w}" y1="${y0 + h + 30}" y2="${y0 + h + 30}" class="dib-cota"/><line x1="${x0}" x2="${x0}" y1="${y0 + h + 24}" y2="${y0 + h + 36}" class="dib-cota"/><line x1="${x0 + w}" x2="${x0 + w}" y1="${y0 + h + 24}" y2="${y0 + h + 36}" class="dib-cota"/>
-      <text x="${x0 + w / 2}" y="${y0 + h + 52}" class="dib-txt">${p.medidas?.diametro ? 'Ø ' : ''}${esc(m.ancho)}</text>` : ''}
-      ${lado}
-    </svg>
-    <figcaption>Dibujo simplificado. Medidas en centímetros, tolerancia ±1 cm por ser hecha a mano.</figcaption></figure>`;
+/* ---------- medidas: tabla y dibujo técnico ---------- */
+const cifra = (n) => String(Math.round(Number(n) * 10) / 10).replace('.', ',');
+const LARGO_PRIMERO = new Set(['mesa', 'escritorio', 'banco', 'aparador', 'aparador-cajones', 'mesa-centro', 'fuente', 'bandeja']);
+
+/** Filas de la tabla de medidas: alto, ancho/largo, fondo o diámetro, extras y peso. */
+function filasMedidas(p) {
+  const m = p.medidas || {};
+  const f = [];
+  if (m.piezas) m.piezas.forEach((x) => f.push([x.nombre, `Ø ${cifra(x.diametro)} × ${cifra(x.alto)} cm`]));
+  else {
+    const largoPrimero = LARGO_PRIMERO.has(p.forma);
+    const plana = ['fuente', 'bandeja'].includes(p.forma);
+    if (m.alto != null && m.largo == null) f.push(['Alto', `${cifra(m.alto)} cm`]);
+    if (m.ancho != null) f.push([largoPrimero ? 'Largo' : 'Ancho', `${cifra(m.ancho)} cm`]);
+    if (m.largo != null) f.push(['Largo', `${cifra(m.largo)} cm`]);
+    if (m.fondo != null) f.push([plana ? 'Ancho' : 'Fondo', `${cifra(m.fondo)} cm`]);
+    if (m.diametro != null) f.push(['Diámetro', `Ø ${cifra(m.diametro)} cm`]);
+    if (m.asiento != null) f.push(['Asiento', `${cifra(m.asiento)} cm`]);
+    if (m.boca != null) f.push(['Boca', `Ø ${cifra(m.boca)} cm`]);
+    if (m.mano != null) f.push(['Mano', `${cifra(m.mano)} cm`]);
+  }
+  if (m.peso != null) f.push(['Peso', `${cifra(m.peso)} kg`]);
+  return f;
+}
+
+/* Primitivas SVG (px). «dib-pieza»: contorno principal; «dib-fino»: líneas interiores; «dib-oculta»: aristas ocultas. */
+const r1 = (n) => Math.round(n * 10) / 10;
+const pth = (d, c = 'dib-pieza') => `<path class="${c}" d="${d}"/>`;
+const rect = (x, y, w, h, rx = 0, c = 'dib-pieza') => `<rect class="${c}" x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(w, 1))}" height="${r1(Math.max(h, 1))}"${rx ? ` rx="${r1(rx)}"` : ''}/>`;
+const lin = (x1, y1, x2, y2, c = 'dib-pieza') => `<line class="${c}" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`;
+const ell = (cx, cy, rx, ry, c = 'dib-pieza') => `<ellipse class="${c}" cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(Math.max(rx, 0.5))}" ry="${r1(Math.max(ry, 0.5))}"/>`;
+const poli = (pts, c = 'dib-pieza') => pth('M' + pts.map(([a, b]) => `${r1(a)} ${r1(b)}`).join(' L') + ' Z', c);
+/** Curva suave (Catmull-Rom) que pasa por los puntos; devuelve solo los segmentos «C». */
+function curva(P) {
+  let d = '';
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(p2[0])} ${r1(p2[1])}`;
+  }
+  return d;
+}
+/** Silueta de revolución (jarrones, cuencos, pantallas): pts = [[radio 0–1, altura 0–1 desde la base]]. */
+function perfil(x, y, w, h, pts, { boca = true, c = 'dib-pieza' } = {}) {
+  const cx = x + w / 2, base = y + h;
+  const D = pts.map(([r, t]) => [cx + (r * w) / 2, base - t * h]);
+  const I = D.map(([a, b]) => [2 * cx - a, b]).reverse();
+  let s = pth(`M${r1(I[I.length - 1][0])} ${r1(D[0][1])} L${r1(D[0][0])} ${r1(D[0][1])}${curva(D)} L${r1(I[0][0])} ${r1(I[0][1])}${curva(I)} Z`, c);
+  const top = pts[pts.length - 1];
+  if (boca && top[0] > 0.05) s += ell(cx, base - top[1] * h, (top[0] * w) / 2, Math.max(1.5, Math.min(5, top[0] * w * 0.08)), 'dib-fino');
+  return s;
+}
+/** Ancho de una silueta de revolución a la altura t (interpolación lineal). */
+const radioEn = (pts, t) => { for (let i = 0; i < pts.length - 1; i++) { const [r0, t0] = pts[i], [r2, t2] = pts[i + 1]; if (t >= t0 && t <= t2) return r0 + ((r2 - r0) * (t - t0)) / ((t2 - t0) || 1); } return pts[pts.length - 1][0]; };
+/** Líneas de tejido o trenza dentro de una silueta. */
+const bandas = (x, y, w, h, pts, ts) => ts.map((t) => { const r = radioEn(pts, t) * w / 2 - 1.5; return lin(x + w / 2 - r, y + h - t * h, x + w / 2 + r, y + h - t * h, 'dib-fino'); }).join('');
+const tMax = (pts) => pts.reduce((a, b) => (b[0] > a[0] ? b : a))[1];
+
+/* Siluetas por tipo. Cada función recibe la caja (x, y, w, h) en px y la escala s (px por cm). */
+const PERFILES = {
+  jarron: (b = 0.44) => [[0.55, 0], [0.88, 0.18], [1, 0.42], [0.86, 0.66], [b, 0.88], [b * 1.04, 0.95], [b * 1.18, 1]],
+  'jarron-alto': (b = 0.31) => [[0.6, 0], [0.95, 0.14], [1, 0.27], [0.62, 0.5], [b, 0.72], [b * 0.95, 0.9], [b * 1.3, 1]],
+  vasija: (b = 0.58) => [[0.5, 0], [0.86, 0.2], [1, 0.48], [0.9, 0.76], [b, 0.94], [b * 1.04, 1]],
+  florero: () => [[0.6, 0], [0.95, 0.18], [1, 0.38], [0.7, 0.6], [0.38, 0.77], [0.42, 0.9], [0.6, 1]],
+  botella: () => [[0.8, 0], [1, 0.14], [1, 0.55], [0.34, 0.78], [0.27, 0.9], [0.31, 1]],
+  cuenco: () => [[0.5, 0], [0.54, 0.07], [0.86, 0.42], [1, 1]],
+  vaso: () => [[0.84, 0], [1, 1]],
+  mortero: () => [[0.62, 0], [0.68, 0.06], [0.95, 0.45], [1, 1]],
+  cesto: () => [[0.84, 0], [0.9, 0.3], [0.97, 0.7], [1, 1]],
+  'cesta-baja': () => [[0.64, 0], [0.86, 0.36], [1, 1]],
+  funda: () => [[0.82, 0], [0.92, 0.6], [1, 0.9], [1, 1]],
+  domo: () => [[1, 0], [0.97, 0.32], [0.8, 0.68], [0.46, 0.92], [0.12, 1]],
+  campana: () => [[1, 0], [0.9, 0.1], [0.62, 0.42], [0.46, 0.78], [0.32, 0.95], [0.2, 1]],
+  farol: () => [[0.84, 0], [1, 0.4], [0.96, 0.8], [0.74, 1]],
+  baseLampara: () => [[0.55, 0], [0.92, 0.28], [0.88, 0.72], [0.34, 0.97], [0.3, 1]],
+  baseCeramica: () => [[0.6, 0], [0.95, 0.3], [0.8, 0.7], [0.36, 0.94], [0.34, 1]]
+};
+
+function silueta(f, x, y, w, h, s, m) {
+  const cx = x + w / 2, B = y + h, F = (cm, min = 2) => Math.max(min, cm * s);
+  switch (f) {
+    /* ---- asientos ---- */
+    case 'silla': case 'sillon': {
+      const as = m.asiento || m.alto * 0.56, ys = B - (as / m.alto) * h, lw = F(3.5, 3), st = F(4, 3);
+      let o = '';
+      if (f === 'sillon') {
+        const ya = ys - h * 0.22;
+        o += rect(x + w * 0.12, y + h * 0.02, w * 0.76, ys - y - h * 0.02, 4);
+        o += [0.3, 0.42, 0.54, 0.66].map((k) => lin(x + w * k + w * 0.02, y + h * 0.08, x + w * k + w * 0.02, ys - 4, 'dib-fino')).join('');
+        o += rect(x, ya, w * 0.16, F(4, 3), 2) + rect(x + w * 0.84, ya, w * 0.16, F(4, 3), 2);
+        o += rect(x + w * 0.04, ya, lw, B - ya) + rect(x + w * 0.96 - lw, ya, lw, B - ya);
+      } else {
+        const y1 = y + h * 0.05, rh = h * 0.09;
+        o += rect(x + w * 0.06, y + h * 0.04, lw * 0.9, ys - y - h * 0.04) + rect(x + w * 0.94 - lw * 0.9, y + h * 0.04, lw * 0.9, ys - y - h * 0.04);
+        o += pth(`M${r1(x + w * 0.03)} ${r1(y1)} Q${r1(cx)} ${r1(y - h * 0.05)} ${r1(x + w * 0.97)} ${r1(y1)} L${r1(x + w * 0.97)} ${r1(y1 + rh)} Q${r1(cx)} ${r1(y - h * 0.05 + rh)} ${r1(x + w * 0.03)} ${r1(y1 + rh)} Z`);
+        o += lin(x + w * 0.06 + lw, y + h * 0.27, x + w * 0.94 - lw, y + h * 0.27, 'dib-fino');
+      }
+      o += rect(x + w * 0.04, ys, lw, B - ys) + rect(x + w * 0.96 - lw, ys, lw, B - ys);
+      o += rect(x, ys - st / 2, w, st, 1.5);
+      o += lin(x + w * 0.04 + lw, ys + (B - ys) * 0.6, x + w * 0.96 - lw, ys + (B - ys) * 0.6, 'dib-fino');
+      return o;
+    }
+    case 'silla-lado': case 'sillon-lado': {
+      const as = m.asiento || m.alto * 0.56, ys = B - (as / m.alto) * h, lw = F(3.5, 3), st = F(4, 3);
+      let o = rect(x + w * 0.04, ys, lw, B - ys);
+      o += poli([[x + w - lw * 1.1, B], [x + w, B], [x + w - lw * 0.9, y], [x + w - lw * 2, y]]);
+      o += rect(x, ys - st / 2, w - lw * 0.9, st, 1.5);
+      if (f === 'sillon-lado') o += rect(x, ys - h * 0.22, w - lw * 1.4, F(4, 3), 2);
+      o += lin(x + w * 0.04 + lw, ys + (B - ys) * 0.6, x + w - lw * 1.1, ys + (B - ys) * 0.6, 'dib-fino');
+      return o;
+    }
+    case 'banco': case 'banco-lado': {
+      const st = Math.max(3, h * 0.12), lado = f === 'banco-lado', i = lado ? 0.18 : 0.08, lw = F(5, 3);
+      let o = rect(x, y, w, st, 2);
+      [[x + w * i, -1], [x + w * (1 - i), 1]].forEach(([px, d]) => { o += poli([[px - lw / 2, y + st], [px + lw / 2, y + st], [px + lw / 2 + d * w * 0.05, B], [px - lw / 2 + d * w * 0.05, B]]); });
+      o += lin(x + w * i + lw, y + st + (h - st) * 0.62, x + w * (1 - i) - lw, y + st + (h - st) * 0.62, 'dib-fino');
+      if (m.tejido) for (let k = x + 6; k < x + w - 4; k += 6) o += lin(k, y + 1.5, k, y + st - 1.5, 'dib-fino');
+      return o;
+    }
+    case 'taburete': {
+      const st = Math.max(4, h * 0.11), lw = F(3.5, 3);
+      let o = lin(cx, y + st, cx, B, 'dib-fino') + lin(cx + lw, y + st, cx + lw * 0.6, B, 'dib-fino');
+      o += poli([[x + w * 0.16, y + st], [x + w * 0.16 + lw, y + st], [x + w * 0.06 + lw, B], [x + w * 0.06, B]]);
+      o += poli([[x + w * 0.84 - lw, y + st], [x + w * 0.84, y + st], [x + w * 0.94, B], [x + w * 0.94 - lw, B]]);
+      return o + rect(x, y, w, st, st / 2);
+    }
+    /* ---- mesas ---- */
+    case 'mesa': case 'mesa-lado': case 'escritorio': case 'escritorio-lado': {
+      const tt = F(4, 3), lw = F(7, 4), lado = f.endsWith('lado');
+      let o = rect(x, y, w, tt, 1.5);
+      if (f === 'mesa') {
+        [x + w * 0.05, x + w * 0.95 - lw].forEach((px) => { o += poli([[px, y + tt], [px + lw, y + tt], [px + lw * 0.85, B], [px + lw * 0.15, B]]); });
+        o += lin(x + w * 0.05 + lw, y + tt + F(8, 5), x + w * 0.95 - lw, y + tt + F(8, 5), 'dib-fino');
+      } else if (f === 'mesa-lado') {
+        o += poli([[x + w * 0.16, y + tt], [x + w * 0.16 + lw, y + tt], [x + w * 0.05 + lw, B], [x + w * 0.05, B]]);
+        o += poli([[x + w * 0.84 - lw, y + tt], [x + w * 0.84, y + tt], [x + w * 0.95, B], [x + w * 0.95 - lw, B]]);
+        o += lin(x + w * 0.12 + lw, y + tt + (h - tt) * 0.66, x + w * 0.88 - lw, y + tt + (h - tt) * 0.66, 'dib-fino');
+      } else {
+        const lw2 = F(4, 3);
+        [x + w * 0.03, x + w * 0.97 - lw2].forEach((px) => { o += rect(px, y + tt, lw2, h - tt); });
+        if (!lado) { o += rect(x + w * 0.36, y + tt, w * 0.3, h * 0.13, 1, 'dib-fino') + lin(cx + w * 0.01 - 6, y + tt + h * 0.065, cx + w * 0.01 + 6, y + tt + h * 0.065); }
+        o += lin(x + w * 0.03 + lw2, y + tt + F(6, 4), x + w * 0.97 - lw2, y + tt + F(6, 4), 'dib-fino');
+      }
+      return o;
+    }
+    case 'mesa-centro': case 'mesa-auxiliar': case 'mesa-nido': {
+      const caja = (bx, bw, bh, c) => {
+        const tt = Math.max(3, f === 'mesa-centro' ? bh * 0.13 : F(3, 3)), lw = F(4, 3), by = B - bh;
+        let o = rect(bx, by, bw, tt, 1.5, c) + rect(bx + bw * 0.03, by + tt, lw, bh - tt, 0, c) + rect(bx + bw * 0.97 - lw, by + tt, lw, bh - tt, 0, c);
+        if (f !== 'mesa-nido') o += rect(bx + bw * 0.03 + lw, B - bh * (f === 'mesa-centro' ? 0.26 : 0.36), bw * 0.94 - lw * 2, Math.max(2, F(2.5)), 0, c);
+        return o;
+      };
+      if (f !== 'mesa-nido') return caja(x, w, h, 'dib-pieza');
+      return caja(x + w * 0.125, w * 0.75, h * 0.8, 'dib-fino') + caja(x + w * 0.065, w * 0.87, h * 0.9, 'dib-fino') + caja(x, w, h, 'dib-pieza');
+    }
+    case 'mesa-redonda': {
+      const tt = F(3, 3);
+      return rect(cx - w * 0.06, y + tt, w * 0.12, h - tt - F(2.5, 3)) + rect(x + w * 0.3, B - F(2.5, 3), w * 0.4, F(2.5, 3), 2) + rect(x, y, w, tt, 1.5);
+    }
+    case 'planta-redonda': return ell(cx, y + h / 2, w / 2, h / 2) + (m.base ? ell(cx, y + h / 2, w * 0.2, h * 0.2, 'dib-oculta') : '');
+    case 'cilindro': return rect(x, y, w, h, 2) + rect(x - 1, y, w + 2, F(1.2, 2), 1) + [0.3, 0.55, 0.8].map((k) => lin(x + 3, y + h * k, x + w - 3, y + h * k, 'dib-fino')).join('');
+    /* ---- guardado ---- */
+    case 'estanteria': {
+      const pw = F(2.5, 3), tb = F(2.5, 2);
+      let o = rect(x, y, pw, h) + rect(x + w - pw, y, pw, h) + rect(x + pw, y, w - pw * 2, tb);
+      [0.03, 0.22, 0.42, 0.6, 0.8].forEach((k) => { o += rect(x + pw, B - h * k - tb, w - pw * 2, tb); });
+      return o;
+    }
+    case 'estanteria-modulos': {
+      const pl = h * 0.06, bh = h - pl, by = y;
+      let o = rect(x, by, w, bh) + rect(x + w * 0.04, B - pl, F(4, 3), pl) + rect(x + w * 0.96 - F(4, 3), B - pl, F(4, 3), pl);
+      o += lin(x + w / 3, by, x + w / 3, by + bh) + lin(x + (2 * w) / 3, by, x + (2 * w) / 3, by + bh) + lin(x, by + bh / 2, x + w, by + bh / 2);
+      [[0, 0], [2, 1]].forEach(([c, r]) => { for (let k = 1; k < 6; k++) { const lx = x + (c * w) / 3 + (k * w) / 18; o += lin(lx, by + (r * bh) / 2 + 3, lx, by + ((r + 1) * bh) / 2 - 3, 'dib-fino'); } });
+      return o;
+    }
+    case 'repisa': {
+      const tb = F(3, 3), sw = F(2.5, 3);
+      let o = '';
+      [x + w * 0.1, x + w * 0.9 - sw].forEach((px) => { o += rect(px, y + 4, sw, h - 4 - tb / 2) + `<circle class="dib-pieza" cx="${r1(px + sw / 2)}" cy="${r1(y + 3)}" r="3"/>`; });
+      return o + rect(x, B - tb, w, tb, 1);
+    }
+    case 'repisa-lado': {
+      const tb = F(3, 3);
+      return lin(x, y - 6, x, B + 6, 'dib-oculta') + lin(x + 1, y + 3, x + w - 2, B - tb) + lin(x + 3, y + 3, x + 3, B - tb, 'dib-fino') + rect(x + 1, B - tb, w - 1, tb, 1);
+    }
+    case 'aparador': case 'aparador-cajones': case 'comoda': case 'mueble-lado': {
+      const pl = h * (f === 'aparador-cajones' ? 0.22 : f === 'comoda' ? 0.07 : 0.13), bh = h - pl, lw = F(4, 3);
+      let o = rect(x + w * 0.04, y + bh, lw, pl) + rect(x + w * 0.96 - lw, y + bh, lw, pl);
+      o += rect(x, y, w, bh, 1.5);
+      if (f === 'aparador') {
+        for (let k = 1; k < 4; k++) o += lin(x + (k * w) / 4, y + 3, x + (k * w) / 4, y + bh - 3);
+        const paso = Math.max(5, F(6));
+        for (let lx = x + paso; lx < x + w - 2; lx += paso) if (Math.abs(((lx - x) % (w / 4))) > 3) o += lin(lx, y + bh * 0.08, lx, y + bh * 0.92, 'dib-fino');
+      } else if (f === 'aparador-cajones') {
+        const fy = y + bh * 0.3;
+        o += lin(x, fy, x + w, fy) + lin(x + w / 3, y, x + w / 3, fy) + lin(x + (2 * w) / 3, y, x + (2 * w) / 3, fy) + lin(cx, fy, cx, y + bh);
+        [1, 3, 5].forEach((k) => { o += lin(x + (k * w) / 6 - 5, y + bh * 0.15, x + (k * w) / 6 + 5, y + bh * 0.15, 'dib-fino'); });
+        o += lin(cx - 6, y + bh * 0.62, cx - 6, y + bh * 0.72, 'dib-fino') + lin(cx + 6, y + bh * 0.62, cx + 6, y + bh * 0.72, 'dib-fino');
+      } else if (f === 'comoda') {
+        o += lin(cx, y, cx, y + bh) + lin(x, y + bh / 3, x + w, y + bh / 3) + lin(x, y + (2 * bh) / 3, x + w, y + (2 * bh) / 3);
+        [0, 1, 2].forEach((r) => [0.25, 0.75].forEach((c) => { o += rect(x + w * c - 6, y + (r * bh) / 3 + bh / 6 - 2, 12, 4, 2, 'dib-fino'); }));
+      }
+      return o;
+    }
+    /* ---- iluminación ---- */
+    case 'colgante': case 'colgante-doble': case 'campana': case 'pantalla': case 'pantalla-campana': {
+      let o = '';
+      if (['colgante', 'colgante-doble', 'campana'].includes(f)) o += lin(cx, y - 34, cx, y + 2) + rect(cx - 9, y - 38, 18, 4, 1);
+      if (f === 'colgante-doble') {
+        const pi = PERFILES.domo();
+        return o + perfil(x + w * 0.24, y + h * 0.22, w * 0.52, h * 0.78, PERFILES.domo(), { boca: false }) + ell(cx, B, w * 0.26 - 1, Math.max(2, w * 0.03), 'dib-fino') + perfil(x, y, w, h * 0.62, pi, { boca: false }) + bandas(x, y, w, h * 0.62, pi, [0.3, 0.6]);
+      }
+      const pts = f.includes('campana') ? PERFILES.campana() : PERFILES.domo();
+      o += perfil(x, y, w, h, pts, { boca: false });
+      if (!f.includes('campana')) o += bandas(x, y, w, h, pts, [0.25, 0.5, 0.75]);
+      o += ell(cx, B, w / 2 - 1, Math.max(2, w * 0.05), 'dib-fino');
+      return o;
+    }
+    case 'lampara-mesa': case 'lampara-ceramica': {
+      const bh = h * 0.56, sh = h * 0.38;
+      const base = perfil(x + w * 0.2, B - bh, w * 0.6, bh, f === 'lampara-mesa' ? PERFILES.baseLampara() : PERFILES.baseCeramica(), { boca: false });
+      return base + rect(cx - 3, y + sh, 6, h - sh - bh + 1) + poli([[x + w * 0.17, y], [x + w * 0.83, y], [x + w, y + sh], [x, y + sh]]);
+    }
+    case 'lampara-hongo': {
+      const ch = h * 0.42;
+      return rect(x + w * 0.2, B - h * 0.06, w * 0.6, h * 0.06, 2) + rect(cx - w * 0.14, y + ch - 1, w * 0.28, h - ch - h * 0.06 + 1) +
+        pth(`M${r1(x)} ${r1(y + ch)} A${r1(w / 2)} ${r1(ch)} 0 0 1 ${r1(x + w)} ${r1(y + ch)} Z`) + ell(cx, y + ch, w / 2, Math.max(2, w * 0.05), 'dib-fino');
+    }
+    case 'lampara-brazo': {
+      const bh = h * 0.1, rx0 = x + w * 0.3;
+      return rect(x, B - bh, w, bh, 2) + lin(rx0, B - bh, rx0, y + h * 0.36) + lin(rx0, y + h * 0.36, x + w * 0.7, y + h * 0.01) +
+        poli([[x + w * 0.6, y], [x + w * 0.8, y], [x + w * 1.0, y + h * 0.2], [x + w * 0.4, y + h * 0.2]]) + lin(x + w * 0.62, y + h * 0.04, x + w * 0.78, y + h * 0.04, 'dib-fino');
+    }
+    case 'lampara-tripode': {
+      const sh = h * 0.2, ap = y + sh + 4;
+      return lin(cx, ap, cx, B, 'dib-fino') + lin(cx, ap, x + w * 0.08, B) + lin(cx, ap, x + w * 0.92, B) +
+        poli([[x + w * 0.12, y], [x + w * 0.88, y], [x + w, y + sh], [x, y + sh]]) + [0.33, 0.66].map((k) => lin(x + w * 0.06, y + sh * k, x + w * 0.94, y + sh * k, 'dib-fino')).join('');
+    }
+    case 'lampara-lectura': {
+      const bh = F(2.5, 3), px = x + w * 0.35;
+      return rect(x, B - bh, w, bh, 2) + lin(px, B - bh, px, y + h * 0.14) + lin(px, y + h * 0.14, x + w * 0.88, y + h * 0.04) +
+        poli([[x + w * 0.74, y], [x + w * 1.02, y], [x + w * 1.14, y + h * 0.12], [x + w * 0.62, y + h * 0.12]]);
+    }
+    case 'lampara-globo': {
+      const bh = F(3, 3);
+      return rect(x + w * 0.1, B - bh, w * 0.8, bh, 2) + rect(cx - w * 0.07, y + w - 2, w * 0.14, h - w - bh + 2) + `<circle class="dib-pieza" cx="${r1(cx)}" cy="${r1(y + w / 2)}" r="${r1(w / 2)}"/>`;
+    }
+    case 'aplique': case 'aplique-lado': {
+      if (f === 'aplique-lado') return rect(x, y + h * 0.25, w * 0.14, h * 0.75, 1) + lin(x + w * 0.14, y + h * 0.5, x + w * 0.62, y + h * 0.5) + perfil(x + w * 0.38, y, w * 0.62, h * 0.48, PERFILES.cuenco());
+      return rect(x + w * 0.18, y + h * 0.25, w * 0.64, h * 0.75, 2) + lin(cx, y + h * 0.48, cx, y + h * 0.58) + perfil(x, y, w, h * 0.48, PERFILES.cuenco());
+    }
+    case 'aplique-abanico': return pth(`M${r1(x)} ${r1(y)} L${r1(x + w)} ${r1(y)} Q${r1(x + w)} ${r1(B)} ${r1(cx)} ${r1(B)} Q${r1(x)} ${r1(B)} ${r1(x)} ${r1(y)} Z`) + [0.25, 0.5, 0.75].map((k) => lin(x + w * k, y + 2, cx, B - 4, 'dib-fino')).join('');
+    case 'aplique-abanico-lado': return lin(x, y - 4, x, B + 4, 'dib-oculta') + pth(`M${r1(x)} ${r1(y)} L${r1(x + w)} ${r1(y)} Q${r1(x + w)} ${r1(B)} ${r1(x)} ${r1(B)} Z`);
+    case 'farol': {
+      const rt = h * 0.18, pb = h * 0.07;
+      return poli([[x, y + rt], [cx, y + h * 0.07], [x + w, y + rt]]) + `<circle class="dib-pieza" cx="${r1(cx)}" cy="${r1(y + h * 0.035)}" r="${r1(Math.max(3, h * 0.035))}"/>` +
+        rect(x + w * 0.06, y + rt, w * 0.88, h - rt - pb) + rect(x, B - pb, w, pb, 1) + rect(x + w * 0.18, y + rt + 4, w * 0.64, h - rt - pb - 8, 0, 'dib-fino');
+    }
+    case 'farol-cilindro': {
+      const ah = h * 0.18;
+      return pth(`M${r1(x + w * 0.18)} ${r1(y + ah)} Q${r1(cx)} ${r1(y - ah * 0.9)} ${r1(x + w * 0.82)} ${r1(y + ah)}`) + rect(x, y + ah, w, h - ah, 3) + ell(cx, y + ah, w / 2, Math.max(2, w * 0.07), 'dib-fino') + rect(cx - w * 0.16, B - h * 0.38, w * 0.32, h * 0.34, 1, 'dib-fino');
+    }
+    case 'farol-tejido': {
+      const pts = PERFILES.farol(), lh = h * 0.12;
+      return pth(`M${r1(cx - w * 0.12)} ${r1(y + lh)} Q${r1(cx)} ${r1(y - lh * 0.6)} ${r1(cx + w * 0.12)} ${r1(y + lh)}`) + perfil(x, y + lh, w, h - lh, pts) + bandas(x, y + lh, w, h - lh, pts, [0.2, 0.4, 0.6, 0.8]);
+    }
+    /* ---- objetos de revolución ---- */
+    case 'jarron': case 'jarron-alto': case 'vasija': case 'florero': case 'botella': case 'cuenco': case 'vaso': case 'cesto': case 'cesta-baja': case 'funda': {
+      const pts = PERFILES[f](m.boca && m.diametro ? m.boca / m.diametro : undefined);
+      let o = perfil(x, y, w, h, pts);
+      if (['cesto', 'cesta-baja', 'funda'].includes(f)) o += bandas(x, y, w, h, pts, f === 'cesta-baja' ? [0.33, 0.66] : [0.2, 0.4, 0.6, 0.8]);
+      if (m.asas) [-1, 1].forEach((d) => { o += rect(cx + d * w * 0.3 - w * 0.08, y + h * 0.08, w * 0.16, h * 0.06, h * 0.03, 'dib-fino'); });
+      if (f === 'vaso') o += lin(x + w * 0.1, B - h * 0.1, x + w * 0.9, B - h * 0.1, 'dib-fino');
+      return o;
+    }
+    case 'jarra': {
+      const bw = w * 0.76;
+      return pth(`M${r1(x + bw - 1)} ${r1(y + h * 0.18)} C${r1(x + w + 2)} ${r1(y + h * 0.16)} ${r1(x + w + 2)} ${r1(y + h * 0.62)} ${r1(x + bw - 2)} ${r1(y + h * 0.7)}`) +
+        pth(`M${r1(x + bw - 1)} ${r1(y + h * 0.26)} C${r1(x + w - 6)} ${r1(y + h * 0.26)} ${r1(x + w - 6)} ${r1(y + h * 0.56)} ${r1(x + bw - 2)} ${r1(y + h * 0.61)}`) +
+        perfil(x, y, bw, h, [[0.86, 0], [0.92, 0.4], [0.88, 0.86], [1, 1]]);
+    }
+    case 'mortero': {
+      const pts = PERFILES.mortero();
+      return perfil(x, y, w, h, pts) + pth(`M${r1(x + w * 0.1)} ${r1(y + 2)} Q${r1(cx)} ${r1(y + h * 1.15)} ${r1(x + w * 0.9)} ${r1(y + 2)}`, 'dib-oculta');
+    }
+    case 'mano': return pth(`M${r1(x + h / 2)} ${r1(y + h * 0.18)} L${r1(x + w - h * 0.6)} ${r1(y)} A${r1(h / 2)} ${r1(h / 2)} 0 0 1 ${r1(x + w - h * 0.6)} ${r1(B)} L${r1(x + h / 2)} ${r1(B - h * 0.18)} A${r1(h * 0.32)} ${r1(h * 0.32)} 0 0 1 ${r1(x + h / 2)} ${r1(y + h * 0.18)} Z`);
+    case 'portavelas': return rect(x, B - h * 0.26, w, h * 0.26, Math.min(3, h * 0.12)) + rect(x + w * 0.32, y, w * 0.36, h * 0.76, 1.5) + lin(x + w * 0.32, y + h * 0.12, x + w * 0.68, y + h * 0.12, 'dib-fino');
+    case 'candelabro': return rect(x, B - h * 0.1, w, h * 0.1, 2) + rect(cx - w * 0.07, y + h * 0.15, w * 0.14, h * 0.76) + rect(cx - w * 0.22, y, w * 0.44, h * 0.15, 1.5);
+    case 'velas': {
+      const d = m.diametro * s, g = d * 0.6, mh = Math.max(4, h * 0.05);
+      let o = '';
+      for (let k = 0; k < 3; k++) { const vx = x + k * (d + g); o += lin(vx + d / 2, y, vx + d / 2, y + mh, 'dib-fino') + pth(`M${r1(vx)} ${r1(B)} L${r1(vx)} ${r1(y + mh + d * 0.6)} Q${r1(vx + d / 2)} ${r1(y + mh - d * 0.2)} ${r1(vx + d)} ${r1(y + mh + d * 0.6)} L${r1(vx + d)} ${r1(B)} Z`); }
+      return o + rect(x - 2, y + h * 0.48, w + 4, h * 0.1, 1, 'dib-fino');
+    }
+    /* ---- piezas planas ---- */
+    case 'fuente': return pth(`M${r1(x)} ${r1(y)} Q${r1(x + w * 0.02)} ${r1(B)} ${r1(x + w * 0.15)} ${r1(B)} L${r1(x + w * 0.85)} ${r1(B)} Q${r1(x + w * 0.98)} ${r1(B)} ${r1(x + w)} ${r1(y)} Z`);
+    case 'fuente-planta': return ell(cx, y + h / 2, w / 2, h / 2) + ell(cx, y + h / 2, w / 2 - F(2.5, 4), h / 2 - F(2.5, 4), 'dib-fino');
+    case 'bandeja': return rect(x, y, w, h, 1) + lin(x + F(2, 4), y + Math.max(1, h * 0.4), x + w - F(2, 4), y + Math.max(1, h * 0.4), 'dib-oculta');
+    case 'bandeja-planta': return rect(x, y, w, h, 3) + rect(x + F(2, 4), y + F(2, 4), w - F(2, 4) * 2, h - F(2, 4) * 2, 2, 'dib-fino');
+    case 'sujetalibros': return poli([[x, B], [x, y + h * 0.55], [x + w * 0.32, y + h * 0.14], [x + w * 0.48, y], [x + w * 0.62, y + h * 0.18], [x + w, y + h * 0.46], [x + w, B]]) + lin(x + 2, B - 3, x + w - 2, B - 3, 'dib-fino');
+    /* ---- textiles (vista superior) ---- */
+    case 'manta': case 'alfombra': case 'camino': case 'tapiz': case 'individual': {
+      const horiz = w > h, fl = m.flecos ? Math.min(10, Math.max(4, F(6))) : 0;
+      let o = '';
+      if (fl) {
+        const paso = 5;
+        if (horiz) for (let k = y + 3; k < B - 2; k += paso) o += lin(x, k, x + fl, k, 'dib-fino') + lin(x + w - fl, k, x + w, k, 'dib-fino');
+        else for (let k = x + 3; k < x + w - 2; k += paso) o += lin(k, B - fl, k, B, 'dib-fino') + (f === 'tapiz' ? '' : lin(k, y, k, y + fl, 'dib-fino'));
+      }
+      const bx = horiz ? x + fl : x, by = horiz ? y : (f === 'tapiz' ? y : y + fl), bw = horiz ? w - fl * 2 : w, bh = horiz ? h : h - fl * (f === 'tapiz' ? 1 : 2);
+      o += rect(bx, by, bw, bh, 1.5);
+      if (f === 'alfombra' || f === 'camino') { const i = Math.min(bw, bh) * 0.1; o += rect(bx + i, by + i, bw - i * 2, bh - i * 2, 0, 'dib-fino'); }
+      if (f === 'manta') [0.12, 0.16, 0.84, 0.88].forEach((k) => { o += horiz ? lin(bx + bw * k, by + 2, bx + bw * k, by + bh - 2, 'dib-fino') : lin(bx + 2, by + bh * k, bx + bw - 2, by + bh * k, 'dib-fino'); });
+      if (f === 'tapiz') { [0.3, 0.5, 0.7].forEach((k) => { o += lin(bx + 2, by + bh * k, bx + bw - 2, by + bh * k, 'dib-fino'); }); o += rect(x - w * 0.05, y - F(3, 4), w * 1.1, F(3, 4), 1) + pth(`M${r1(x - w * 0.02)} ${r1(y - F(3, 4))} L${r1(cx)} ${r1(y - 26)} L${r1(x + w * 1.02)} ${r1(y - F(3, 4))}`, 'dib-fino'); }
+      if (f === 'individual') o += rect(bx + F(1.5, 4), by + F(1.5, 4), bw - F(1.5, 4) * 2, bh - F(1.5, 4) * 2, 1, 'dib-oculta');
+      return o;
+    }
+    case 'individual-redondo': return [1, 0.75, 0.5, 0.25].map((k, i) => ell(cx, y + h / 2, (w / 2) * k, (h / 2) * k, i ? 'dib-fino' : 'dib-pieza')).join('');
+    case 'cojin': {
+      const k = 0.05;
+      const almohada = (ix, iy, iw, ih, c) => pth(`M${r1(ix)} ${r1(iy)} Q${r1(ix + iw / 2)} ${r1(iy + ih * k)} ${r1(ix + iw)} ${r1(iy)} Q${r1(ix + iw - iw * k)} ${r1(iy + ih / 2)} ${r1(ix + iw)} ${r1(iy + ih)} Q${r1(ix + iw / 2)} ${r1(iy + ih - ih * k)} ${r1(ix)} ${r1(iy + ih)} Q${r1(ix + iw * k)} ${r1(iy + ih / 2)} ${r1(ix)} ${r1(iy)} Z`, c);
+      let o = almohada(x, y, w, h, 'dib-pieza') + almohada(x + w * 0.07, y + h * 0.07, w * 0.86, h * 0.86, 'dib-oculta');
+      if (m.franja) o += lin(x + w * 0.04, y + h * 0.42, x + w * 0.96, y + h * 0.42, 'dib-fino') + lin(x + w * 0.04, y + h * 0.58, x + w * 0.96, y + h * 0.58, 'dib-fino');
+      return o;
+    }
+    default: return rect(x, y, w, h, 2);
+  }
+}
+
+/** Vistas de cada tipo de pieza: medidas en cm de la caja y cotas a mostrar. */
+function vistasDe(p) {
+  const m = p.medidas || {}, f = p.forma;
+  const c = (n) => cifra(n), dia = (n) => 'Ø ' + cifra(n);
+  const V = (tit, forma, w, h, cw, ch, extra = {}) => ({ tit, forma, w, h, cw, ch, ...extra });
+  if (m.piezas) {
+    const fp = f === 'juego' ? ['jarron', 'cuenco', 'botella'] : ['cesto', 'cesto'];
+    return m.piezas.map((x, i) => V(x.nombre, fp[i] || 'jarron', x.diametro, x.alto, dia(x.diametro), c(x.alto)));
+  }
+  const ext = { flecos: /manta|alfombra|camino/.test(f) && !/totora/i.test(p.material), tejido: p.id === 'banco-yotala', franja: p.id === 'cojin-tarabuco', base: f === 'mesa-redonda', asas: p.id === 'cesto-totora' };
+  Object.assign(m, ext);
+  const lado = (forma) => (m.fondo != null ? [V('Lateral', forma, m.fondo, m.alto, c(m.fondo), null)] : []);
+  switch (f) {
+    case 'silla': case 'sillon': return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado(f + '-lado')];
+    case 'banco': return [V('Frente', 'banco', m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado('banco-lado')];
+    case 'mesa': case 'escritorio': return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado(f + '-lado')];
+    case 'mesa-centro': case 'mesa-auxiliar': case 'mesa-nido': return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado(f)];
+    case 'estanteria': case 'estanteria-modulos': case 'aparador': case 'aparador-cajones': case 'comoda':
+      return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado(f === 'estanteria' ? 'estanteria-lado' : 'mueble-lado')];
+    case 'repisa': return [V('Frente', 'repisa', m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado('repisa-lado')];
+    case 'mesa-redonda': return [V('Frente', f, m.diametro, m.alto, dia(m.diametro), c(m.alto)), V('Planta', 'planta-redonda', m.diametro, m.diametro, null, null)];
+    case 'aplique': case 'aplique-abanico': return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado(f + '-lado')];
+    case 'farol': return [V('Frente', f, m.ancho, m.alto, `${c(m.ancho)} × ${c(m.fondo)}`, c(m.alto))];
+    case 'fuente': case 'bandeja': return [V('Planta', f + '-planta', m.ancho, m.fondo, c(m.ancho), c(m.fondo)), V('Perfil', f, m.ancho, m.alto, null, c(m.alto))];
+    case 'sujetalibros': return [V('Frente', f, m.ancho, m.alto, c(m.ancho), c(m.alto)), V('Lateral', 'caja', m.fondo, m.alto, c(m.fondo), null)];
+    case 'mortero': return [V('Frente', f, m.diametro, m.alto, dia(m.diametro), c(m.alto)), ...(m.mano ? [V('Mano', 'mano', m.mano, Math.max(3.5, m.mano * 0.26), c(m.mano), null)] : [])];
+    case 'velas': return [V('Frente', f, m.diametro * 4.2, m.alto, dia(m.diametro), c(m.alto), { cwSpan: [0, m.diametro] })];
+    case 'jarra': return [V('Frente', f, m.diametro / 0.76, m.alto, dia(m.diametro), c(m.alto), { cwSpan: [0, m.diametro] })];
+    case 'manta': case 'alfombra': case 'tapiz': case 'camino': case 'individual': case 'cojin': {
+      const horiz = f === 'camino' || (f === 'cojin' && m.largo > m.ancho);
+      const [w, h] = horiz ? [m.largo, m.ancho] : [m.ancho, m.largo];
+      return [V('Vista superior', f === 'cojin' ? 'cojin' : f, w, h, c(w), c(h), f === 'tapiz' ? { tit: 'Frente', arriba: 30 } : {})];
+    }
+    case 'individual-redondo': return [V('Vista superior', f, m.diametro, m.diametro, dia(m.diametro), null)];
+    default: {
+      if (m.diametro != null) {
+        const arriba = ['colgante', 'colgante-doble', 'campana'].includes(f) ? 40 : 0;
+        const forma = f === 'lampara-mesa' && /ceramica/i.test(sinT(p.material)) ? 'lampara-ceramica' : f;
+        const tw = PERFILES[forma] ? tMax(PERFILES[forma]()) : null;
+        return [V('Frente', forma, m.diametro, m.alto, dia(m.diametro), c(m.alto), { arriba, anchoEn: tw })];
+      }
+      if (m.ancho != null && m.alto != null) return [V('Frente', 'caja', m.ancho, m.alto, c(m.ancho), c(m.alto)), ...lado('caja')];
+      return [];
+    }
+  }
+}
+const sinT = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/** Dibuja las vistas a la medida real del contenedor, para que textos y trazos tengan siempre el mismo tamaño en pantalla. */
+function pintarDibujo(lienzo, p) {
+  const vistas = vistasDe(p).filter((v) => v.w > 0 && v.h > 0);
+  if (!vistas.length) { lienzo.closest('.ficha-dibujo')?.setAttribute('hidden', ''); return; }
+  const CW = Math.max(260, Math.floor(lienzo.clientWidth || 320));
+  const movil = CW < 480;
+  const IZQ = 46, IZQ0 = 10, DER = 14, GAP = 28, TIT = 34, ABAJO = 48;
+  const izq = (v) => (v.ch ? IZQ : IZQ0);
+  const altoMax = Math.max(...vistas.map((v) => v.h));
+  const hTope = (movil ? 210 : 270) * (altoMax < 40 ? 0.82 : 1);
+  // escala única para todas las vistas (las proporciones entre vistas se mantienen)
+  const sumW = vistas.reduce((a, v) => a + v.w, 0);
+  const margenH = vistas.reduce((a, v) => a + izq(v) + DER, 0) + GAP * (vistas.length - 1);
+  const sH = Math.min((CW - margenH) / sumW, hTope / altoMax);
+  const sV = Math.min(Math.min(...vistas.map((v) => (CW - izq(v) - DER) / v.w)), hTope / altoMax);
+  const apilar = movil && vistas.length > 1 && sH < sV * 0.72;
+  const s = apilar ? sV : sH;
+  const arriba = Math.max(0, ...vistas.map((v) => v.arriba || 0));
+  let out = '', H = 0;
+  const cota = (v, x, y, w, h) => {
+    let o = '';
+    if (v.cw) {
+      const [a, b] = v.cwSpan ? [x + v.cwSpan[0] * s, x + v.cwSpan[1] * s] : [x, x + w];
+      const yc = y + h + 18, yr = v.anchoEn != null ? y + h - v.anchoEn * h : y + h + 4;
+      o += lin(a, yr, a, yc + 5, 'dib-ext') + lin(b, yr, b, yc + 5, 'dib-ext') + lin(a, yc, b, yc, 'dib-cota') + lin(a - 4, yc + 4, a + 4, yc - 4, 'dib-cota') + lin(b - 4, yc + 4, b + 4, yc - 4, 'dib-cota');
+      o += `<text class="dib-txt" x="${r1((a + b) / 2)}" y="${r1(yc + 19)}" text-anchor="middle">${esc(v.cw)}</text>`;
+    }
+    if (v.ch) {
+      const xc = x - 20;
+      o += lin(x - 3, y, xc - 5, y, 'dib-ext') + lin(x - 3, y + h, xc - 5, y + h, 'dib-ext') + lin(xc, y, xc, y + h, 'dib-cota') + lin(xc - 4, y + 4, xc + 4, y - 4, 'dib-cota') + lin(xc - 4, y + h + 4, xc + 4, y + h - 4, 'dib-cota');
+      o += `<text class="dib-txt" transform="translate(${r1(xc - 8)} ${r1(y + h / 2)}) rotate(-90)" text-anchor="middle">${esc(v.ch)}</text>`;
+    }
+    return o;
+  };
+  const vista = (v, x, y, w, h) => `<g><text class="dib-tit" x="${r1(x + w / 2)}" y="${r1(y - (v.arriba ? v.arriba + 8 : 0) - 18)}" text-anchor="middle">${esc(v.tit)}</text>${silueta(v.forma, x, y, w, h, s, p.medidas || {})}${cota(v, x, y, w, h)}</g>`;
+  if (!apilar) {
+    const total = vistas.reduce((a, v) => a + izq(v) + v.w * s + DER, 0) + GAP * (vistas.length - 1);
+    let x = Math.max(0, (CW - total) / 2);
+    const suelo = TIT + arriba + altoMax * s;
+    vistas.forEach((v) => { x += izq(v); const w = v.w * s, h = v.h * s; out += vista(v, x, suelo - h, w, h); x += w + DER + GAP; });
+    H = suelo + ABAJO;
+  } else {
+    let y = 0;
+    vistas.forEach((v) => {
+      const w = v.w * s, h = v.h * s, x = Math.max(izq(v), (CW - w) / 2 + (v.ch ? 14 : 0));
+      const top = y + TIT + (v.arriba || 0);
+      out += vista(v, x, top, w, h);
+      y = top + h + (v.cw ? ABAJO : 18) + 6;
+    });
+    H = y;
+  }
+  const etiqueta = filasMedidas(p).map(([k, val]) => `${k} ${val}`).join(', ');
+  lienzo.innerHTML = `<svg width="${CW}" height="${Math.ceil(H)}" viewBox="0 0 ${CW} ${Math.ceil(H)}" role="img" aria-label="Dibujo técnico de ${esc(p.nombre)}: ${esc(etiqueta)}">${out}</svg>`;
 }
 
 /* ---------- reseñas ---------- */
@@ -145,7 +566,7 @@ function iniciar() {
   const sub = cat?.subs?.find((s) => s.slug === p.sub);
   const t = TALLERES.find((x) => x.slug === p.taller);
   document.title = `${p.nombre} · artefacto`;
-  document.querySelector('meta[name=description]')?.setAttribute('content', `${p.nombre}, hecha a mano por ${t?.nombre || 'un taller boliviano'}${t ? ' en ' + t.ciudad : ''}. ${formatBs(p.precio)}. ${String(p.descripcion || '').slice(0, 110)}`);
+  document.querySelector('meta[name=description]')?.setAttribute('content', `${p.nombre}, ${HECHO[p.genero || 'f']} a mano por ${t?.nombre || 'un taller boliviano'}${t ? ' en ' + t.ciudad : ''}. ${formatBs(p.precio)}. ${String(p.descripcion || '').slice(0, 110)}`);
 
   const variantes = (p.variantes || []).filter((v) => v && v.nombre);
   let vSel = 0;
@@ -160,11 +581,8 @@ function iniciar() {
   const etqVar = p.etiquetaVariante || ETQ_VARIANTE[p.cat] || 'Acabado';
   const opc = p.opciones?.valores?.length ? p.opciones : null;
   let opVals = opc ? opc.valores.slice() : [];
-  let opEtq0 = null;
-  const nrm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (opVals.length > 2 && nrm(opVals[0].nombre).startsWith(nrm(opVals[1].nombre))) { opEtq0 = opVals[0].nombre; opVals = opVals.slice(1); }
   let oSel = 0;
-  const opNombre = (i) => (i === 0 && opEtq0 ? opEtq0 : opVals[i]?.nombre || '');
+  const opNombre = (i) => opVals[i]?.nombre || '';
   // El recargo de la opción elegida se suma al precio y el carrito lo cobra (cart.add acepta {extra}).
   const extraActual = () => Number(opVals[oSel]?.extra) || 0;
   const precioActual = () => p.precio + extraActual();
@@ -172,26 +590,30 @@ function iniciar() {
   const enStock = p.estado === 'en-stock';
   const rating = Number(p.rating) || 0;
   const nRes = Number(p.resenas) || 0;
-  const pasos = PASOS[p.cat] || PASOS.mobiliario;
-  const beneficios = p.beneficios?.length ? p.beneficios.map((b, i) => [[ico.check, ico.tienda, ico.info][i % 3], b.titulo || b[0] || b, b.texto || b[1] || '']) : (BENEFICIOS[p.cat] || BENEFICIOS.mobiliario);
+  const pasos = pasosDe(p);
+  const beneficios = p.beneficios?.length ? p.beneficios.map((b, i) => [[ico.check, ico.tienda, ico.info][i % 3], b.titulo || b[0] || b, b.texto || b[1] || '']) : beneficiosDe(p);
   const coords = t?.coordenadas ? [String(t.ciudadLarga || t.ciudad).toUpperCase(), t.coordenadas] : COORDS[t?.ciudad];
-  const art = femenino(p.nombre) ? 'la' : 'el';
-  const verboQuien = femenino(p.nombre) ? 'Quién la hace' : 'Quién lo hace';
+  const g = p.genero || 'f';
+  const art = ART[g];
+  const verboQuien = `Quién ${PRON[g]} hace`;
 
-  const ETQ_MED = { ancho: 'Ancho', fondo: 'Fondo', alto: 'Alto', largo: 'Largo', diametro: 'Diámetro', peso: 'Peso' };
-  const medidasFilas = [p.medidasTexto ? ['Medidas', p.medidasTexto] : null, ...Object.entries(p.medidas || {}).map(([k, v]) => [ETQ_MED[k] || k.charAt(0).toUpperCase() + k.slice(1), v])].filter(Boolean);
-  const medidasTxt = p.medidasTexto ? String(p.medidasTexto).replace(/\s*\(.*\)\s*$/, '') : (() => { const t = ['diametro', 'ancho', 'largo', 'fondo', 'alto'].map((k) => p.medidas?.[k]).filter(Boolean).map((s) => String(s).replace(/\s*cm/, '')).join(' × '); return t ? t + ' cm' : ''; })();
-  const parDet = (p.detalles || []).map((d) => { const i = String(d).indexOf(': '); return i > 0 && i < 28 ? [d.slice(0, i), d.slice(i + 2)] : null; });
-  const filasDatos = parDet.filter(Boolean);
-  const claves = new Set(filasDatos.map(([k]) => k.toLowerCase()));
+  // Detalles: una sola tabla ordenada. Las características «Clave: valor» de los datos son filas; las sueltas van en una fila «Características».
+  const pares = (p.detalles || []).map((d) => { const i = String(d).indexOf(': '); return i > 0 && i < 32 ? [d.slice(0, i), mayus(d.slice(i + 2))] : null; });
+  const sueltas = (p.detalles || []).filter((d, i) => !pares[i]);
+  const filas = pares.filter(Boolean);
+  const tiene = (k) => filas.some(([x]) => sinT(x) === k);
+  const iMat = filas.findIndex(([k]) => sinT(k) === 'material');
+  const material = iMat >= 0 ? filas.splice(iMat, 1)[0] : ['Material', mayus([...new Set(p.materiales || [p.material])].filter((x) => !/^(madera|piedra)$/i.test(x) || (p.materiales || []).length === 1).join(', ').toLowerCase())];
+  const acabado = !tiene('acabado') && p.acabado && p.acabado !== 'Natural' && !variantes.length ? ['Acabado', p.acabado] : null;
   const detallesFilas = [
-    ...filasDatos,
-    claves.has('madera') || claves.has('material') ? null : ['Material', [].concat(p.material || []).join(', ')],
-    variantes.length ? [etqVar, variantes.map((v) => v.nombre).join(' · ')] : null,
-    ['Taller', t ? `${t.nombre} · ${t.ciudad}` : ''],
+    material,
+    acabado,
+    variantes.length ? ['Disponible en', variantes.map((v) => v.nombre).join(' · ')] : null,
+    ...filas,
+    t ? ['Taller', `${t.nombre} · ${t.ciudad}`] : null,
     p.pieza ? ['Pieza', `N.º ${p.pieza}, firmada y numerada`] : null,
   ].filter((x) => x && x[1]);
-  const listaDetalles = (p.detalles || []).filter((d, i) => !parDet[i]).map((d) => `<li>${esc(d)}</li>`).join('');
+  const medidasFilas = filasMedidas(p);
   const ambiente = AMBIENTES.find((a) => [].concat(p.ambientes || []).includes(a.slug));
 
   // Relacionados: mismo ambiente, preferentemente de otras categorías
@@ -205,12 +627,12 @@ function iniciar() {
 
   const resenasBase = [...(propias()[p.id] || []), ...((RESENAS && RESENAS[p.id]) || [])];
   const dist = distribucion(rating, nRes);
-  const faq1 = FAQ1[p.cat] || FAQ1.mobiliario;
+  const faq1 = faq1De(p);
   const faqs = [
     faq1,
     ['¿Cómo se calcula el plazo de entrega?', `${enStock ? 'Esta pieza está en stock: sale del taller en 48 horas.' : `Esta pieza se hace a pedido: ${String(p.plazo || 'unas semanas').toLowerCase()}.`} A eso se suman de 2 a 7 días de envío según tu ciudad. Usa «Calcula tu entrega» para ver la fecha estimada.`],
     ['¿Hacen envíos fuera de Santa Cruz?', 'Sí, enviamos a todo Bolivia con transporte asegurado. En Santa Cruz el envío es gratis desde Bs 1.000; en el resto del país cuesta Bs 120 por pedido.'],
-    [`¿Cómo cuido ${art === 'la' ? 'esta' : 'este'} ${String(sub?.nombre || 'pieza').toLowerCase().replace(/s$/, '')}?`, p.cuidados || 'Límpiala con un paño seco y evita el sol directo y la humedad.'],
+    ['¿Cómo se cuida esta pieza?', p.cuidados || 'Límpiala con un paño seco y evita el sol directo y la humedad.'],
     ['¿Puedo verla en el showroom antes de comprar?', 'Sí. En el showroom de Equipetrol (Av. San Martín, Santa Cruz) tenemos piezas de los seis talleres. Escríbenos y te confirmamos si esta pieza está en exhibición.'],
   ];
 
@@ -234,7 +656,7 @@ function iniciar() {
       </section>
 
       <section class="ficha-info" aria-label="Datos de la pieza">
-        <a class="ficha-info__origen" href="${t ? `/taller?id=${encodeURIComponent(t.slug)}` : '/talleres'}">${ico.pin} ${esc(origen(p, t))}${t ? ` · ${miles(t.altitud)} m` : ''}</a>
+        <a class="ficha-info__origen" href="${t ? `/taller?id=${encodeURIComponent(t.slug)}` : '/talleres'}">${ico.pin} ${esc(p.origen)}${t ? ` · ${miles(t.altitud)} m` : ''}</a>
         <h1 class="ficha-info__nombre">${esc(p.nombre)}</h1>
         ${t ? `<p class="ficha-info__por titulo-serif">por <a href="/taller?id=${encodeURIComponent(t.slug)}">${esc(t.nombre)}</a></p>` : ''}
         ${nRes ? `<a class="ficha-info__rating" href="#resenas" aria-label="${dec(rating)} de 5 estrellas, ${nRes} reseñas. Ir a las reseñas"><span class="ficha-estrellas" aria-hidden="true">${estrellasTxt(rating)}</span> <span class="ficha-info__rating-txt">${dec(rating)} · ${nRes} reseñas</span></a>` : ''}
@@ -269,7 +691,7 @@ function iniciar() {
         <div class="ficha-plazo">
           <div class="ficha-plazo__fila">${ico.reloj}<div>
             <p class="ficha-plazo__tit">${esc(/^(en stock|bajo pedido)/i.test(p.plazo || '') ? p.plazo : (enStock ? 'En stock · sale del taller en 48 horas' : `Bajo pedido · ${String(p.plazo || 'hecha a pedido').replace(/^./, (c) => c.toLowerCase())}`))}</p>
-            <p class="ficha-plazo__txt">${enStock ? 'Cada pieza es única: el tono y la veta pueden variar un poco respecto a la foto.' : `Cada pieza se hace al confirmar tu pedido. Te avisamos por WhatsApp al salir del taller.`}</p></div></div>
+            <p class="ficha-plazo__txt">${enStock ? 'Cada pieza es única: el tono y la textura pueden variar un poco respecto a la foto.' : `Cada pieza se hace al confirmar tu pedido. Te avisamos por WhatsApp al salir del taller.`}</p></div></div>
           <form class="ficha-envio" data-envio>
             <p class="ficha-envio__tit">Calcula tu entrega</p>
             <label for="ciudad-envio" class="ficha-envio__lab">Ciudad de entrega</label>
@@ -285,7 +707,7 @@ function iniciar() {
           <li><a href="/ayuda#devoluciones">${ico.vuelta}<span>Devolución en 14 días</span></a></li>
           <li><a href="/ayuda#pagos">${ico.qr}<span>Paga con QR</span></a></li>
         </ul>
-        <p class="ficha-wa">${ico.wa} <span>¿Dudas con medidas o acabados?</span> <a class="enlace" href="${waLink(`Hola, quiero consultar por la ${p.nombre} (${formatBs(p.precio)}).`)}" target="_blank" rel="noopener">Consultar por WhatsApp ${ico.flecha}</a></p>
+        <p class="ficha-wa">${ico.wa} <span>¿Dudas con medidas o acabados?</span> <a class="enlace" href="${waLink(`Hola, quiero consultar por ${ART[p.genero || 'f']} ${p.nombre} (${formatBs(p.precio)}).`)}" target="_blank" rel="noopener">Consultar por WhatsApp ${ico.flecha}</a></p>
       </section>
     </div>
   </div>
@@ -297,34 +719,30 @@ function iniciar() {
   <section class="contenedor seccion ficha-detalles reveal" aria-labelledby="tit-detalles">
     <h2 class="h2" id="tit-detalles">Detalles y medidas</h2>
     <div class="ficha-detalles__grid">
-      <div class="ficha-acordeones">
-        <details class="acordeon" open>
-          <summary>Detalles</summary>
-          <div class="acordeon__cuerpo">
-            ${p.descripcion ? `<p class="ficha-desc">${esc(p.descripcion)}</p>` : ''}
-            <dl class="ficha-tabla">${detallesFilas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-            ${listaDetalles ? `<ul class="ficha-lista">${listaDetalles}</ul>` : ''}
-          </div>
-        </details>
-        <details class="acordeon">
-          <summary>Medidas${medidasTxt ? ` · ${esc(medidasTxt)}` : ''}</summary>
-          <div class="acordeon__cuerpo">
-            <dl class="ficha-tabla">${medidasFilas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') || '<div><dt>Medidas</dt><dd>Consúltanos por WhatsApp</dd></div>'}</dl>
-          </div>
-        </details>
-        <details class="acordeon">
-          <summary>Cuidados</summary>
-          <div class="acordeon__cuerpo"><p>${esc(p.cuidados || 'Límpiala con un paño seco y evita el sol directo y la humedad.')}</p>
-          <p><a class="enlace" href="/ayuda#cuidados">Guía completa de cuidados ${ico.flecha}</a></p></div>
-        </details>
-        <details class="acordeon">
-          <summary>Envío, entrega y garantía</summary>
-          <div class="acordeon__cuerpo"><p>Enviamos a todo Bolivia con seguimiento por WhatsApp. Envío gratis en Santa Cruz desde Bs 1.000; en el resto del país, Bs 120 por pedido. Tienes 14 días para devolver piezas en stock.</p>
-          <p><a class="enlace" href="/ayuda#envios">Envíos y plazos ${ico.flecha}</a> · <a class="enlace" href="/ayuda#devoluciones">Devoluciones ${ico.flecha}</a></p></div>
-        </details>
-        <button type="button" class="ficha-imprimir enlace" data-imprimir>Imprimir ficha técnica</button>
+      <div class="ficha-detalles__col">
+        <h3 class="ficha-detalles__sub">Detalles</h3>
+        ${p.descripcion ? `<p class="ficha-desc">${esc(p.descripcion)}</p>` : ''}
+        <dl class="ficha-specs">${detallesFilas.map(([k, v]) => `<div class="ficha-specs__fila"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${sueltas.length ? `<div class="ficha-specs__fila"><dt>Características</dt><dd><ul class="ficha-specs__lista">${sueltas.map((d) => `<li>${esc(mayus(d))}</li>`).join('')}</ul></dd></div>` : ''}</dl>
+        <div class="ficha-acordeones">
+          <details class="acordeon">
+            <summary>Cuidados</summary>
+            <div class="acordeon__cuerpo"><p>${esc(p.cuidados || 'Límpiala con un paño seco y evita el sol directo y la humedad.')}</p>
+            <p><a class="enlace" href="/ayuda#cuidados">Guía completa de cuidados ${ico.flecha}</a></p></div>
+          </details>
+          <details class="acordeon">
+            <summary>Envío, entrega y garantía</summary>
+            <div class="acordeon__cuerpo"><p>Enviamos a todo Bolivia con seguimiento por WhatsApp. Envío gratis en Santa Cruz desde Bs 1.000; en el resto del país, Bs 120 por pedido. Tienes 14 días para devolver piezas en stock.</p>
+            <p><a class="enlace" href="/ayuda#envios">Envíos y plazos ${ico.flecha}</a> · <a class="enlace" href="/ayuda#devoluciones">Devoluciones ${ico.flecha}</a></p></div>
+          </details>
+          <button type="button" class="ficha-imprimir enlace" data-imprimir>Imprimir ficha técnica</button>
+        </div>
       </div>
-      ${dibujo(p)}
+      <div class="ficha-medidas">
+        <h3 class="ficha-detalles__sub">Medidas</h3>
+        ${medidasFilas.length ? `<dl class="ficha-medidas__tabla">${medidasFilas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '<p class="ficha-medidas__nota">Consúltanos las medidas por WhatsApp.</p>'}
+        ${p.medidasNota ? `<p class="ficha-medidas__nota">${esc(p.medidasNota)}</p>` : ''}
+        ${medidasFilas.length ? `<figure class="ficha-dibujo"><div class="ficha-dibujo__lienzo" data-dibujo></div><figcaption>Medidas en cm. Tolerancia ±1 cm por ser hecha a mano.</figcaption></figure>` : ''}
+      </div>
     </div>
   </section>
 
@@ -537,6 +955,15 @@ function iniciar() {
   formEnvio.addEventListener('submit', (e) => { e.preventDefault(); calcular(); });
   calcular();
 
+  /* ---- dibujo técnico (se redibuja al cambiar el ancho) ---- */
+  const lienzo = main.querySelector('[data-dibujo]');
+  if (lienzo) {
+    let anchoPrevio = 0;
+    const redibujar = () => { const w = Math.round(lienzo.clientWidth); if (w && Math.abs(w - anchoPrevio) > 2) { anchoPrevio = w; pintarDibujo(lienzo, p); } };
+    redibujar();
+    if ('ResizeObserver' in window) new ResizeObserver(redibujar).observe(lienzo); else addEventListener('resize', redibujar);
+  }
+
   /* ---- imprimir ---- */
   main.querySelector('[data-imprimir]').addEventListener('click', () => {
     main.querySelectorAll('.ficha-acordeones details').forEach((d) => (d.open = true));
@@ -551,7 +978,7 @@ function iniciar() {
     <p class="ficha-resena__cab"><span class="ficha-estrellas" aria-label="${r.rating} de 5 estrellas">${estrellasTxt(r.rating)}</span> <b>${esc(r.titulo || (r.rating >= 5 ? 'Muy recomendable' : r.rating >= 4 ? 'Muy buena pieza' : 'Buena, con detalles'))}</b></p>
     <p class="ficha-resena__txt">${esc(r.texto)}</p>
     <p class="ficha-resena__autor">${esc(r.nombre)}${r.ciudad ? ' · ' + esc(r.ciudad) : ''} · ${r.propia ? 'Publicada ahora' : 'Compra verificada'}</p>
-    ${r.variante || r.fecha ? `<p class="ficha-resena__meta">${r.variante ? esc(etqVar) + ': ' + esc(r.variante) : ''}${r.variante && r.fecha ? ' · ' : ''}${r.fecha ? esc(fechaRes(r.fecha)) : ''}</p>` : ''}
+    ${r.variante || r.fecha ? `<p class="ficha-resena__meta">${r.variante ? (String(r.variante).includes(':') ? '' : esc(etqVar) + ': ') + esc(r.variante) : ''}${r.variante && r.fecha ? ' · ' : ''}${r.fecha ? esc(fechaRes(r.fecha)) : ''}</p>` : ''}
   </li>`;
   function fechaRes(f) { const d = new Date(String(f).length <= 10 ? f + 'T12:00:00' : f); return isNaN(d) ? String(f) : d.toLocaleDateString('es-BO', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function pintarRes() {

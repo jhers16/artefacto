@@ -58,9 +58,18 @@ document.addEventListener('click', (e) => {
   if (accion === 'agregar') {
     addToCart(b.dataset.id);
   } else if (accion === 'quitar') {
-    const p = porId(b.dataset.id);
-    favs.toggle(b.dataset.id);
-    toast(`${p ? p.nombre : 'La pieza'} salió de tus favoritos.`, { accion: 'Ver la tienda', href: '/catalogo' });
+    const id = b.dataset.id;
+    const p = porId(id);
+    const items = [...document.querySelectorAll('.fv-item')];
+    const i = items.findIndex((el) => el.dataset.id === id);
+    favs.toggle(id);
+    // El foco no se pierde al repintar: va al «Quitar» de la pieza siguiente o al título
+    const resto = [...document.querySelectorAll('.fv-item [data-accion="quitar"]')];
+    const sig = resto[Math.min(i, resto.length - 1)];
+    const h1 = document.querySelector('.fv h1');
+    if (sig) sig.focus();
+    else if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
+    toast(`${p ? p.nombre : 'La pieza'} salió de tus favoritos.`, { accion: 'Deshacer', onAccion: () => { if (!favs.has(id)) favs.toggle(id); } });
   } else if (accion === 'todo') {
     // agrega todas y abre el mini carrito una sola vez (con la última)
     const lista = productos();

@@ -165,7 +165,7 @@ function barraEnvio(st, t) {
   const falta = t.env.falta || 0;
   const pct = Math.min(100, Math.round((t.subtotal / 1000) * 100));
   return `<div class="cr-gratis">
-    <p class="cr-gratis__titulo">${falta > 0 ? `Te faltan ${formatBs(falta)} para el envío gratis` : 'Te faltan Bs 0 para el envío gratis: ya lo tienes'}</p>
+    <p class="cr-gratis__titulo">${falta > 0 ? `Te faltan ${formatBs(falta)} para el envío gratis` : `${ico('check', 14)} Tu envío a Santa Cruz de la Sierra es gratis`}</p>
     <div class="cr-gratis__barra" role="progressbar" aria-label="Avance hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
     <p class="cr-gratis__nota">Gratis en Santa Cruz desde Bs 1.000. Otras ciudades: según peso y volumen.</p>
   </div>`;
@@ -281,11 +281,11 @@ function pintarSiHaceFalta() {
 
 function quitar(l) {
   const p = l.producto || {};
-  const copia = { id: l.id, qty: l.qty, variante: l.variante ?? null };
+  const copia = { id: l.id, qty: l.qty, variante: l.variante ?? null, extra: Number(l.extra) || 0 };
   try { sessionStorage.setItem(CLAVE_DESHACER, JSON.stringify(copia)); } catch { /* sin almacenamiento */ }
   cart.remove(l.lineId);
   pintarSiHaceFalta();
-  toast(`Quitamos ${p.nombre || 'la pieza'} del carrito.`, { accion: 'Deshacer', onAccion: () => deshacer() });
+  toast(`Quitamos ${p.nombre || 'la pieza'} del carrito.`, { accion: 'Deshacer', onAccion: () => deshacer(copia) });
   // Tras quitar, el foco va al título para no perderse.
   setTimeout(() => {
     if (main.contains(document.activeElement)) return;
@@ -294,11 +294,16 @@ function quitar(l) {
   }, 0);
 }
 
-function deshacer() {
-  let copia = null;
-  try { copia = JSON.parse(sessionStorage.getItem(CLAVE_DESHACER) || 'null'); sessionStorage.removeItem(CLAVE_DESHACER); } catch { /* nada */ }
+/** Devuelve al carrito la pieza quitada (la del aviso pulsado o, al volver con ?deshacer=1, la última). */
+function deshacer(desde = null) {
+  let copia = desde;
+  try {
+    const guardada = JSON.parse(sessionStorage.getItem(CLAVE_DESHACER) || 'null');
+    if (!copia) copia = guardada;
+    if (guardada && guardada.id === copia?.id && guardada.variante === copia?.variante) sessionStorage.removeItem(CLAVE_DESHACER);
+  } catch { /* nada */ }
   if (!copia) return false;
-  cart.add(copia.id, { qty: copia.qty, variante: copia.variante });
+  cart.add(copia.id, { qty: copia.qty, variante: copia.variante, extra: copia.extra || 0 });
   pintarSiHaceFalta();
   toast('Listo, la pieza volvió a tu carrito.');
   return true;

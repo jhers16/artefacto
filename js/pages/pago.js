@@ -70,7 +70,7 @@ function vistaMetodo() {
           <div><dt>Contacto</dt><dd>${esc(st.nombre)} · ${esc(st.correo)} · ${esc(st.prefijo || '+591')} ${esc(st.celular)}</dd><a class="enlace-sub" href="/checkout#correo">Editar<span class="sr-only"> contacto</span></a></div>
           <div><dt>Entrega en</dt><dd>${esc(destino)}${st.referencia ? ` <span class="pg-tenue">(${esc(st.referencia)})</span>` : ''}</dd><a class="enlace-sub" href="/checkout#nombre">Editar<span class="sr-only"> dirección</span></a></div>
           <div><dt>Envío</dt><dd>${esc(envioTxt)}</dd><a class="enlace-sub" href="/checkout#m-${esc(st.metodo || 'domicilio')}">Editar<span class="sr-only"> envío</span></a></div>
-          <div><dt>Factura</dt><dd>NIT/CI ${esc(st.nit)} · ${esc(st.razon)}</dd><a class="enlace-sub" href="/checkout#nit">Editar<span class="sr-only"> factura</span></a></div>
+          <div><dt>Factura</dt><dd>${st.pideFactura && st.nit ? `NIT/CI ${esc(st.nit)} · ${esc(st.razon)}` : 'Sin NIT · a consumidor final'}</dd><a class="enlace-sub" href="/checkout#${st.pideFactura ? 'nit' : 'pideFactura'}">Editar<span class="sr-only"> factura</span></a></div>
           ${st.regalo ? `<div><dt>Regalo</dt><dd>Sin precios en el paquete${st.nota ? ` · Nota: «${esc(st.nota)}»` : ''}</dd><a class="enlace-sub" href="/checkout#regalo">Editar<span class="sr-only"> regalo</span></a></div>` : ''}
         </dl>
       </section>
@@ -116,7 +116,7 @@ function tarjetaHTML() {
       <label for="tj-numero">Número de tarjeta</label>
       <div class="co-input"><input id="tj-numero" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="23" aria-describedby="tj-numero-error tj-numero-ayuda"><span class="pg-marca" data-marca aria-live="polite"></span></div>
       <p class="co-error" id="tj-numero-error" aria-live="polite"></p>
-      <p class="co-ayuda" id="tj-numero-ayuda">Demostración: usa una tarjeta de prueba, por ejemplo 4242 4242 4242 4242.</p>
+      <p class="co-ayuda" id="tj-numero-ayuda">Demostración: solo tarjetas de prueba, por ejemplo <span class="cf-nowrap">4242 4242 4242 4242</span>. No escribas una real.</p>
     </div>
     ${c('tj-nombre', 'Nombre en la tarjeta', 'placeholder="Como aparece en la tarjeta" spellcheck="false"')}
     <div class="co-fila">
@@ -301,6 +301,8 @@ function luhn(n) {
   return n.length >= 13 && s % 10 === 0;
 }
 const tocadosTj = new Set();
+// Demostración: solo se aceptan tarjetas de prueba públicas (Visa, Mastercard, Amex). Una tarjeta real se rechaza.
+const TARJETAS_PRUEBA = new Set(['4242424242424242', '4000056655665556', '4111111111111111', '5555555555554444', '2223003122003222', '5200828282828210', '378282246310005', '371449635398431']);
 
 function enlazarTarjeta(form) {
   const num = form.querySelector('#tj-numero');
@@ -333,7 +335,8 @@ function validarTarjeta(todos, solo = null) {
   const d = g('tj-numero').value.replace(/\D/g, '');
   const m = marca(d);
   const reglas = {
-    'tj-numero': () => !d ? 'Escribe el número de la tarjeta.' : (!m ? 'Aceptamos Visa, Mastercard o Amex.' : (!luhn(d) || (m === 'Amex' ? d.length !== 15 : d.length < 16) ? 'El número no es válido. Revisa los dígitos.' : '')),
+    'tj-numero': () => !d ? 'Escribe el número de la tarjeta.' : (!m ? 'Aceptamos Visa, Mastercard o Amex.' : (!luhn(d) || (m === 'Amex' ? d.length !== 15 : d.length < 16) ? 'El número no es válido. Revisa los dígitos.'
+      : (!TARJETAS_PRUEBA.has(d) ? 'Es una demostración: usa una tarjeta de prueba (4242 4242 4242 4242). No escribas una tarjeta real.' : ''))),
     'tj-nombre': () => g('tj-nombre').value.trim().length < 3 ? 'Escribe el nombre como aparece en la tarjeta.' : '',
     'tj-venc': () => {
       const v = g('tj-venc').value;
@@ -539,7 +542,7 @@ function confirmar(metodoPago) {
       referencia: st.referencia || '', etiqueta: t.env.titulo, costoEtiqueta: t.env.etiqueta,
       transito: [tmin, tmax], fabricacionDias: fabricacion
     },
-    factura: { nit: st.nit, razon: st.razon },
+    factura: st.pideFactura && st.nit ? { nit: st.nit, razon: st.razon } : null,
     regalo: st.regalo ? { nota: st.nota || '' } : null,
     lineas: t.items.map(l => {
       const p = l.producto || {}; const v = varianteDe(l); const tal = tallerDe(p);

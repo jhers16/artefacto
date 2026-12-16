@@ -483,7 +483,7 @@ const LEMAS = {
 };
 const CITAS = {
   mobiliario: { taller: 'estudio-pirai', texto: '«La madera nos dice qué quiere ser; nosotros solo escuchamos.»', autor: 'Maestro carpintero' },
-  iluminacion: { taller: 'luz-de-valle', texto: '«El vidrio se sopla en un solo aliento: cada lámpara guarda el suyo.»', autor: 'Maestra vidriera' },
+  iluminacion: { taller: 'luz-de-valle', texto: '«El vidrio se sopla en un solo aliento: cada lámpara guarda el suyo.»', autor: 'Maestro vidriero' },
   decoracion: { taller: 'casa-barro', texto: '«La tierra roja del valle ya trae el color; nosotros solo le damos forma.»', autor: 'Ceramista' },
   textiles: { taller: 'colectivo-totora', texto: '«Cada manta lleva una semana de telar y toda una vida de oficio.»', autor: 'Tejedora' },
 };

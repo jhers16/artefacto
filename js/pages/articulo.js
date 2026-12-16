@@ -59,6 +59,10 @@ function bloque(b, a, t) {
 function pintar(a) {
   const t = a.taller ? tallerPorSlug(a.taller) : null;
   const productos = (a.productos || []).map((id) => (typeof id === 'string' ? porId(id) : id)).filter(Boolean);
+  // Si las piezas vienen de varios talleres, el bloque no se atribuye a uno solo.
+  const talleresPiezas = [...new Set(productos.map((p) => p.taller).filter(Boolean))].map((s) => tallerPorSlug(s)).filter(Boolean);
+  const tPiezas = t && talleresPiezas.every((x) => x.slug === t.slug) ? t : null;
+  const listaY = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0] || '');
   const temas = a.temas && a.temas.length ? a.temas : [a.categoria, t && t.nombre, t && t.ciudad].filter(Boolean);
   const url = location.origin + urlArt(a);
   const catSlug = slugify(a.categoria || '');
@@ -113,14 +117,15 @@ function pintar(a) {
     </article>
 
     ${productos.length ? `
-    <section class="banda ar-piezas" aria-labelledby="ar-piezas-titulo">
+    <section class="banda ar-piezas${tPiezas ? ' ar-piezas--un-taller' : ''}" aria-labelledby="ar-piezas-titulo">
       <div class="contenedor ar-piezas__grid">
         <div class="ar-piezas__intro reveal">
           <p class="eyebrow">Piezas de esta historia</p>
-          <h2 class="titulo-serif ar-piezas__titulo" id="ar-piezas-titulo">${esc(a.piezasTitulo || (t ? `${t.verbo ? t.verbo.replace(/o$/, 'as') : 'Hechas'} por ${/^(Colectivo|Taller|Estudio)/.test(t.nombre) ? 'el ' : ''}${t.nombre}` : 'Para llevar a casa'))}</h2>
-          ${t ? `<p class="ar-piezas__meta">${ICO.pin}${esc(t.ciudad)} · ${miles(t.altitud)} m</p>
-          <p class="ar-piezas__texto">${esc(t.intro || t.oficio)}</p>
-          <a class="enlace" href="/taller?id=${esc(t.slug)}">Conoce el taller</a>` : `<a class="enlace" href="/catalogo">Ver la tienda</a>`}
+          <h2 class="titulo-serif ar-piezas__titulo" id="ar-piezas-titulo">${esc(a.piezasTitulo || (tPiezas ? `${tPiezas.verbo ? tPiezas.verbo.replace(/o$/, 'as') : 'Hechas'} por ${/^(Colectivo|Taller|Estudio)/.test(tPiezas.nombre) ? 'el ' : ''}${tPiezas.nombre}` : 'Para llevar a casa'))}</h2>
+          ${tPiezas ? `<p class="ar-piezas__meta">${ICO.pin}${esc(tPiezas.ciudad)} · ${miles(tPiezas.altitud)} m</p>
+          <p class="ar-piezas__texto">${esc(tPiezas.intro || tPiezas.oficio)}</p>
+          <a class="enlace" href="/taller?id=${esc(tPiezas.slug)}">Conoce el taller</a>` : talleresPiezas.length ? `<p class="ar-piezas__texto">${esc(`De ${listaY(talleresPiezas.map((x) => (/^(Colectivo|Taller|Estudio)/.test(x.nombre) ? 'el ' : '') + x.nombre))}.`.replace(/^De el /, 'Del '))}</p>
+          <a class="enlace" href="/talleres">Conoce los talleres</a>` : `<a class="enlace" href="/catalogo">Ver la tienda</a>`}
         </div>
         <div class="ar-piezas__cards ar-piezas__cards--${Math.min(productos.length, 3)}">
           ${productos.slice(0, 4).map((p) => productCard(p, { agregar: true })).join('')}

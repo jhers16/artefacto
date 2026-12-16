@@ -327,7 +327,7 @@ function initAmbiente() {
   function pintar() {
     const n = amb.piezas.length;
     titulo.textContent = amb.titulo || amb.nombre;
-    if (bajadaEsc) bajadaEsc.textContent = amb.texto || `${capital(NUMEROS[n] || String(n))} piezas pensadas para usarse juntas. Toca un punto de la foto para ver cada una.`;
+    if (bajadaEsc) bajadaEsc.textContent = `${amb.texto || `${capital(NUMEROS[n] || String(n))} piezas pensadas para usarse juntas.`} Toca un punto de la foto para ver cada pieza.`;
     img.alt = `${amb.nombre}: ${amb.piezas.map(x => x.p.nombre).join(', ')}`;
     const onload = () => foto.classList.remove('is-cambiando');
     img.addEventListener('load', onload, { once: true });

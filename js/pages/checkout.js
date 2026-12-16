@@ -2,7 +2,7 @@
 // Además exporta las utilidades del flujo de compra (totales, envío, resumen, pasos, iconos),
 // que reutilizan carrito.js, pago.js y confirmacion.js. La página solo se inicializa si
 // <body data-page="checkout">.
-import { cart, checkout, formatBs, esc, toast, WHATSAPP, waLink } from '/js/app.js';
+import { cart, checkout, perfil, formatBs, esc, toast, WHATSAPP, waLink } from '/js/app.js';
 import { tallerPorSlug } from '/js/data/talleres.js';
 
 /* ------------------------------------------------------------------ */
@@ -269,6 +269,7 @@ function iniciarCheckout() {
   }
   const st = estado();
   if (!st.pedido) guardar({ pedido: nuevoNumeroPedido() });
+  aplicarPerfil();
   main.innerHTML = plantilla(estado());
   rellenar(estado());
   montarCiudades();
@@ -279,6 +280,20 @@ function iniciarCheckout() {
   const destino = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (destino) { destino.scrollIntoView({ block: 'center' }); destino.focus({ preventScroll: true }); }
   cart.onChange?.(() => { if (!cart.items().length) location.reload(); else pintarResumen(); });
+}
+
+/** Completa los campos vacíos con el perfil local (una sola vez por compra). */
+function aplicarPerfil() {
+  const pf = perfil.get();
+  const st = estado();
+  if (!pf || st.perfilAplicado) return;
+  const mapa = { correo: pf.correo, prefijo: pf.prefijo, celular: pf.celular, nombre: pf.nombre, departamento: pf.departamento,
+    ciudad: pf.ciudad, zona: pf.zona, calle: pf.direccion, nit: pf.nit, razon: pf.razon };
+  const extra = { perfilAplicado: true };
+  Object.entries(mapa).forEach(([k, v]) => { if (v && !st[k]) extra[k] = v; });
+  if (pf.departamento && !DEPARTAMENTOS[pf.departamento]) delete extra.departamento;
+  if (pf.nit && st.pideFactura == null) extra.pideFactura = true;
+  guardar(extra);
 }
 
 function opciones(lista, sel) {
@@ -314,7 +329,7 @@ function plantilla(st) {
       <section class="co-seccion" aria-labelledby="h-contacto">
         <div class="co-seccion__cab">
           <h2 class="co-h2" id="h-contacto">Contacto</h2>
-          <p class="co-cab-extra">¿Ya tienes cuenta? <a class="enlace-sub" href="/cuenta">Inicia sesión</a></p>
+          <p class="co-cab-extra">${perfil.get() ? `Usamos los datos guardados en <a class="enlace-sub" href="/cuenta">Mi cuenta</a>` : 'Compras sin registrarte'}</p>
         </div>
         <div class="co-fila">
           ${campo({ id: 'correo', label: 'Correo electrónico', tipo: 'email', auto: 'email', ayuda: 'Te enviamos la confirmación y la factura aquí.', placeholder: 'tu@correo.com', extra: 'inputmode="email" spellcheck="false"' })}
@@ -407,13 +422,16 @@ function plantilla(st) {
       </section>
 
       <section class="co-seccion" aria-labelledby="h-factura">
-        <h2 class="co-h2" id="h-factura">Datos de factura</h2>
-        <label class="check co-check"><input type="checkbox" id="facturaContacto" name="facturaContacto" checked> <span>Usar mis datos de contacto</span></label>
-        <div class="co-fila">
-          ${campo({ id: 'nit', label: 'NIT o CI', placeholder: '6543210 SC', extra: 'inputmode="text" spellcheck="false"' })}
-          ${campo({ id: 'razon', label: 'Razón social', auto: 'organization', placeholder: 'Nombre o empresa' })}
+        <h2 class="co-h2" id="h-factura">Factura</h2>
+        <label class="check co-check"><input type="checkbox" id="pideFactura" name="pideFactura" aria-controls="co-factura-campos"> <span>Quiero factura con NIT o CI</span></label>
+        <div class="co-factura-campos" id="co-factura-campos" data-campos-factura hidden>
+          <label class="check co-check"><input type="checkbox" id="facturaContacto" name="facturaContacto" checked> <span>Usar el nombre de quien recibe como razón social</span></label>
+          <div class="co-fila">
+            ${campo({ id: 'nit', label: 'NIT o CI', placeholder: '6543210 SC', extra: 'inputmode="text" spellcheck="false"' })}
+            ${campo({ id: 'razon', label: 'Razón social', auto: 'organization', placeholder: 'Nombre o empresa' })}
+          </div>
         </div>
-        <p class="co-ayuda">Emitimos factura electrónica y la enviamos a tu correo.</p>
+        <p class="co-ayuda" data-factura-ayuda>Emitimos factura electrónica y la enviamos a tu correo.</p>
       </section>
 
       <section class="co-seccion co-regalo" aria-label="Regalo">
@@ -423,6 +441,11 @@ function plantilla(st) {
           <textarea id="nota" name="nota" rows="3" maxlength="240" placeholder="Con cariño, para tu nueva casa…"></textarea>
         </div>
       </section>
+
+      <div class="co-guardar-perfil">
+        <label class="check co-check"><input type="checkbox" id="guardarPerfil" name="guardarPerfil"> <span>Guardar mis datos para la próxima compra</span></label>
+        <p class="co-ayuda">Solo en este dispositivo, sin contraseña. Nunca guardamos datos de tarjeta. Los ves y borras en <a class="enlace-sub" href="/cuenta">Mi cuenta</a>.</p>
+      </div>
 
       <div class="co-acciones">
         <a class="co-volver enlace-sub" href="/carrito">${ico('chevronL', 16)} <span>Volver al carrito</span></a>
@@ -444,6 +467,9 @@ function rellenar(st) {
   f.elements.novedades.checked = !!st.novedades;
   f.elements.regalo.checked = !!st.regalo;
   f.elements.facturaContacto.checked = st.facturaContacto !== false;
+  f.elements.pideFactura.checked = !!st.pideFactura;
+  f.elements.guardarPerfil.checked = st.guardarPerfil != null ? !!st.guardarPerfil : !!perfil.get();
+  mostrarFactura();
   const m = st.metodo || 'domicilio';
   f.querySelector(`input[name="metodo"][value="${m}"]`).checked = true;
   const mod = st.modalidad || 'junto';
@@ -466,6 +492,8 @@ function valores() {
   o.novedades = f.elements.novedades.checked;
   o.regalo = f.elements.regalo.checked;
   o.facturaContacto = f.elements.facturaContacto.checked;
+  o.pideFactura = f.elements.pideFactura.checked;
+  o.guardarPerfil = f.elements.guardarPerfil.checked;
   o.metodo = f.querySelector('input[name="metodo"]:checked')?.value || 'domicilio';
   o.modalidad = f.querySelector('input[name="modalidad"]:checked')?.value || 'junto';
   return o;
@@ -635,6 +663,17 @@ function enlazarCupon(root) {
   });
 }
 
+function mostrarFactura() {
+  const f = document.getElementById('form-checkout');
+  const si = f.elements.pideFactura.checked;
+  document.querySelector('[data-campos-factura]').hidden = !si;
+  document.querySelector('[data-factura-ayuda]').textContent = si
+    ? 'Emitimos factura electrónica y la enviamos a tu correo.'
+    : 'Sin NIT, la factura sale a nombre de consumidor final y la enviamos a tu correo.';
+  ['nit', 'razon'].forEach(k => { f.elements[k].required = si; });
+  if (!si) ['nit', 'razon'].forEach(k => { const c = f.querySelector(`[data-campo="${k}"]`); c?.classList.remove('is-error', 'is-ok'); f.elements[k].removeAttribute('aria-invalid'); const e = document.getElementById(`${k}-error`); if (e) e.textContent = ''; });
+}
+
 function sincronizarFactura() {
   const f = document.getElementById('form-checkout');
   if (f.elements.facturaContacto.checked && f.elements.nombre.value.trim()) {
@@ -677,6 +716,7 @@ function enlazar() {
     if (n === 'prefijo' && tocados.has('celular')) validarCampo('celular');
     if (n === 'regalo') document.querySelector('[data-nota-regalo]').hidden = !e.target.checked;
     if (n === 'facturaContacto') sincronizarFactura();
+    if (n === 'pideFactura') { mostrarFactura(); sincronizarFactura(); refrescarErrores(); if (e.target.checked) f.elements.nit.focus(); }
     if (['departamento', 'metodo', 'modalidad', 'ciudad'].includes(n)) {
       guardar(valores());
       actualizarMetodo(); pintarResumen();
@@ -693,7 +733,18 @@ function enlazar() {
       document.getElementById(errores[0].id)?.focus();
       return;
     }
-    guardar({ ...valores(), datosOk: true });
+    const o = valores();
+    if (!o.pideFactura) { o.nit = ''; o.razon = ''; }
+    guardar({ ...o, datosOk: true });
+    if (o.guardarPerfil) {
+      // Perfil local: contacto y dirección (nunca datos de pago). Retiro/exterior no pisan la dirección guardada.
+      const dom = o.metodo === 'domicilio';
+      perfil.set({
+        nombre: o.nombre, correo: o.correo, prefijo: o.prefijo, celular: o.celular.replace(/\D/g, ''),
+        ...(dom ? { departamento: o.departamento, ciudad: o.ciudad, zona: o.zona, direccion: o.calle } : {}),
+        ...(o.pideFactura ? { nit: o.nit, razon: o.razon } : {})
+      });
+    }
     location.href = '/pago';
   });
 
