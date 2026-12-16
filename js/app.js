@@ -99,7 +99,8 @@ export function origenTexto(p) {
   const [raiz] = raizOficio(p);
   return `${raiz}${esFemenino(p) ? 'a' : 'o'} en ${t?.ciudad || 'Bolivia'}`;
 }
-const tallerLinea = p => { const t = tallerDe(p); return t ? `${t.nombre} · ${t.ciudad}` : (p?.tallerNombre ? `${p.tallerNombre} · ${p.ciudad || ''}` : ''); };
+// Solo el nombre del taller: la ciudad ya va en la línea de procedencia («Soplado en Tarija»), así no se repite.
+const tallerLinea = p => tallerDe(p)?.nombre || p?.tallerNombre || '';
 const plazoCorto = p => {
   const txt = String(p?.plazo || '');
   if (p?.estado !== 'bajo-pedido') { const h = txt.match(/(\d+)\s*horas?/); return h ? `En stock · sale en ${h[1]} horas` : 'En stock · lista para enviar'; }
@@ -235,7 +236,31 @@ export const orders = {
     return p;
   },
   last() { return orders.list()[0] || null; },
-  list() { const l = leer(localStorage, KEY_PEDIDOS, []); return Array.isArray(l) ? l : []; }
+  list() { const l = leer(localStorage, KEY_PEDIDOS, []); return Array.isArray(l) ? l : []; },
+  /** Busca por número sin importar mayúsculas, espacios ni el prefijo «AR-». */
+  find(numero) {
+    const n = String(numero || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^AR/, '');
+    if (!n) return null;
+    return orders.list().find(p => String(p.numero || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^AR/, '') === n) || null;
+  },
+  clear() { try { localStorage.removeItem(KEY_PEDIDOS); } catch { /* */ } }
+};
+
+/* ---------- Perfil local opcional (sin contraseña; nunca datos de tarjeta) ---------- */
+const KEY_PERFIL = 'artefacto.perfil';
+const CAMPOS_PERFIL = ['nombre', 'correo', 'prefijo', 'celular', 'departamento', 'ciudad', 'zona', 'direccion', 'nit', 'razon'];
+export const perfil = {
+  /** Objeto del perfil o null si la persona no guardó sus datos. */
+  get() { const p = leer(localStorage, KEY_PERFIL, null); return p && typeof p === 'object' && p.nombre ? p : null; },
+  /** Guarda solo los campos permitidos (lista blanca) y combina con lo anterior. */
+  set(datos = {}) {
+    const limpio = {};
+    CAMPOS_PERFIL.forEach(k => { if (datos[k] != null) limpio[k] = String(datos[k]).trim().slice(0, 160); });
+    const p = { ...(perfil.get() || {}), ...limpio, actualizado: new Date().toISOString() };
+    escribir(localStorage, KEY_PERFIL, p);
+    return p;
+  },
+  clear() { try { localStorage.removeItem(KEY_PERFIL); } catch { /* */ } }
 };
 
 /* Sincroniza entre pestañas y al volver con «atrás» (bfcache) */
@@ -449,59 +474,32 @@ const catPorSlug = slug => CATEGORIAS.find(c => c.slug === slug);
 const DESTACADOS = { mobiliario: 'aparador-yotau', iluminacion: 'lampara-sajama', decoracion: 'jarron-tiquipaya', textiles: 'manta-titicaca' };
 
 function megaHTML(cat) {
+  // Versión simple (revisión 2): título + «Ver todo», columnas de subcategorías
+  // (3 piezas + «Ver todo» cada una) y UNA pieza destacada con foto.
   const prods = PRODUCTOS.filter(p => p.cat === cat.slug);
   const subs = (cat.subs || []).slice(0, 6);
-  const porSub = subs.length > 5 ? 3 : 4;
   const urlCat = `/catalogo?cat=${cat.slug}`;
   const cols = subs.map(s => {
-    const ps = prods.filter(p => p.sub === s.slug).slice(0, porSub);
+    const ps = prods.filter(p => p.sub === s.slug).slice(0, 3);
     const urlSub = `${urlCat}&sub=${s.slug}`;
     return `<div><a class="mega__col-titulo" href="${urlSub}">${esc(s.nombre)}</a><ul class="mega__lista">
       ${ps.map(p => `<li><a href="/producto?id=${p.id}">${esc(p.nombre)}</a></li>`).join('')}
       <li><a class="mega__ver-todo" href="${urlSub}">Ver todo</a></li></ul></div>`;
   }).join('');
-  const talleresCat = LISTA_TALLERES.filter(t => prods.some(p => p.taller === t.slug));
-  const listaT = (talleresCat.length ? talleresCat : LISTA_TALLERES).slice(0, 6);
   const dest = porId(cat.destacado) || porId(DESTACADOS[cat.slug]) || prods.find(p => p.masVendido) || prods[0];
-  const nuevo = prods.find(p => p.nuevo && p !== dest) || prods.find(p => p !== dest);
-  const buscados = unico([...prods.filter(p => p.masVendido).map(p => p.nombre), ...prods.map(p => p.nombre)]).slice(0, 2);
-  const materiales = unico(prods.map(p => (p.material || '').split(/[,·]| y /)[0].trim()).filter(Boolean)).slice(0, 2);
-  const ambs = AMBIENTES.filter(a => prods.some(p => (p.ambientes || []).includes(a.slug))).slice(0, 4);
-  const destT = dest ? tallerDe(dest) : null;
   return `<div class="mega" id="mega-${cat.slug}" role="region" aria-label="${esc(cat.nombre)}">
   <div class="contenedor mega__interior">
     <div class="mega__cabeza">
-      <div><p class="mega__titulo">${esc(cat.nombre)}</p>${cat.desc ? `<p class="mega__desc">${esc(cat.desc)}</p>` : ''}</div>
-      <a class="enlace" href="${urlCat}">Ver todo ${esc(cat.nombre)}</a>
+      <p class="mega__titulo">${esc(cat.nombre)}</p>
+      <a class="enlace" href="${urlCat}">Ver todo</a>
     </div>
     <div class="mega__cuerpo">
-      <div class="mega__cols">
-        <div class="mega__subs" style="--n:${subs.length}">${cols}</div>
-        <div class="mega__chips">
-          <div><p class="mega__buscado-label">Lo más buscado en ${esc(cat.nombre)}</p><div class="chips">
-            ${buscados.map(n => { const p = prods.find(x => x.nombre === n); return `<a class="chip chip--lg" href="/producto?id=${p.id}">${esc(n)}</a>`; }).join('')}
-            ${materiales.map(m => `<a class="chip chip--lg" href="/buscar?q=${encodeURIComponent(m.toLowerCase())}">${esc(m)}</a>`).join('')}
-          </div></div>
-          ${ambs.length ? `<div><p class="mega__buscado-label">Por ambiente</p><div class="chips">${ambs.map(a => `<a class="chip chip--lg" href="/catalogo?ambiente=${a.slug}">${esc(a.nombre)}</a>`).join('')}</div></div>` : ''}
-        </div>
-      </div>
-      <div class="mega__taller">
-        <a class="mega__col-titulo" href="/talleres">Por taller</a>
-        <ul class="mega__talleres">${listaT.map(t => `<li><a href="${urlCat}&taller=${t.slug}">${esc(t.nombre)}<span class="origen">${ICONOS.pin}${esc(t.ciudad)}${t.altitud ? ` · ${formatBs(t.altitud).replace('Bs ', '')} m` : ''}</span></a></li>`).join('')}</ul>
-      </div>
+      <div class="mega__subs" style="--n:${subs.length}">${cols}</div>
       ${dest ? `<div class="mega__destacado">
-        <p class="eyebrow">Destacado</p>
         <a class="mega__destacado-img" href="/producto?id=${dest.id}" tabindex="-1" aria-hidden="true"><img src="${esc((dest.imgs || [])[1] || (dest.imgs || [])[0] || '')}" alt="" loading="lazy" decoding="async" width="564" height="300"></a>
-        <a class="mega__destacado-titulo serif" href="/producto?id=${dest.id}">${esc(dest.nombre)}${dest.edicionLimitada ? ', edición limitada' : ''}</a>
-        <p class="mega__destacado-desc">${esc(origenTexto(dest))}${destT ? ` por ${esc(destT.nombre)}` : ''} · ${formatBs(dest.precio)}</p>
-        <a class="enlace" href="/producto?id=${dest.id}">Descubrir</a>
-        ${nuevo ? `<div class="mega__nuevo"><img src="${esc(miniatura(nuevo))}" alt="" loading="lazy" decoding="async" width="112" height="112"><div><strong>${nuevo.nuevo ? 'Nuevo: ' : ''}${esc(nuevo.nombre)}</strong><a href="/producto?id=${nuevo.id}">${(nuevo.variantes || []).length > 1 ? 'Ver acabados' : 'Ver la pieza'}</a></div></div>` : ''}
+        <a class="mega__destacado-titulo" href="/producto?id=${dest.id}">${esc(dest.nombre)}</a>
+        <p class="mega__destacado-precio">${formatBs(dest.precio)}</p>
       </div>` : ''}
-    </div>
-    <div class="mega__pie">
-      <span>${ICONOS.reloj}Bajo pedido · 4 a 6 semanas</span>
-      <a href="/ayuda#envios">${ICONOS.camion}Envío a todo Bolivia</a>
-      <a href="${waLink(`Hola artefacto, quiero asesoría de diseño para ${cat.nombre.toLowerCase()}.`)}" target="_blank" rel="noopener">${ICONOS.chat}Asesoría de diseño gratis por WhatsApp</a>
     </div>
   </div>
 </div>`;
@@ -510,7 +508,7 @@ function megaHTML(cat) {
 function formBuscador(clase = '') {
   return `<form class="buscador ${clase}" role="search" action="/buscar" method="get">
   <label class="buscador__campo">${ICONOS.buscar}<span class="sr-only">Buscar en artefacto</span>
-    <input class="buscador__input" type="search" name="q" placeholder="Busca sillas, lámparas, talleres…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="busqueda-panel" aria-expanded="false" aria-autocomplete="list">
+    <input class="buscador__input" type="search" name="q" placeholder="Buscar" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="busqueda-panel" aria-expanded="false" aria-autocomplete="list">
     <button type="button" class="buscador__borrar" hidden>Borrar</button>
   </label>
 </form>`;
@@ -568,7 +566,9 @@ function cabeceraCheckoutHTML() {
 }
 
 /* ---------- Panel de búsqueda (D03) ---------- */
-const POPULARES = ['silla de comedor', 'lámpara de totora', 'jarrón de cerámica', 'manta de alpaca', 'mesa de centro'];
+// Versión simple (revisión 2): campo vacío → una fila de 4 búsquedas sugeridas;
+// al escribir → hasta 5 piezas (miniatura, nombre, precio) + «Ver todos los resultados».
+const SUGERIDAS = ['silla', 'lámpara', 'cerámica', 'manta'];
 function resaltar(texto, q) {
   const t = String(texto), nq = norm(q).trim();
   if (!nq) return esc(t);
@@ -577,74 +577,25 @@ function resaltar(texto, q) {
   return `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + nq.length))}</mark>${esc(t.slice(i + nq.length))}`;
 }
 const linkBuscar = q => `/buscar?q=${encodeURIComponent(q)}`;
-const minuscInicial = s => s.charAt(0).toLowerCase() + s.slice(1);
-
 function piezaBP(p, q) {
-  return `<a class="bp-pieza" href="/producto?id=${p.id}"><span class="bp-pieza__img"><img src="${esc(miniatura(p))}" alt="" loading="lazy" decoding="async" width="300" height="300"></span>
-  <span class="bp-pieza__nombre">${resaltar(p.nombre, q)}</span><span class="bp-pieza__precio">${formatBs(p.precio)}</span><span class="origen">${ICONOS.pin}${esc(origenTexto(p))}</span></a>`;
+  return `<a class="bp-pieza" href="/producto?id=${p.id}"><span class="bp-pieza__img"><img src="${esc(miniatura(p))}" alt="" loading="lazy" decoding="async" width="120" height="120"></span>
+  <span class="bp-pieza__nombre">${resaltar(p.nombre, q)}</span><span class="bp-pieza__precio">${formatBs(p.precio)}</span></a>`;
 }
 
 function panelBusquedaHTML(qRaw) {
   const q = (qRaw || '').trim();
   const nq = norm(q);
-  let sugerencias, cats, prods, total, talleres, articulo, tituloProds;
-  if (!nq) {
-    sugerencias = POPULARES;
-    cats = CATEGORIAS.map(c => ({ label: c.nombre, href: `/catalogo?cat=${c.slug}`, n: contarCat(c.slug) }));
-    prods = PRODUCTOS.filter(p => p.masVendido).slice(0, 4);
-    if (prods.length < 4) prods = unico([...prods, ...PRODUCTOS]).slice(0, 4);
-    total = PRODUCTOS.length;
-    tituloProds = 'Más vendidos';
-    talleres = LISTA_TALLERES.slice(0, 3).map(t => ({ t, n: PRODUCTOS.filter(p => p.taller === t.slug).length }));
-    articulo = ARTICULOS[0];
-  } else {
-    const res = buscar(q) || [];
-    total = res.length;
-    prods = res.slice(0, 4);
-    tituloProds = 'Productos';
-    const pool = unico([
-      ...CATEGORIAS.flatMap(c => (c.subs || []).map(s => s.nombre.toLowerCase())),
-      ...PRODUCTOS.map(p => minuscInicial(p.nombre)),
-      ...PRODUCTOS.map(p => (p.material || '').toLowerCase()).filter(Boolean),
-      ...CATEGORIAS.map(c => c.nombre.toLowerCase()),
-      ...AMBIENTES.map(a => `${(a.nombre || '').toLowerCase()}`),
-      ...POPULARES
-    ]);
-    sugerencias = pool.filter(s => norm(s).includes(nq)).sort((a, b) => norm(a).indexOf(nq) - norm(b).indexOf(nq) || a.length - b.length).slice(0, 5);
-    const subsTodas = CATEGORIAS.flatMap(c => (c.subs || []).map(s => ({ c, s })));
-    cats = subsTodas
-      .filter(({ c, s }) => norm(s.nombre).includes(nq) || norm(c.nombre).includes(nq) || res.some(p => p.cat === c.slug && p.sub === s.slug))
-      .map(({ c, s }) => ({ label: `${s.nombre} · ${c.nombre}`, href: `/catalogo?cat=${c.slug}&sub=${s.slug}`, n: contarSub(c.slug, s.slug), pr: norm(s.nombre).includes(nq) ? 0 : 1 }))
-      .sort((a, b) => a.pr - b.pr || b.n - a.n).slice(0, 4);
-    talleres = LISTA_TALLERES.map(t => {
-      const porNombre = [t.nombre, t.ciudad, t.oficio].some(x => norm(x).includes(nq));
-      const n = res.filter(p => p.taller === t.slug).length;
-      return { t, n: porNombre ? PRODUCTOS.filter(p => p.taller === t.slug).length : n, ok: porNombre || n > 0, pr: porNombre ? 0 : 1 };
-    }).filter(x => x.ok).sort((a, b) => a.pr - b.pr || b.n - a.n).slice(0, 2);
-    const ids = new Set(res.map(p => p.id));
-    articulo = ARTICULOS.find(a => norm(a.titulo).includes(nq)) || ARTICULOS.find(a => (a.productos || []).some(id => ids.has(id)));
+  const sugeridas = `<div class="bp__bloque"><p class="bp__titulo">Búsquedas sugeridas</p>
+    <ul class="bp__sugeridas">${SUGERIDAS.map(s => `<li><a class="chip" href="${linkBuscar(s)}">${esc(s)}</a></li>`).join('')}</ul></div>`;
+  if (!nq) return `<div class="bp">${sugeridas}</div>`;
+  const res = buscar(q) || [];
+  if (!res.length) {
+    return `<div class="bp"><p class="bp__vacio">No encontramos piezas para <strong>«${esc(q)}»</strong>. Prueba con otra palabra.</p>${sugeridas}</div>`;
   }
-  const sinRes = nq && !total;
-  const izq = `<div>
-    <div class="bp__bloque"><p class="bp__titulo">${nq ? 'Búsquedas sugeridas' : 'Búsquedas populares'}</p>
-      <ul class="bp__sugerencias">${(sugerencias.length ? sugerencias : POPULARES).map(s => `<li><a href="${linkBuscar(s)}">${ICONOS.buscar}<span>${resaltar(s, q)}</span></a></li>`).join('')}</ul></div>
-    ${cats.length ? `<div class="bp__bloque"><p class="bp__titulo">Categorías</p><ul class="bp__cats">${cats.map(c => `<li><a href="${c.href}"><em style="font-style:normal">${resaltar(c.label, q)}</em><span>${c.n}</span></a></li>`).join('')}</ul></div>` : ''}
+  return `<div class="bp">
+    <ul class="bp__lista" aria-label="Piezas sugeridas">${res.slice(0, 5).map(p => `<li>${piezaBP(p, q)}</li>`).join('')}</ul>
+    <a class="bp__todos" href="${linkBuscar(q)}">Ver todos los resultados${ICONOS.flecha}</a>
   </div>`;
-  const centro = `<div>
-    ${sinRes
-      ? `<p class="bp__titulo">Productos</p><p class="bp__vacio">No encontramos piezas para <strong>«${esc(q)}»</strong>. Prueba con otra palabra o mira lo más vendido:</p>
-         <div class="bp__productos">${PRODUCTOS.filter(p => p.masVendido).slice(0, 4).map(p => piezaBP(p, '')).join('')}</div>`
-      : `<p class="bp__titulo">${tituloProds}<span>${nq ? `${prods.length} de ${total}` : ''}</span></p><div class="bp__productos">${prods.map(p => piezaBP(p, q)).join('')}</div>`}
-  </div>`;
-  const der = `<div class="bp__lateral">
-    ${talleres.length ? `<div class="bp__bloque"><p class="bp__titulo">Talleres</p><ul class="bp__talleres">${talleres.map(({ t, n }) => `<li><a class="bp-taller" href="/taller?id=${t.slug}"><img src="${esc(t.imgSm || t.img || (t.imgs || [])[0] || '')}" alt="" loading="lazy" decoding="async" width="96" height="96"><span><strong>${resaltar(t.nombre, q)}</strong><span class="origen">${ICONOS.pin}${esc(t.ciudad)} · ${piezas(n)}</span></span></a></li>`).join('')}</ul></div>` : ''}
-    ${articulo ? `<div class="bp__bloque"><p class="bp__titulo">Del diario</p><a class="bp-articulo" href="/articulo?id=${articulo.slug}"><img src="${esc(articulo.imgSm || articulo.img || '')}" alt="" loading="lazy" decoding="async" width="128" height="96"><span>${esc(articulo.titulo)}</span></a></div>` : ''}
-  </div>`;
-  const pie = `<div class="bp__pie">
-    ${nq ? `<a class="enlace" href="${linkBuscar(q)}">${total ? `Ver los ${total} resultados` : `Buscar «${esc(q)}» en todo`}</a>` : `<a class="enlace" href="/catalogo">Ver todo el catálogo</a>`}
-    <small>Enter para ver todo · Esc para cerrar</small>
-  </div>`;
-  return `<div class="bp">${izq}${centro}${der}</div>${pie}`;
 }
 
 /* ==========================================================================
@@ -677,7 +628,7 @@ function miniCarritoHTML() {
       <div>
         <div class="mc-item__fila"><a class="mc-item__nombre" href="${href}">${esc(p.nombre)}</a><span class="mc-item__precio">${formatBs(p.precio * l.qty)}</span></div>
         <p class="origen mc-item__origen">${ICONOS.pin}${esc(origenTexto(p))}</p>
-        <p class="mc-item__meta">${l.variante ? `Acabado: ${esc(l.variante)} · ` : ''}Cantidad: ${l.qty}${l.qty > 1 ? ` · ${formatBs(p.precio)} c/u` : ''}</p>
+        <p class="mc-item__meta">${l.variante ? `${esc(/:/.test(l.variante) ? l.variante : 'Acabado: ' + l.variante)} · ` : ''}<span class="nowrap">Cantidad: ${l.qty}</span>${l.qty > 1 ? ` · <span class="nowrap">${formatBs(p.precio)} c/u</span>` : ''}</p>
         <span class="insignia mc-item__plazo">${p.estado === 'bajo-pedido' ? ICONOS.reloj : ICONOS.check}${esc(plazoCorto(p))}</span>
         <div class="mc-item__acciones">
           <div class="cantidad cantidad--sm"><button type="button" data-mc-paso="-1" data-linea="${esc(l.lineId)}" aria-label="Quitar uno de ${esc(p.nombre)}">${ICONOS.menos}</button><input type="number" min="1" max="99" value="${l.qty}" data-mc-input="${esc(l.lineId)}" aria-label="Cantidad de ${esc(p.nombre)}"><button type="button" data-mc-paso="1" data-linea="${esc(l.lineId)}" aria-label="Agregar uno de ${esc(p.nombre)}"${l.qty >= 99 ? ' disabled' : ''}>${ICONOS.mas}</button></div>
@@ -823,6 +774,24 @@ function atraparFoco(e) {
 let cab = null;
 let megaAbierto = null;
 let tAbrir = 0, tCerrar = 0;
+let megaSinReabrir = false; // Esc devuelve el foco al enlace sin volver a abrir el menú
+let inputBusqueda = null;   // último campo que abrió el panel de búsqueda (para volver con ↑ / Mayús+Tab)
+// Teclado en el panel de búsqueda: ↓ o Tab desde el campo entra a las sugerencias; ↑/↓ las recorre.
+function tecladoBusqueda(e) {
+  if (!cab?.classList.contains('is-buscando')) return;
+  const enlaces = [...cab.querySelectorAll('.busqueda-panel a')];
+  if (!enlaces.length) return;
+  const i = enlaces.indexOf(document.activeElement);
+  const enForm = !!e.target.closest?.('.buscador');
+  if (enForm) {
+    const ultimo = [...e.target.closest('.buscador').querySelectorAll('input, button:not([hidden])')].pop();
+    if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && e.target === ultimo)) { e.preventDefault(); enlaces[0].focus(); }
+    return;
+  }
+  if (i < 0) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); enlaces[Math.min(i + 1, enlaces.length - 1)].focus(); }
+  else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey && i === 0)) { e.preventDefault(); (i === 0 ? inputBusqueda : enlaces[i - 1])?.focus(); }
+}
 function abrirMega(li) {
   if (!li || megaAbierto === li) return;
   cerrarBusqueda();
@@ -844,6 +813,7 @@ function abrirBusqueda(input) {
   if (!cab) return;
   cerrarMega();
   const panel = cab.querySelector('[data-bp]');
+  if (input) inputBusqueda = input;
   panel.innerHTML = panelBusquedaHTML(input?.value || '');
   cab.classList.add('is-buscando');
   cab.querySelectorAll('.buscador__input, [data-abrir-busqueda]').forEach(x => x.setAttribute('aria-expanded', 'true'));
@@ -897,7 +867,7 @@ function menuMovilHTML() {
   <div class="cajon__cabeza"><a class="logo" href="/" aria-label="artefacto, ir al inicio" style="width:112px;height:22px"><span class="logo__img"></span></a>
     <button type="button" class="cajon__cerrar" data-cerrar-menu aria-label="Cerrar menú">${ICONOS.cerrar}</button></div>
   <div class="cajon__cuerpo">
-    <form class="buscador menu-movil__buscar" role="search" action="/buscar" method="get"><label class="buscador__campo">${ICONOS.buscar}<span class="sr-only">Buscar</span><input class="buscador__input" type="search" name="q" placeholder="Busca sillas, lámparas, talleres…" enterkeyhint="search"></label></form>
+    <form class="buscador menu-movil__buscar" role="search" action="/buscar" method="get"><label class="buscador__campo">${ICONOS.buscar}<span class="sr-only">Buscar</span><input class="buscador__input" type="search" name="q" placeholder="Buscar" enterkeyhint="search"></label></form>
     <ul class="menu-movil__lista">
       <li><a class="menu-movil__enlace" href="/catalogo?novedades=1">Novedades</a></li>
       ${cats}
@@ -1037,6 +1007,7 @@ function init() {
   /* ---- Eventos de cabecera ---- */
   if (!esCheckout) {
     cab.querySelectorAll('form.buscador').forEach(prepararBuscador);
+    cab.addEventListener('keydown', tecladoBusqueda);
     // Mega menús: hover con intención + foco
     cab.querySelectorAll('[data-mega]').forEach(li => {
       li.addEventListener('mouseenter', () => {
@@ -1045,7 +1016,7 @@ function init() {
         tAbrir = setTimeout(() => abrirMega(li), megaAbierto ? 0 : 120);
       });
       li.addEventListener('mouseleave', () => { clearTimeout(tAbrir); tCerrar = setTimeout(cerrarMega, 180); });
-      li.addEventListener('focusin', () => { clearTimeout(tCerrar); abrirMega(li); });
+      li.addEventListener('focusin', () => { clearTimeout(tCerrar); if (!megaSinReabrir) abrirMega(li); });
       li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) cerrarMega(); });
     });
     cab.querySelectorAll('.menu__item:not([data-mega])').forEach(li => li.addEventListener('mouseenter', () => { clearTimeout(tAbrir); tCerrar = setTimeout(cerrarMega, 120); }));
@@ -1090,7 +1061,7 @@ function init() {
       if (quitar) {
         const l = cart.items().find(x => x.lineId === quitar.dataset.mcQuitar);
         if (l) {
-          const copia = { id: l.id, qty: l.qty, variante: l.variante };
+          const copia = { id: l.id, qty: l.qty, variante: l.variante, extra: Number(l.extra) || 0 };
           cart.remove(l.lineId);
           toast(`${l.producto.nombre} se quitó del carrito`, { accion: 'Deshacer', onAccion: () => cart.add(copia.id, copia) });
         }
@@ -1133,7 +1104,7 @@ function init() {
         const inp = document.activeElement?.closest?.('.buscador') ? document.activeElement : null;
         cerrarBusqueda(); inp?.blur(); return;
       }
-      if (megaAbierto) { const a = megaAbierto.querySelector('.menu__enlace'); cerrarMega(); a?.focus(); }
+      if (megaAbierto) { const a = megaAbierto.querySelector('.menu__enlace'); cerrarMega(); megaSinReabrir = true; a?.focus(); megaSinReabrir = false; }
     }
     atraparFoco(e);
   });
