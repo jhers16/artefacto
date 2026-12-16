@@ -1,0 +1,215 @@
+// artefacto · Diario (Agente 2)
+// Bloques del cuerpo: {t:'p', x}, {t:'h2', x}, {t:'cita', x, autor}, {t:'img', src, pie}, {t:'imgs', items:[{src, pie}]}
+
+export const CATEGORIAS_DIARIO = ['Materiales', 'Talleres', 'Ambientes', 'Cuidado'];
+
+export const ARTICULOS = [
+  {
+    slug: 'totora-del-lago-a-tu-sala',
+    titulo: 'Totora: del lago Titicaca a tu sala',
+    categoria: 'Materiales',
+    fecha: '2026-11-12',
+    fechaTexto: '12 de noviembre de 2026',
+    lectura: '6 min',
+    destacado: true,
+    img: '/img/lugar/titicaca-balsa-de-totora.jpg',
+    imgSm: '/img/lugar/titicaca-balsa-de-totora-sm.jpg',
+    imgPie: 'Balsa de totora frente a Copacabana · lago Titicaca · 3.812 m',
+    resumen: 'En Copacabana, el Colectivo Totora corta, seca y teje la misma planta con la que se construyen las islas flotantes. Así llega a convertirse en una lámpara.',
+    resumenCorto: 'La fibra que flota en el lago y hoy se teje en lámparas.',
+    autor: 'Lucía Mamani',
+    taller: 'colectivo-totora',
+    temas: ['Totora', 'Colectivo Totora', 'Copacabana'],
+    productos: ['colgante-tunari', 'manta-titicaca', 'cesto-totora', 'camino-de-mesa-de-totora'],
+    cuerpo: [
+      { t: 'p', x: 'A 3.812 metros de altura, la totora crece en las orillas poco profundas del Titicaca. Los aimaras y los uros la usan desde hace siglos para levantar casas, balsas e islas enteras que flotan sobre el lago.' },
+      { t: 'p', x: 'En Copacabana, doce tejedoras del Colectivo Totora la cortan a mano entre mayo y agosto, cuando el tallo está maduro y el lago baja. La dejan secar al sol durante tres semanas, hasta que pasa del verde al dorado.' },
+      { t: 'h2', x: 'Una planta que es casa, balsa y oficio' },
+      { t: 'p', x: 'El secado decide todo: una totora mal secada se abre con los años; una bien secada aguanta décadas. Por eso el colectivo no acelera el proceso, aunque eso alargue los plazos de cada pedido.' },
+      { t: 'p', x: 'El tejido se hace en trenza de tres o de cinco hebras, según la pieza. Para el Colgante Tunari se necesitan unas cuarenta horas de trabajo y más de mil tallos seleccionados uno por uno.' },
+      { t: 'cita', x: 'La totora nos enseñó a esperar. Si la apuras, se quiebra; si la escuchas, dura toda una vida.', autor: 'Doña Basilia Quispe, Colectivo Totora' },
+      { t: 'imgs', items: [
+        { src: '/img/taller/tejido-manos.jpg', pie: 'Trenza de cinco hebras, hecha en Copacabana.' },
+        { src: '/img/lugar/lago-totorales.jpg', pie: 'Totorales en la orilla norte del lago.' }
+      ] },
+      { t: 'h2', x: 'De la orilla al taller, y del taller a tu sala' },
+      { t: 'p', x: 'Cada pieza sale firmada con el nombre de quien la tejió. En Artefacto le damos forma junto al colectivo: definimos medidas, pantallas y herrajes, y el resto lo decide la mano de cada tejedora.' },
+      { t: 'p', x: 'En casa, la totora pide poco: lejos de la humedad directa, un paño seco para el polvo y, cada tanto, un poco de sol para que conserve su color.' }
+    ]
+  },
+  {
+    slug: 'un-dia-con-el-colectivo-totora',
+    titulo: 'Un día con el Colectivo Totora',
+    categoria: 'Talleres',
+    fecha: '2026-11-05',
+    fechaTexto: '5 de noviembre de 2026',
+    lectura: '5 min',
+    img: '/img/taller/tejido-totora.jpg',
+    imgSm: '/img/taller/tejido-totora-sm.jpg',
+    imgPie: 'Manos de una tejedora del colectivo, en Copacabana.',
+    resumen: 'Desde el corte en la orilla hasta el último nudo: acompañamos una jornada de trabajo de las tejedoras de Copacabana.',
+    resumenCorto: 'Acompañamos una jornada de trabajo a orillas del Titicaca.',
+    autor: 'Lucía Mamani',
+    taller: 'colectivo-totora',
+    temas: ['Colectivo Totora', 'Copacabana', 'Oficio'],
+    productos: ['colgante-tunari-grande', 'cestas-copacabana-par', 'individuales-de-totora-4', 'manta-mostaza'],
+    cuerpo: [
+      { t: 'p', x: 'A las seis de la mañana el lago todavía está quieto. Doña Basilia y su hija Rosa empujan la balsa entre los totorales de la orilla norte y cortan los tallos con una hoz pequeña, a ras del agua.' },
+      { t: 'p', x: 'Antes del mediodía, los atados ya están extendidos sobre el pasto, frente a la casa comunal. Ahí pasarán tres semanas, dándose vuelta cada mañana, hasta perder el verde.' },
+      { t: 'h2', x: 'La trenza, primero' },
+      { t: 'p', x: 'Por la tarde se teje con la totora que se cortó el mes anterior. Las más jóvenes empiezan por la trenza de tres hebras, la de las cestas y los individuales; la de cinco, la del Colgante Tunari, llega después de años.' },
+      { t: 'cita', x: 'Mi abuela tejía balsas. Yo tejo lámparas. La totora es la misma; lo que cambia es adónde viaja.', autor: 'Rosa Quispe, tejedora' },
+      { t: 'img', src: '/img/taller/tejido-cesta.jpg', pie: 'Una cesta en proceso, todavía sin rematar.' },
+      { t: 'h2', x: 'El invierno es para la lana' },
+      { t: 'p', x: 'Entre junio y agosto, cuando el frío no deja trabajar la fibra húmeda, el colectivo se dedica a la lana de llama. La hilan con pushka, la tiñen con q’olle, nogal y cochinilla, y la tejen en telar de pedal.' },
+      { t: 'p', x: 'Al final del día, cada tejedora anota en un cuaderno las horas que puso en cada pieza. Así se calcula el precio, y así cada manta y cada colgante salen con un nombre propio.' }
+    ]
+  },
+  {
+    slug: 'la-tierra-roja-de-cochabamba',
+    titulo: 'La tierra roja de Cochabamba',
+    categoria: 'Materiales',
+    fecha: '2026-10-29',
+    fechaTexto: '29 de octubre de 2026',
+    lectura: '4 min',
+    img: '/img/taller/ceramica-torno.jpg',
+    imgSm: '/img/taller/ceramica-torno-sm.jpg',
+    imgPie: 'Torno de Casa Barro, en Tiquipaya.',
+    resumen: 'Por qué la arcilla de Tiquipaya tiene ese color, y cómo las ceramistas de Casa Barro la convierten en jarrones que no se parecen entre sí.',
+    resumenCorto: 'La arcilla del valle ya trae su color. Las ceramistas solo le dan forma.',
+    autor: 'Martín Rojas',
+    taller: 'casa-barro',
+    temas: ['Cerámica', 'Casa Barro', 'Cochabamba'],
+    productos: ['jarron-tiquipaya', 'jarron-tiquipaya-blanco', 'juego-casa-barro-3', 'vasija-quillacollo'],
+    cuerpo: [
+      { t: 'p', x: 'La tierra del valle de Cochabamba es roja por el hierro. En Tiquipaya, al pie del Tunari, se recoge en las quebradas que bajan de la cordillera, donde el agua la ha ido lavando durante siglos.' },
+      { t: 'p', x: 'Las ceramistas de Casa Barro la amasan a mano, la dejan reposar una semana y la suben al torno. Cada jarrón conserva la marca de los dedos que lo levantaron: esa huella es la firma del taller.' },
+      { t: 'h2', x: 'El fuego decide el tono' },
+      { t: 'p', x: 'La cocción se hace en horno de leña, a unos 1.000 °C. Las piezas cercanas al fuego salen más oscuras; las del fondo, más anaranjadas. Por eso ningún Jarrón Tiquipaya es igual al anterior.' },
+      { t: 'cita', x: 'La tierra roja de Tiquipaya ya trae su color. Nosotras solo le damos forma.', autor: 'Ceramista de Casa Barro' },
+      { t: 'img', src: '/img/taller/ceramica-manos.jpg', pie: 'Engobe aplicado a mano, antes de la cocción.' },
+      { t: 'p', x: 'El engobe blanco, una mezcla de arcilla clara y agua, se aplica con pincel antes de cocer. Donde el pincel no llega, asoma el rojo. Es la versión del jarrón que más nos piden para salas luminosas.' }
+    ]
+  },
+  {
+    slug: 'una-sala-calida-en-equipetrol',
+    titulo: 'Una sala cálida en Equipetrol',
+    categoria: 'Ambientes',
+    fecha: '2026-10-22',
+    fechaTexto: '22 de octubre de 2026',
+    lectura: '7 min',
+    img: '/img/amb/sala-luz-calida.jpg',
+    imgSm: '/img/amb/sala-luz-calida-sm.jpg',
+    imgPie: 'La sala de Andrea y Pablo, en Equipetrol, a la hora de la tarde.',
+    resumen: 'Madera del oriente, lana del altiplano y una luz baja: así armaron Andrea y Pablo una sala para un departamento con mucho sol en Santa Cruz.',
+    resumenCorto: 'Madera, lana y luz baja para un departamento con mucho sol.',
+    autor: 'Paula Antelo',
+    taller: 'estudio-pirai',
+    temas: ['Sala', 'Santa Cruz', 'Asesoría'],
+    productos: ['banco-lomerio', 'colgante-tunari-grande', 'manta-titicaca', 'mesa-auxiliar-ichilo', 'cojin-de-lino'],
+    cuerpo: [
+      { t: 'p', x: 'Andrea y Pablo se mudaron a un departamento en Equipetrol con ventanales hacia el poniente. La luz de la tarde era preciosa, pero la sala se sentía vacía y fría por la noche.' },
+      { t: 'p', x: 'En la asesoría con nuestro equipo partimos de una idea simple: pocas piezas, de materiales naturales, que envejecieran bien. Y una luz cálida que reemplazara la lámpara de techo.' },
+      { t: 'h2', x: 'Una base de madera' },
+      { t: 'p', x: 'El Banco Lomerío hace de mesa de centro: bajo, ancho y firme, sostiene libros y una bandeja. A su lado, la Mesa auxiliar Ichilo recibe el café de la mañana junto al sofá.' },
+      { t: 'img', src: '/img/p/banco-lomerio-1.jpg', pie: 'El Banco Lomerío, de Oficio Sur, como mesa de centro.' },
+      { t: 'h2', x: 'Textiles para el invierno cruceño' },
+      { t: 'p', x: 'En Santa Cruz el frío dura poco, pero llega. Una Manta Titicaca sobre el respaldo y dos cojines de lino crudo bastan para que el sofá invite a quedarse.' },
+      { t: 'cita', x: 'Queríamos una casa que se sintiera hecha por personas, no por una fábrica.', autor: 'Andrea, Equipetrol' },
+      { t: 'h2', x: 'La luz lo cambia todo' },
+      { t: 'p', x: 'El Colgante Tunari grande, sobre la zona de estar, reparte la luz en el techo con su tejido abierto. De noche la sala se vuelve otra: más baja, más íntima, más cálida.' },
+      { t: 'p', x: 'Si quieres algo parecido para tu casa, agenda una asesoría gratuita: te ayudamos a elegir medidas, acabados y combinaciones, por videollamada, WhatsApp o en el showroom.' }
+    ]
+  },
+  {
+    slug: 'soplar-vidrio-en-el-valle-de-tarija',
+    titulo: 'Soplar vidrio en el valle de Tarija',
+    categoria: 'Talleres',
+    fecha: '2026-10-15',
+    fechaTexto: '15 de octubre de 2026',
+    lectura: '6 min',
+    img: '/img/taller/vidrio-soplado.jpg',
+    imgSm: '/img/taller/vidrio-soplado-sm.jpg',
+    imgPie: 'El horno de Luz de Valle, en San Lorenzo.',
+    resumen: 'Visitamos Luz de Valle, donde el vidrio se trabaja con caña y fuego. Así se sopla un vaso en Tarija.',
+    resumenCorto: 'Visitamos Luz de Valle, donde el vidrio se trabaja con caña y fuego.',
+    autor: 'Martín Rojas',
+    taller: 'luz-de-valle',
+    temas: ['Vidrio', 'Luz de Valle', 'Tarija'],
+    productos: ['vaso-soplado-tarija', 'florero-luz-de-valle', 'colgante-luz-de-valle', 'lampara-cristal-de-tarija'],
+    cuerpo: [
+      { t: 'p', x: 'En San Lorenzo, a quince minutos de Tarija, el horno de Luz de Valle se enciende antes del amanecer. Tarda tres horas en llegar a 1.200 °C, la temperatura a la que el vidrio se vuelve miel.' },
+      { t: 'p', x: 'Rosario Ávila toma una gota de vidrio con la punta de la caña, la gira y sopla. En menos de dos minutos, la gota es un vaso. Si duda un segundo, el vidrio se enfría y hay que empezar de nuevo.' },
+      { t: 'h2', x: 'Botellas del valle' },
+      { t: 'p', x: 'Casi todo el vidrio del taller viene de botellas de vino de los viñedos de la zona. Se lavan, se muelen y se funden. El verde y el ámbar de las botellas sobreviven en los vasos y floreros.' },
+      { t: 'cita', x: 'El vidrio se sopla en un solo aliento: cada lámpara guarda el suyo.', autor: 'Rosario Ávila, maestra vidriera' },
+      { t: 'img', src: '/img/p/vaso-soplado-tarija-1.jpg', pie: 'Vasos soplados, con las burbujas de cada aliento.' },
+      { t: 'h2', x: 'Un día entero para enfriar' },
+      { t: 'p', x: 'Después del soplado, cada pieza pasa un día entero en un horno de recocido que baja la temperatura poco a poco. Sin ese paso, el vidrio guardaría tensiones y se rompería con el primer cambio de temperatura.' },
+      { t: 'p', x: 'Por eso los vasos de Luz de Valle no son perfectos, pero sí resistentes. Las pequeñas burbujas que quedan atrapadas no son defectos: son la huella del aliento de quien los sopló.' }
+    ]
+  },
+  {
+    slug: 'como-cuidar-la-madera-maciza',
+    titulo: 'Cómo cuidar la madera maciza',
+    categoria: 'Cuidado',
+    fecha: '2026-10-08',
+    fechaTexto: '8 de octubre de 2026',
+    lectura: '3 min',
+    img: '/img/tex/madera-veta-clara.jpg',
+    imgSm: '/img/tex/madera-veta-clara-sm.jpg',
+    imgPie: 'Veta de roble criollo aceitado.',
+    resumen: 'Aceite, luz y humedad: tres consejos para que tus muebles de madera maciza duren décadas y mejoren con los años.',
+    resumenCorto: 'Aceite, luz y humedad: tres consejos para que dure décadas.',
+    autor: 'Mateo Suárez',
+    taller: 'estudio-pirai',
+    temas: ['Madera', 'Cuidado', 'Estudio Piraí'],
+    productos: ['silla-cotoca', 'mesa-samaipata', 'aparador-yotau', 'banco-urubo'],
+    cuidado: true,
+    cuerpo: [
+      { t: 'p', x: 'Un mueble de madera maciza bien hecho puede durar más que quien lo compra. Pero la madera está viva: se mueve con la humedad, se oscurece con la luz y agradece un poco de atención.' },
+      { t: 'h2', x: '1. Aceite, dos veces al año' },
+      { t: 'p', x: 'Nuestros muebles se terminan con aceite natural y cera de abeja, sin barnices plásticos. Cada seis meses, limpia la superficie con un paño apenas húmedo y aplica una capa fina de aceite de linaza o cera. Deja actuar quince minutos y retira el exceso.' },
+      { t: 'h2', x: '2. Cuidado con el sol directo' },
+      { t: 'p', x: 'El sol del oriente es fuerte: en pocos meses puede aclarar una cara de la mesa y dejar la otra oscura. Si tu mueble está junto a una ventana, gíralo de vez en cuando o usa una cortina liviana en las horas de más sol.' },
+      { t: 'cita', x: 'La madera no se arruina por usarla. Se arruina por olvidarla.', autor: 'Mateo Suárez, Estudio Piraí' },
+      { t: 'h2', x: '3. Ni muy seco ni muy húmedo' },
+      { t: 'p', x: 'Evita colocar los muebles junto a estufas, aires acondicionados o paredes húmedas. Los cambios bruscos hacen que la madera se contraiga o se hinche. Si te mudas de Santa Cruz a La Paz, dale unas semanas para adaptarse antes de ajustar uniones.' },
+      { t: 'img', src: '/img/taller/madera-cepillando.jpg', pie: 'Cepillado a mano en Estudio Piraí.' },
+      { t: 'p', x: '¿Una mancha de agua o un rayón? Casi todo se arregla con una lija muy fina y una nueva capa de aceite. Si tienes dudas, escríbenos por WhatsApp: el taller te dice cómo hacerlo.' }
+    ]
+  },
+  {
+    slug: 'cestas-que-ordenan-sin-esconder',
+    titulo: 'Cestas que ordenan sin esconder',
+    categoria: 'Ambientes',
+    fecha: '2026-10-01',
+    fechaTexto: '1 de octubre de 2026',
+    lectura: '4 min',
+    img: '/img/p/cestas-copacabana-par-1.jpg',
+    imgSm: '/img/p/cestas-copacabana-par-1.jpg',
+    imgPie: 'Cestas de totora del Colectivo Totora.',
+    resumen: 'En la entrada, en el baño o junto al sofá: ideas para ordenar la casa con cestería de totora sin que parezca un depósito.',
+    resumenCorto: 'Ideas para ordenar la casa con cestería de totora.',
+    autor: 'Paula Antelo',
+    taller: 'colectivo-totora',
+    temas: ['Cestería', 'Orden', 'Totora'],
+    productos: ['cestas-copacabana-par', 'cesto-totora', 'cesta-tejida-a-mano', 'cesto-de-lana-y-totora'],
+    cuerpo: [
+      { t: 'p', x: 'Ordenar no siempre significa esconder. Una buena cesta guarda lo que no quieres ver y, al mismo tiempo, suma textura y calidez a un rincón.' },
+      { t: 'h2', x: 'En la entrada' },
+      { t: 'p', x: 'Un par de Cestas Copacabana debajo de un banco recibe zapatos, paraguas y bolsas de tela. Una cesta baja sobre el aparador es el lugar de las llaves y las gafas de sol.' },
+      { t: 'h2', x: 'Junto al sofá' },
+      { t: 'p', x: 'Un cesto alto de totora guarda las mantas de invierno y deja asomar los flecos. Si tienes niños, es la forma más bonita de recoger juguetes en dos minutos.' },
+      { t: 'img', src: '/img/p/cesto-totora-1.jpg', pie: 'Cesto Totora, para mantas o leña.' },
+      { t: 'cita', x: 'Una cesta bien tejida puede pasar de la abuela a la nieta.', autor: 'Tejedora del Colectivo Totora' },
+      { t: 'h2', x: 'En el baño y la cocina' },
+      { t: 'p', x: 'Lejos de la ducha, una cesta con toallas enrolladas convierte el baño en un pequeño spa. En la cocina, una cesta abierta para el pan o las frutas deja respirar lo que guarda.' },
+      { t: 'p', x: 'La totora pide poco: mantenla lejos de la humedad directa y sacúdela de vez en cuando. Con ese cuidado, una cesta dura muchos años.' }
+    ]
+  }
+];
+
+export function articuloPorSlug(slug) {
+  return ARTICULOS.find(a => a.slug === slug) || null;
+}
