@@ -151,7 +151,7 @@ function P(o) {
   const n = o.n || 2;
   const imgs = [];
   for (let i = 1; i <= n; i++) imgs.push(`/img/p/${o.id}-${i}.jpg`);
-  const thumbs = imgs; // las fotos de producto ya están optimizadas a 800 × 1000 px
+  const thumbs = imgs.map(u => u.replace('/img/p/', '/img/p/sm/')); // 480 × 600 px para tarjetas y miniaturas
   const p = {
     id: o.id, nombre: o.nombre, cat: o.cat, sub: o.sub, ambientes: o.amb || [], taller: o.taller,
     tallerNombre: t.nombre, ciudad: t.ciudad, altitud: t.altitud,
