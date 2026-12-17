@@ -3,12 +3,12 @@
    Cabecera, mega menús, buscador con sugerencias, mini carrito, menú móvil,
    pie, toasts, carrito/favoritos/checkout/pedidos (localStorage) y helpers.
    ========================================================================== */
-import { CATEGORIAS, PRODUCTOS, porId, buscar } from '/js/data/productos.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
+import { CATEGORIAS, PRODUCTOS, porId, buscar } from '/js/data/productos.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
 
 // Talleres y diario se cargan sin romper el sitio si faltaran.
-const { TALLERES = [] } = await import('/js/data/talleres.js').catch(() => ({}));
-const { ARTICULOS = [] } = await import('/js/data/diario.js').catch(() => ({}));
+const { TALLERES = [] } = await import('/js/data/talleres.js?v=20261216b').catch(() => ({}));
+const { ARTICULOS = [] } = await import('/js/data/diario.js?v=20261216b').catch(() => ({}));
 
 /* ---------- Constantes de contacto ---------- */
 export const WHATSAPP_NUM = '51949172612';
@@ -309,6 +309,9 @@ export function productCard(p, { size = 'md', agregar = false, eager = false } =
   if (typeof p === 'string') p = porId(p);
   if (!p) return '';
   const imgs = p.imgs || [];
+  const th = p.thumbs || imgs;
+  // Foto chica (480 px) y grande (800 px): el navegador elige según el ancho y la densidad de pantalla.
+  const fuentes = (i) => `src="${esc(th[i])}" srcset="${esc(th[i])} 480w, ${esc(imgs[i])} 800w" sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"`;
   const href = `/producto?id=${encodeURIComponent(p.id)}`;
   const etiqueta = p.etiqueta || (p.nuevo ? 'Nuevo' : p.estado === 'bajo-pedido' ? 'Bajo pedido' : p.precioAntes ? 'Oferta' : '');
   const fav = favs.has(p.id);
@@ -317,10 +320,10 @@ export function productCard(p, { size = 'md', agregar = false, eager = false } =
   return `<article class="tarjeta tarjeta--${esc(size)}${imgs[1] ? '' : ' tarjeta--sin-alt'}" data-id="${esc(p.id)}">
   <a class="tarjeta__enlace" href="${href}">
     <div class="tarjeta__media">
-      ${imgs[0] ? `<img class="tarjeta__img" src="${esc(imgs[0])}" alt="${esc(p.nombre)}${p.material ? `, ${esc(p.material.toLowerCase())}` : ''}" width="620" height="714" ${carga} decoding="async">` : ''}
-      ${imgs[1] ? `<img class="tarjeta__img tarjeta__img--alt" src="${esc(imgs[1])}" alt="" aria-hidden="true" width="620" height="714" loading="lazy" decoding="async">` : ''}
+      ${imgs[0] ? `<img class="tarjeta__img" ${fuentes(0)} alt="${esc(p.nombre)}${p.material ? `, ${esc(p.material.toLowerCase())}` : ''}" width="620" height="714" ${carga} decoding="async">` : ''}
+      ${imgs[1] ? `<img class="tarjeta__img tarjeta__img--alt" data-${fuentes(1).replace('" srcset="', '" data-srcset="')} alt="" aria-hidden="true" width="620" height="714" decoding="async">` : ''}
       ${etiqueta ? `<span class="tarjeta__etiqueta">${esc(etiqueta)}</span>` : ''}
-      <span class="tarjeta__ver" aria-hidden="true">Ver la pieza</span>
+      <span class="tarjeta__ver" aria-hidden="true"></span>
     </div>
     <div class="tarjeta__info">
       <div class="tarjeta__fila">
@@ -389,6 +392,14 @@ let delegacionLista = false;
 function instalarDelegacion() {
   if (delegacionLista) return;
   delegacionLista = true;
+  // La segunda foto de cada tarjeta (la del hover) se pide recién cuando el mouse se acerca.
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const alt = e.target.closest?.('.tarjeta')?.querySelector('img[data-src]');
+    if (!alt) return;
+    alt.srcset = alt.dataset.srcset; alt.src = alt.dataset.src;
+    alt.removeAttribute('data-src'); alt.removeAttribute('data-srcset');
+  }, { passive: true });
   document.addEventListener('click', e => {
     const bf = e.target.closest('[data-fav]');
     if (bf) {
@@ -490,7 +501,7 @@ function megaHTML(cat) {
   return `<div class="mega" id="mega-${cat.slug}" role="region" aria-label="${esc(cat.nombre)}">
   <div class="contenedor mega__interior">
     <div class="mega__cabeza">
-      <p class="mega__titulo">${esc(cat.nombre)}</p>
+      <h2 class="mega__titulo">${esc(cat.nombre)}</h2>
       <a class="enlace" href="${urlCat}">Ver todo</a>
     </div>
     <div class="mega__cuerpo">
@@ -508,7 +519,7 @@ function megaHTML(cat) {
 function formBuscador(clase = '') {
   return `<form class="buscador ${clase}" role="search" action="/buscar" method="get">
   <label class="buscador__campo">${ICONOS.buscar}<span class="sr-only">Buscar en artefacto</span>
-    <input class="buscador__input" type="search" name="q" placeholder="Buscar" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="busqueda-panel" aria-expanded="false" aria-autocomplete="list">
+    <input class="buscador__input" type="search" name="q" placeholder="Buscar" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-controls="busqueda-panel" aria-expanded="false" aria-autocomplete="list">
     <button type="button" class="buscador__borrar" hidden>Borrar</button>
   </label>
 </form>`;
@@ -863,7 +874,7 @@ function menuMovilHTML() {
       ${(c.subs || []).map(s => `<li><a href="/catalogo?cat=${c.slug}&sub=${s.slug}">${esc(s.nombre)}</a></li>`).join('')}
       <li><a class="is-fuerte" href="/catalogo?cat=${c.slug}">Ver todo ${esc(c.nombre)}</a></li>
     </ul></div></li>`).join('');
-  return `<aside class="cajon cajon--izq menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" tabindex="-1" aria-hidden="true">
+  return `<div class="cajon cajon--izq menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" tabindex="-1" aria-hidden="true">
   <div class="cajon__cabeza"><a class="logo" href="/" aria-label="artefacto, ir al inicio" style="width:112px;height:22px"><span class="logo__img"></span></a>
     <button type="button" class="cajon__cerrar" data-cerrar-menu aria-label="Cerrar menú">${ICONOS.cerrar}</button></div>
   <div class="cajon__cuerpo">
@@ -883,7 +894,7 @@ function menuMovilHTML() {
     </ul>
     <div class="menu-movil__redes"><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-</aside>`;
+</div>`;
 }
 
 /* ==========================================================================
@@ -984,9 +995,9 @@ function init() {
 
   // Mini carrito
   if (!document.getElementById('mini-carrito')) {
-    document.body.insertAdjacentHTML('beforeend', `<aside class="cajon" id="mini-carrito" role="dialog" aria-modal="true" aria-labelledby="mc-titulo" tabindex="-1" aria-hidden="true">
+    document.body.insertAdjacentHTML('beforeend', `<div class="cajon" id="mini-carrito" role="dialog" aria-modal="true" aria-labelledby="mc-titulo" tabindex="-1" aria-hidden="true">
       <div class="cajon__cabeza"><h2 class="cajon__titulo" id="mc-titulo">Tu carrito</h2><button type="button" class="cajon__cerrar" data-cerrar-carrito aria-label="Cerrar carrito">${ICONOS.cerrar}</button></div>
-      <div class="cajon__cuerpo" data-mc-cuerpo></div></aside>`);
+      <div class="cajon__cuerpo" data-mc-cuerpo></div></div>`);
     document.getElementById('mini-carrito').inert = true;
   }
 
