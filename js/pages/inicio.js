@@ -4,11 +4,11 @@
 import {
   productCard, categoryCircle, addToCart, cart, formatBs, toast, esc,
   bindCardEvents, revealOnScroll, waLink, sello
-} from '/js/app.js';
-import { CATEGORIAS, PRODUCTOS, porId } from '/js/data/productos.js';
-import { TALLERES, tallerPorSlug } from '/js/data/talleres.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
-import { ARTICULOS } from '/js/data/diario.js';
+} from '/js/app.js?v=20261216b';
+import { CATEGORIAS, PRODUCTOS, porId } from '/js/data/productos.js?v=20261216b';
+import { TALLERES, tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
+import { ARTICULOS } from '/js/data/diario.js?v=20261216b';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,7 +65,7 @@ function initHero() {
     const img = figuras[i].querySelector('img');
     if (img.getAttribute('src')) return;
     const { grande, chica } = RUTA_HERO(ESCENAS[i]);
-    if (chica) { img.srcset = `${chica} 760w, ${grande} 1920w`; img.sizes = '100vw'; }
+    if (chica) { img.srcset = `${chica} 760w, ${chica.replace('-sm.', '-md.')} 900w, ${grande} 1920w`; img.sizes = '100vw'; }
     img.src = grande;
   };
   // Las 5 restantes cargan después de la página (no compiten con lo visible).

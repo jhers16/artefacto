@@ -1,8 +1,8 @@
-import { esc, qs, breadcrumbs, waLink, toast, revealOnScroll } from '/js/app.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
-import { tallerPorSlug } from '/js/data/talleres.js';
-import { porId } from '/js/data/productos.js';
-import { abrirNueva } from '/js/pages/editorial-util.js';
+import { esc, qs, breadcrumbs, waLink, toast, revealOnScroll } from '/js/app.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
+import { tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { porId } from '/js/data/productos.js?v=20261216b';
+import { abrirNueva } from '/js/pages/editorial-util.js?v=20261216b';
 
 const $ = (id) => document.getElementById(id);
 $('as-migas').innerHTML = breadcrumbs([{ label: 'Inicio', href: '/' }, { label: 'Asesoría de diseño gratis' }]);

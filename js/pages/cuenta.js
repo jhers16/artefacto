@@ -1,10 +1,10 @@
 // /cuenta — Compra como invitado + perfil local opcional.
 // No hay registro ni contraseñas: el sitio es estático. El perfil (artefacto.perfil) y los
 // pedidos (artefacto.pedidos) viven solo en localStorage de este navegador. Nunca datos de tarjeta.
-import { esc, breadcrumbs, orders, perfil, favs, formatBs, waLink, toast } from '/js/app.js';
-import { porId } from '/js/data/productos.js';
-import { formatFecha, parseFecha, ICO, EMAIL_RE } from '/js/pages/editorial-util.js';
-import { DEPARTAMENTOS } from '/js/pages/checkout.js';
+import { esc, breadcrumbs, orders, perfil, favs, formatBs, waLink, toast } from '/js/app.js?v=20261216b';
+import { porId } from '/js/data/productos.js?v=20261216b';
+import { formatFecha, parseFecha, ICO, EMAIL_RE } from '/js/pages/editorial-util.js?v=20261216b';
+import { DEPARTAMENTOS } from '/js/pages/checkout.js?v=20261216b';
 
 const $ = (id) => document.getElementById(id);
 const principal = $('cu-principal');
@@ -38,7 +38,7 @@ function normalizar(p, i) {
       id: it.id || prod.id,
       nombre: primero(it.nombre, prod.nombre, it.id, 'Pieza'),
       variante: typeof it.variante === 'object' && it.variante ? it.variante.nombre : it.variante,
-      img: primero(it.img, prod.imgs && prod.imgs[0]),
+      img: primero(it.img, prod.thumbs && prod.thumbs[0]),
       qty, precio, total: Number(primero(it.total, precio * qty))
     };
   });

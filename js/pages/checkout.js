@@ -2,8 +2,8 @@
 // Además exporta las utilidades del flujo de compra (totales, envío, resumen, pasos, iconos),
 // que reutilizan carrito.js, pago.js y confirmacion.js. La página solo se inicializa si
 // <body data-page="checkout">.
-import { cart, checkout, perfil, formatBs, esc, toast, WHATSAPP, waLink } from '/js/app.js';
-import { tallerPorSlug } from '/js/data/talleres.js';
+import { cart, checkout, perfil, formatBs, esc, toast, WHATSAPP, waLink } from '/js/app.js?v=20261216b';
+import { tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
 
 /* ------------------------------------------------------------------ */
 /* Utilidades compartidas                                              */
@@ -78,7 +78,7 @@ export function varianteDe(linea) {
   const vs = p.variantes || [];
   const nombre = typeof linea.variante === 'string' ? linea.variante : (linea.variante?.nombre || null);
   const v = vs.find(x => x.nombre === nombre) || (nombre ? null : vs[0]) || null;
-  const img = (v?.imgs && v.imgs[0]) || (p.imgs && p.imgs[0]) || '';
+  const img = (v?.imgs && v.imgs[0]) || (p.thumbs && p.thumbs[0]) || (p.imgs && p.imgs[0]) || '';
   return { nombre: nombre || v?.nombre || p.acabado || p.material || '', img, thumb: img };
 }
 

@@ -1,7 +1,7 @@
-import { esc, revealOnScroll } from '/js/app.js';
-import { TALLERES } from '/js/data/talleres.js';
-import { filtrar } from '/js/data/productos.js';
-import { miles, pad2, ICO } from '/js/pages/editorial-util.js';
+import { esc, revealOnScroll } from '/js/app.js?v=20261216b';
+import { TALLERES } from '/js/data/talleres.js?v=20261216b';
+import { filtrar } from '/js/data/productos.js?v=20261216b';
+import { miles, pad2, ICO } from '/js/pages/editorial-util.js?v=20261216b';
 
 const talleres = [...TALLERES].sort((a, b) => a.altitud - b.altitud);
 const n = talleres.length;

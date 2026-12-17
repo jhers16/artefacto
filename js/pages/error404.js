@@ -1,4 +1,4 @@
-import '/js/app.js';
+import '/js/app.js?v=20261216b';
 
 // Sugiere una búsqueda a partir de la ruta que no existe (p. ej. /silla-cotoca → «silla cotoca»)
 const input = document.getElementById('e404-q');

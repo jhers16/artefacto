@@ -1,7 +1,7 @@
-import { esc, qs, breadcrumbs, sello, productCard, bindCardEvents, revealOnScroll, waLink } from '/js/app.js';
-import { TALLERES, tallerPorSlug } from '/js/data/talleres.js';
-import { filtrar } from '/js/data/productos.js';
-import { miles, pad2, coordsDe, oficioCorto, materialesTexto, ICO } from '/js/pages/editorial-util.js';
+import { esc, qs, breadcrumbs, sello, productCard, bindCardEvents, revealOnScroll, waLink } from '/js/app.js?v=20261216b';
+import { TALLERES, tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { filtrar } from '/js/data/productos.js?v=20261216b';
+import { miles, pad2, coordsDe, oficioCorto, materialesTexto, ICO } from '/js/pages/editorial-util.js?v=20261216b';
 
 const root = document.getElementById('tt-root');
 const INTRO_MAT = {

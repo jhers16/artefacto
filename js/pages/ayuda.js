@@ -1,5 +1,5 @@
-import { breadcrumbs, waLink } from '/js/app.js';
-import { ICO, slugify } from '/js/pages/editorial-util.js';
+import { breadcrumbs, waLink } from '/js/app.js?v=20261216b';
+import { ICO, slugify } from '/js/pages/editorial-util.js?v=20261216b';
 
 const $ = (id) => document.getElementById(id);
 $('ay-migas').innerHTML = breadcrumbs([{ label: 'Inicio', href: '/' }, { label: 'Ayuda' }]);

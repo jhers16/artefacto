@@ -1,8 +1,8 @@
 // Catálogo (/catalogo) + motor de filtros compartido con /buscar
-import { productCard, bindCardEvents, revealOnScroll, formatBs, esc, breadcrumbs } from '/js/app.js';
-import { CATEGORIAS, PRODUCTOS } from '/js/data/productos.js';
-import { TALLERES } from '/js/data/talleres.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
+import { productCard, bindCardEvents, revealOnScroll, formatBs, esc, breadcrumbs } from '/js/app.js?v=20261216b';
+import { CATEGORIAS, PRODUCTOS } from '/js/data/productos.js?v=20261216b';
+import { TALLERES } from '/js/data/talleres.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
 
 /* ---------- utilidades ---------- */
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -609,7 +609,8 @@ function iniciarCatalogo() {
         <div class="filtros__panel" id="filtros-panel"></div>
         <div class="filtros__pie"><button type="button" class="btn btn--primario btn--bloque" data-cerrar-filtros>Ver <span data-contador-btn></span></button></div>
       </aside>
-      <section class="cat-resultados" aria-label="Piezas">
+      <section class="cat-resultados" aria-labelledby="t-piezas">
+        <h2 class="sr-only" id="t-piezas">Piezas</h2>
         <div class="cat-toolbar">
           <p class="cat-toolbar__n" data-contador aria-live="polite"></p>
           <div class="cat-chips" id="filtros-chips"></div>

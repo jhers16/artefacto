@@ -1,6 +1,6 @@
-import { esc, breadcrumbs, favs, cart, addToCart, productCard, bindCardEvents, toast, waLink, formatBs } from '/js/app.js';
-import { porId, PRODUCTOS, MAS_VENDIDOS } from '/js/data/productos.js';
-import { ICO } from '/js/pages/editorial-util.js';
+import { esc, breadcrumbs, favs, cart, addToCart, productCard, bindCardEvents, toast, waLink, formatBs } from '/js/app.js?v=20261216b';
+import { porId, PRODUCTOS, MAS_VENDIDOS } from '/js/data/productos.js?v=20261216b';
+import { ICO } from '/js/pages/editorial-util.js?v=20261216b';
 
 const $ = (id) => document.getElementById(id);
 $('fv-migas').innerHTML = breadcrumbs([{ label: 'Inicio', href: '/' }, { label: 'Favoritos' }]);

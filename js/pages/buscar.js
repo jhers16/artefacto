@@ -1,9 +1,9 @@
 // Búsqueda (/buscar?q=)
-import { qs, esc, breadcrumbs, revealOnScroll, waLink } from '/js/app.js';
-import { CATEGORIAS, PRODUCTOS, buscar } from '/js/data/productos.js';
-import { TALLERES } from '/js/data/talleres.js';
-import { ARTICULOS } from '/js/data/diario.js';
-import { crearMotor, cajonFiltros, htmlVacio, norm, ICONOS, ORDENES, catDe, tallerDe } from '/js/pages/catalogo.js';
+import { qs, esc, breadcrumbs, revealOnScroll, waLink } from '/js/app.js?v=20261216b';
+import { CATEGORIAS, PRODUCTOS, buscar } from '/js/data/productos.js?v=20261216b';
+import { TALLERES } from '/js/data/talleres.js?v=20261216b';
+import { ARTICULOS } from '/js/data/diario.js?v=20261216b';
+import { crearMotor, cajonFiltros, htmlVacio, norm, ICONOS, ORDENES, catDe, tallerDe } from '/js/pages/catalogo.js?v=20261216b';
 
 const POPULARES = ['silla', 'lámpara', 'totora', 'cerámica', 'manta', 'mesa de comedor'];
 const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

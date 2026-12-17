@@ -1,6 +1,6 @@
-import { esc, breadcrumbs, waLink, toast, revealOnScroll } from '/js/app.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
-import { abrirNueva, formatFecha } from '/js/pages/editorial-util.js';
+import { esc, breadcrumbs, waLink, toast, revealOnScroll } from '/js/app.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
+import { abrirNueva, formatFecha } from '/js/pages/editorial-util.js?v=20261216b';
 
 const $ = (id) => document.getElementById(id);
 

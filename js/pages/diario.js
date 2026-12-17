@@ -1,7 +1,7 @@
-import { esc, qs, toast, revealOnScroll } from '/js/app.js';
-import { ARTICULOS } from '/js/data/diario.js';
-import { tallerPorSlug } from '/js/data/talleres.js';
-import { formatFecha, parseFecha, slugify, lectura, EMAIL_RE, tarjetaArticulo, urlArt } from '/js/pages/editorial-util.js';
+import { esc, qs, toast, revealOnScroll } from '/js/app.js?v=20261216b';
+import { ARTICULOS } from '/js/data/diario.js?v=20261216b';
+import { tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { formatFecha, parseFecha, slugify, lectura, EMAIL_RE, tarjetaArticulo, urlArt } from '/js/pages/editorial-util.js?v=20261216b';
 
 const POR_PAGINA = 6;
 const ORDEN_CATS = ['Talleres', 'Materiales', 'Ambientes', 'Cuidado'];

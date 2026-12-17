@@ -1,8 +1,8 @@
 // /confirmacion — D10 (escritorio) y M10 (móvil). Lee el último pedido guardado.
-import { orders, perfil, formatBs, esc, waLink, toast, sello } from '/js/app.js';
-import { tallerPorSlug } from '/js/data/talleres.js';
-import { porId } from '/js/data/productos.js';
-import { ico, usd } from '/js/pages/checkout.js';
+import { orders, perfil, formatBs, esc, waLink, toast, sello } from '/js/app.js?v=20261216b';
+import { tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { porId } from '/js/data/productos.js?v=20261216b';
+import { ico, usd } from '/js/pages/checkout.js?v=20261216b';
 
 const main = document.getElementById('main');
 const pedido = orders.last?.() || null;

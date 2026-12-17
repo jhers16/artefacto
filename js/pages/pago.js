@@ -1,11 +1,11 @@
 // /pago — D09 (método), D09.2 (QR) y M09.
 // Pago SIMULADO: no se realizan cobros ni se envían datos. Los campos de tarjeta
 // no tienen atributo name, no se guardan en ningún almacenamiento y se borran al terminar.
-import { cart, checkout, orders, formatBs, esc, toast, waLink, WHATSAPP } from '/js/app.js';
+import { cart, checkout, orders, formatBs, esc, toast, waLink, WHATSAPP } from '/js/app.js?v=20261216b';
 import {
   ico, pasosHTML, totales, estado, guardar, usd, varianteDe, tallerDe, hechoEn, plazoCorto,
   esBajoPedido, diasFabricacion, transito, vacioHTML, nuevoNumeroPedido, SHOWROOM, talleresDe
-} from '/js/pages/checkout.js';
+} from '/js/pages/checkout.js?v=20261216b';
 
 const main = document.getElementById('main');
 const AVISO_DEMO = 'Sitio académico de demostración: no se realizan cobros ni se envían datos.';

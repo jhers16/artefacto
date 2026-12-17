@@ -1,8 +1,8 @@
-import { esc, qs, breadcrumbs, productCard, bindCardEvents, revealOnScroll, toast, waLink } from '/js/app.js';
-import { ARTICULOS, articuloPorSlug } from '/js/data/diario.js';
-import { tallerPorSlug } from '/js/data/talleres.js';
-import { porId } from '/js/data/productos.js';
-import { formatFecha, parseFecha, slugify, lectura, miles, copiar, tarjetaArticulo, urlArt, ICO } from '/js/pages/editorial-util.js';
+import { esc, qs, breadcrumbs, productCard, bindCardEvents, revealOnScroll, toast, waLink } from '/js/app.js?v=20261216b';
+import { ARTICULOS, articuloPorSlug } from '/js/data/diario.js?v=20261216b';
+import { tallerPorSlug } from '/js/data/talleres.js?v=20261216b';
+import { porId } from '/js/data/productos.js?v=20261216b';
+import { formatFecha, parseFecha, slugify, lectura, miles, copiar, tarjetaArticulo, urlArt, ICO } from '/js/pages/editorial-util.js?v=20261216b';
 
 const root = document.getElementById('ar-root');
 const slug = qs('id');

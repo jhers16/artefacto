@@ -1,10 +1,10 @@
 // /carrito — D07 (escritorio) y M07 (móvil).
-import { cart, favs, formatBs, esc, toast, productCard, bindCardEvents, categoryCircle, qs } from '/js/app.js';
-import { PRODUCTOS, CATEGORIAS } from '/js/data/productos.js';
+import { cart, favs, formatBs, esc, toast, productCard, bindCardEvents, categoryCircle, qs } from '/js/app.js?v=20261216b';
+import { PRODUCTOS, CATEGORIAS } from '/js/data/productos.js?v=20261216b';
 import {
   ico, totales, estado, guardar, aplicarCupon, DEPARTAMENTOS, usd, plazoCorto, esBajoPedido,
   tallerDe, hechoEn, varianteDe, talleresDe
-} from '/js/pages/checkout.js';
+} from '/js/pages/checkout.js?v=20261216b';
 
 const main = document.getElementById('main');
 const MAX_QTY = 20;

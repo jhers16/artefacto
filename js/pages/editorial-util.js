@@ -1,4 +1,4 @@
-import { esc } from '/js/app.js';
+import { esc } from '/js/app.js?v=20261216b';
 
 // Utilidades compartidas por las páginas editoriales e informativas
 // (talleres, taller, diario, articulo, showroom, asesoria, cuenta, favoritos, ayuda, 404).

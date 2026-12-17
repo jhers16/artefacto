@@ -1,8 +1,8 @@
 // Ficha de producto (/producto?id=)
-import { productCard, addToCart, favs, formatBs, qs, esc, breadcrumbs, toast, bindCardEvents, revealOnScroll, waLink, sello, cantidadHTML } from '/js/app.js';
-import { CATEGORIAS, PRODUCTOS, porId, RESENAS, relacionados as relacionadosDe } from '/js/data/productos.js';
-import { TALLERES } from '/js/data/talleres.js';
-import { AMBIENTES } from '/js/data/ambientes.js';
+import { productCard, addToCart, favs, formatBs, qs, esc, breadcrumbs, toast, bindCardEvents, revealOnScroll, waLink, sello, cantidadHTML } from '/js/app.js?v=20261216b';
+import { CATEGORIAS, PRODUCTOS, porId, RESENAS, relacionados as relacionadosDe } from '/js/data/productos.js?v=20261216b';
+import { TALLERES } from '/js/data/talleres.js?v=20261216b';
+import { AMBIENTES } from '/js/data/ambientes.js?v=20261216b';
 
 const main = document.getElementById('main');
 const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -558,6 +558,41 @@ function distribucion(rating, n) {
 }
 const estrellasTxt = (r) => '★★★★★'.slice(0, Math.round(r)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(r));
 
+/* ---------- SEO: URL canónica, Open Graph y datos estructurados (schema.org/Product) ---------- */
+function seoFicha(p, t) {
+  const BASE = 'https://artefacto-delta.vercel.app';
+  const url = `${BASE}/producto?id=${encodeURIComponent(p.id)}`;
+  const head = document.head;
+  const meta = (attr, clave, valor) => {
+    let m = head.querySelector(`meta[${attr}="${clave}"]`);
+    if (!m) { m = document.createElement('meta'); m.setAttribute(attr, clave); head.appendChild(m); }
+    m.setAttribute('content', valor);
+  };
+  let canon = head.querySelector('link[rel=canonical]');
+  if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; head.appendChild(canon); }
+  canon.href = url;
+  meta('property', 'og:title', document.title);
+  meta('property', 'og:url', url);
+  meta('property', 'og:type', 'product');
+  meta('property', 'og:image', BASE + (p.imgs?.[0] || ''));
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: p.nombre, sku: `ART-${p.pieza || p.id}`, url,
+    image: (p.imgs || []).map((u) => BASE + u),
+    description: p.descripcion,
+    material: (p.materiales || []).join(', '),
+    category: [p.cat, p.sub].filter(Boolean).join(' / '),
+    brand: { '@type': 'Brand', name: 'artefacto' },
+    manufacturer: t ? { '@type': 'Organization', name: t.nombre, address: { '@type': 'PostalAddress', addressLocality: t.ciudad, addressCountry: 'BO' } } : undefined,
+    offers: { '@type': 'Offer', url, priceCurrency: 'BOB', price: p.precio, itemCondition: 'https://schema.org/NewCondition',
+      availability: p.estado === 'bajo-pedido' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
+    aggregateRating: p.resenas ? { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.resenas } : undefined
+  };
+  let s = head.querySelector('script[data-ld="producto"]');
+  if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.dataset.ld = 'producto'; head.appendChild(s); }
+  s.textContent = JSON.stringify(ld);
+}
+
 /* ---------- página ---------- */
 function iniciar() {
   const p = porId(qs('id'));
@@ -567,6 +602,7 @@ function iniciar() {
   const t = TALLERES.find((x) => x.slug === p.taller);
   document.title = `${p.nombre} · artefacto`;
   document.querySelector('meta[name=description]')?.setAttribute('content', `${p.nombre}, ${HECHO[p.genero || 'f']} a mano por ${t?.nombre || 'un taller boliviano'}${t ? ' en ' + t.ciudad : ''}. ${formatBs(p.precio)}. ${String(p.descripcion || '').slice(0, 110)}`);
+  seoFicha(p, t);
 
   const variantes = (p.variantes || []).filter((v) => v && v.nombre);
   let vSel = 0;
@@ -652,7 +688,7 @@ function iniciar() {
           <button type="button" class="galeria__flecha galeria__flecha--der" data-paso="1" aria-label="Foto siguiente">${ico.der}</button>
         </div>
         <div class="galeria__puntos" aria-hidden="true"></div>
-        <div class="galeria__miniaturas" role="list"></div>
+        <div class="galeria__miniaturas" role="group" aria-label="Miniaturas"></div>
       </section>
 
       <section class="ficha-info" aria-label="Datos de la pieza">
@@ -847,8 +883,8 @@ function iniciar() {
   const puntos = gal.querySelector('.galeria__puntos');
   const altDe = (i) => `${p.nombre}${variantes[vSel] ? ' · ' + variantes[vSel].nombre : ''} — foto ${i + 1} de ${imgs.length}`;
   function pintarMinis() {
-    const th = (src) => { const c = String(src).replace(/\.jpg$/, '-sm.jpg'); return (p.thumbs || []).includes(c) ? c : src; };
-    minis.innerHTML = imgs.map((src, i) => `<button type="button" role="listitem" class="galeria__mini${i === iImg ? ' is-activa' : ''}" data-img="${i}" aria-label="Ver foto ${i + 1}" aria-current="${i === iImg}"><img src="${esc(th(src))}" alt="" loading="lazy" decoding="async"></button>`).join('');
+    const th = (src) => String(src).replace('/img/p/', '/img/p/sm/');
+    minis.innerHTML = imgs.map((src, i) => `<button type="button" class="galeria__mini${i === iImg ? ' is-activa' : ''}" data-img="${i}" aria-label="Ver foto ${i + 1}" aria-current="${i === iImg}"><img src="${esc(th(src))}" alt="" loading="lazy" decoding="async"></button>`).join('');
     puntos.innerHTML = imgs.map((_, i) => `<span class="${i === iImg ? 'is-activo' : ''}"></span>`).join('');
     gal.querySelector('[data-n]').textContent = imgs.length;
     gal.classList.toggle('galeria--una', imgs.length < 2);
