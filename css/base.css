@@ -705,7 +705,7 @@ body[data-layout="checkout"] #site-header:empty { height: 65px; }
 
 .cabecera__principal { position: relative; background: var(--blanco); border-bottom: 1px solid var(--suave); }
 .cabecera__fila {
-  display: grid; grid-template-columns: minmax(0, 304px) minmax(0, 560px) minmax(0, 1fr); align-items: center; gap: 32px;
+  display: grid; grid-template-columns: minmax(143px, 304px) minmax(240px, 560px) minmax(max-content, 1fr); align-items: center; gap: 32px;
   height: 80px; transition: height 300ms var(--ease);
 }
 .cabecera.is-compacta .cabecera__fila { height: 64px; }
