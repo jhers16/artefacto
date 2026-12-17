@@ -4,6 +4,10 @@
    Fiel al Figma (alta fidelidad) · escritorio 1440 / móvil 390.
    ========================================================================== */
 
+/* ---------- 0. Fuentes (alojadas en el sitio, subconjunto latino · SIL OFL 1.1) ---------- */
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/jost-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/marcellus-latin.woff2) format('woff2'); }
+
 /* ---------- 1. Tokens ---------- */
 :root {
   /* Color */
@@ -18,7 +22,7 @@
   --azul-50: #E9EFF3;
   --tinta: #1F2622;
   --secundario: #59625C;
-  --terciario: #8A938C;
+  --terciario: #5F6862; /* 5,8:1 sobre blanco, 4,7:1 sobre verde-100 (WCAG AA) */
   --suave: #E0E5DF;
   --error: #A3392B;
   --exito: #3F6B4C;
@@ -100,7 +104,7 @@ main { display: block; min-height: 40vh; }
 .seccion--sm { padding-block: 64px; }
 .banda { background: var(--verde-50); }
 .banda--verde { background: var(--verde); color: var(--tinta); }
-.banda--oscura { background: var(--verde-oscuro); color: var(--verde-claro); }
+.banda--oscura { background: var(--verde-oscuro); color: var(--verde-100); }
 .seccion__cabeza {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
   margin-bottom: 32px;
@@ -303,6 +307,7 @@ main { display: block; min-height: 40vh; }
   opacity: 0; transform: translateY(8px);
   transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), background-color var(--t);
 }
+.tarjeta__ver::before { content: "Ver la pieza"; }
 .tarjeta__ver::after { content: "→"; transition: transform var(--t) var(--ease); }
 .tarjeta:hover .tarjeta__img--alt, .tarjeta__enlace:focus-visible .tarjeta__img--alt { opacity: 1; }
 .tarjeta:hover .tarjeta__img, .tarjeta__enlace:focus-visible .tarjeta__img { transform: scale(1.03); }
@@ -677,6 +682,13 @@ main { display: block; min-height: 40vh; }
 /* ==========================================================================
    19. CABECERA (D01 / D02 / D03)
    ========================================================================== */
+/* Reserva el alto de la cabecera antes de que app.js la monte (evita el salto de diseño, CLS) */
+#site-header:empty { display: block; height: 159px; }
+body[data-layout="checkout"] #site-header:empty { height: 65px; }
+@media (max-width: 768px) {
+  #site-header:empty { height: 83px; }
+  body[data-layout="checkout"] #site-header:empty { height: 57px; }
+}
 #site-header.cabecera {
   position: sticky; top: calc(var(--aviso-h) * -1); z-index: 50;
   background: var(--blanco);
@@ -888,12 +900,12 @@ body[data-layout="checkout"] #site-header.cabecera { top: 0; }
 /* ==========================================================================
    20. PIE
    ========================================================================== */
-.pie { background: var(--verde-oscuro); color: var(--verde-claro); }
+.pie { background: var(--verde-oscuro); color: var(--verde-100); }
 .pie__interior { padding-top: 64px; }
 .pie__grilla { display: grid; grid-template-columns: 380px repeat(4, minmax(0, 1fr)); gap: 0; }
 .pie__marca .logo { width: 143px; height: 28px; }
-.pie__frase { margin-top: 14px; font-size: 14px; color: var(--verde-claro); }
-.pie__direccion { margin-top: 18px; font-size: 13px; color: var(--verde-claro); }
+.pie__frase { margin-top: 14px; font-size: 14px; color: var(--verde-100); }
+.pie__direccion { margin-top: 18px; font-size: 13px; color: var(--verde-100); }
 .pie__direccion a { color: inherit; text-decoration: none; }
 .pie__direccion a:hover { color: var(--blanco); text-decoration: underline; }
 .pie__titulo {
@@ -902,7 +914,7 @@ body[data-layout="checkout"] #site-header.cabecera { top: 0; }
 }
 .pie__titulo svg { display: none; width: 14px; height: 14px; transition: transform 300ms var(--ease); }
 .pie__lista { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.pie__lista a { font-size: 13px; line-height: 1.45; color: var(--verde-claro); text-decoration: none; transition: color var(--t); }
+.pie__lista a { font-size: 13px; line-height: 1.45; color: var(--verde-100); text-decoration: none; transition: color var(--t); }
 .pie__lista a:hover { color: var(--blanco); text-decoration: underline; text-underline-offset: 3px; }
 .pie__base {
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
@@ -911,7 +923,7 @@ body[data-layout="checkout"] #site-header.cabecera { top: 0; }
 .pie__redes { display: flex; align-items: center; gap: 20px; }
 .pie__redes a { font-size: 13px; font-weight: 500; color: var(--blanco); text-decoration: none; transition: opacity var(--t); }
 .pie__redes a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pie__pagos { font-size: 12px; color: var(--verde-claro); }
+.pie__pagos { font-size: 12px; color: var(--verde-100); }
 .pie--checkout { background: var(--blanco); color: var(--secundario); border-top: 1px solid var(--suave); }
 .pie--checkout .pie__base { margin: 0; border: 0; padding: 22px 0; color: var(--secundario); }
 .pie--checkout a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tinta); text-decoration: none; }
