@@ -4,16 +4,20 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>artefacto · Diseño hecho a mano en Bolivia</title>
   <meta name="description" content="Muebles, luz y textiles de autor, hechos por seis talleres bolivianos de la tierra baja al altiplano. Envío gratis en Santa Cruz desde Bs 1.000 · Paga con QR.">
-  <meta property="og:title" content="artefacto · Diseño hecho a mano en Bolivia">
-  <meta property="og:description" content="Muebles, luz y textiles de autor, hechos por seis talleres de la tierra baja al altiplano.">
+  <link rel="canonical" href="https://artefacto-delta.vercel.app/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/img/amb/sala-luz-calida.jpg">
+  <meta property="og:site_name" content="artefacto">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:title" content="artefacto · Diseño hecho a mano en Bolivia">
+  <meta property="og:description" content="Muebles, luz y textiles de autor, hechos por seis talleres bolivianos de la tierra baja al altiplano. Envío gratis en Santa Cruz desde Bs 1.000 · Paga con QR.">
+  <meta property="og:image" content="https://artefacto-delta.vercel.app/img/amb/sala-luz-calida-md.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Store","@id":"https://artefacto-delta.vercel.app/#tienda","name":"artefacto","url":"https://artefacto-delta.vercel.app/","description":"Muebles, luz y textiles de autor hechos a mano por seis talleres bolivianos.","image":"https://artefacto-delta.vercel.app/img/amb/sala-luz-calida-md.jpg","address":{"@type":"PostalAddress","streetAddress":"Av. San Martín, Equipetrol","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"currenciesAccepted":"BOB","paymentAccepted":"QR, tarjeta, transferencia","sameAs":["https://www.instagram.com/jhers_creative/"]},{"@type":"WebSite","@id":"https://artefacto-delta.vercel.app/#web","url":"https://artefacto-delta.vercel.app/","name":"artefacto","inLanguage":"es-BO","potentialAction":{"@type":"SearchAction","target":"https://artefacto-delta.vercel.app/buscar?q={q}","query-input":"required name=q"}}]}</script>
   <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap">
-  <link rel="preload" as="image" href="/img/amb/sala-luz-calida.jpg" imagesrcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida.jpg 1440w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/pages/inicio.css">
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/img/amb/sala-luz-calida.jpg" imagesrcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida-md.jpg 900w, /img/amb/sala-luz-calida.jpg 1440w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/css/base.css?v=20261216b">
+  <link rel="stylesheet" href="/css/pages/inicio.css?v=20261216b">
 </head>
 <body data-page="inicio" data-nav="">
   <div id="site-header"></div>
@@ -24,7 +28,7 @@
     <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Video de portada: seis ambientes con piezas de artefacto">
       <div class="hero__escenas" id="hero-escenas">
         <figure class="hero__escena is-activa">
-          <img src="/img/amb/sala-luz-calida.jpg" srcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida.jpg 1440w" sizes="100vw" alt="Sala con sillones tapizados y luz cálida de tarde" fetchpriority="high" decoding="async" width="1440" height="1920">
+          <img src="/img/amb/sala-luz-calida.jpg" srcset="/img/amb/sala-luz-calida-sm.jpg 570w, /img/amb/sala-luz-calida-md.jpg 900w, /img/amb/sala-luz-calida.jpg 1440w" sizes="100vw" alt="Sala con sillones tapizados y luz cálida de tarde" fetchpriority="high" decoding="async" width="1440" height="1920">
         </figure>
         <!-- las otras 5 escenas se agregan desde /js/pages/inicio.js y cargan después -->
       </div>
@@ -77,7 +81,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
-            <a class="enlace ini-cabeza__enlace" id="vendidos-ver" href="/catalogo?orden=relevancia">Ver todo</a>
+            <a class="enlace ini-cabeza__enlace" id="vendidos-ver" href="/catalogo?orden=relevancia">Ver todo<span class="sr-only"> lo más querido</span></a>
           </div>
         </div>
         <div class="ini-chips" role="tablist" aria-label="Filtrar piezas">
@@ -161,7 +165,7 @@
       <div class="contenedor">
         <div class="ini-asesoria">
           <div class="ini-asesoria__foto">
-            <img src="/img/amb/sala-suave.jpg" srcset="/img/amb/sala-suave-sm.jpg 506w, /img/amb/sala-suave.jpg 1280w" sizes="(max-width: 1024px) 340px, 460px" alt="Rincón de sala con sillones claros, madera y una planta" loading="lazy" decoding="async" width="1280" height="1920">
+            <img src="/img/amb/sala-suave.jpg" srcset="/img/amb/sala-suave-sm.jpg 506w, /img/amb/sala-suave-md.jpg 900w, /img/amb/sala-suave.jpg 1280w" sizes="(max-width: 1024px) 340px, 460px" alt="Rincón de sala con sillones claros, madera y una planta" loading="lazy" decoding="async" width="1280" height="1920">
           </div>
           <div class="ini-asesoria__texto">
             <svg class="ini-asesoria__icono" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.6 7.6 0 1 1 8.6 18.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -202,7 +206,7 @@
       <div class="contenedor">
         <div class="ini-cabeza">
           <h2 class="titulo-serif ini-diario__titulo" id="t-diario">Del diario</h2>
-          <a class="enlace ini-cabeza__enlace" href="/diario"><span class="solo-escritorio">Ver el diario</span><span class="solo-movil">Ver todo</span></a>
+          <a class="enlace ini-cabeza__enlace" href="/diario"><span class="solo-escritorio">Ver el diario</span><span class="solo-movil">Ver todo<span class="sr-only"> el diario</span></span></a>
         </div>
       </div>
       <div class="contenedor ini-diario__wrap">
@@ -231,6 +235,6 @@
   </main>
 
   <div id="site-footer"></div>
-  <script type="module" src="/js/pages/inicio.js"></script>
+  <script type="module" src="/js/pages/inicio.js?v=20261216b"></script>
 </body>
 </html>
